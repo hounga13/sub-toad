@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { Lock } from 'lucide-react';
+import { BundlePlatformsSection } from '@/components/BundlePlatformsSection';
+import { DiscountFeed } from '@/components/DiscountFeed';
 import { Header } from '@/components/Header';
 import { HeroSummary } from '@/components/HeroSummary';
 import { QuickPriceGrid } from '@/components/QuickPriceGrid';
 import { SubscriptionExplorer } from '@/components/SubscriptionExplorer';
-import { DiscountFeed } from '@/components/DiscountFeed';
 import { loadDashboardDataset } from '@/lib/dataLoader';
 
 export default function HomePage() {
@@ -22,6 +23,8 @@ export default function HomePage() {
         <HeroSummary catalog={catalog} changes={changes} />
 
         <QuickPriceGrid catalog={catalog} usdToKrw={fxRates.rates.KRW} />
+
+        <BundlePlatformsSection catalog={catalog} />
 
         <DiscountFeed catalog={catalog} />
 

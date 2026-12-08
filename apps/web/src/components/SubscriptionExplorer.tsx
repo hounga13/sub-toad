@@ -4,7 +4,9 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpDown,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Search,
   Users,
 } from 'lucide-react';
@@ -55,6 +57,7 @@ export function SubscriptionExplorer({
   const [sortKey, setSortKey] = useState<SortKey>('monthly');
   const [sortDir, setSortDir] = useState<SortDir>('ascending');
   const [sortAnnouncement, setSortAnnouncement] = useState('');
+  const [expanded, setExpanded] = useState(false);
 
   const rows = useMemo<ServiceRow[]>(() => {
     const q = query.trim().toLowerCase();
@@ -164,6 +167,11 @@ export function SubscriptionExplorer({
       `${label} 기준 ${nextDir === 'ascending' ? '오름차순' : '내림차순'} 정렬됨`,
     );
   };
+
+  const hasFilterOrSearch =
+    selectedCategory !== 'ALL' || query.trim() !== '' || onlyShared;
+  const isCollapsed = !hasFilterOrSearch && !expanded && sortedRows.length > 8;
+  const visibleRows = isCollapsed ? sortedRows.slice(0, 8) : sortedRows;
 
   const categories: Array<{ id: ServiceCategory | 'ALL'; label: string }> = [
     { id: 'ALL', label: '전체' },
@@ -326,7 +334,7 @@ export function SubscriptionExplorer({
               </tr>
             </thead>
             <tbody>
-              {sortedRows.map((row) => (
+              {visibleRows.map((row) => (
                 <tr key={row.service.id}>
                   <th scope="row" className="text-left font-normal">
                     <div className="flex items-center gap-2.5">
@@ -421,6 +429,28 @@ export function SubscriptionExplorer({
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {!hasFilterOrSearch && sortedRows.length > 8 && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+          >
+            {expanded ? (
+              <>
+                <span>접기</span>
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span>전체 {sortedRows.length}종 비교표 펼치기</span>
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            )}
+          </button>
         </div>
       )}
     </section>

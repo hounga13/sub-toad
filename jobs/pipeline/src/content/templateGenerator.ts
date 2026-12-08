@@ -16,6 +16,7 @@ import type { ContentGenerator, ContentGeneratorInput } from './types.ts';
 
 interface HighlightPick {
   serviceName: string;
+  serviceSlug: string;
   planName: string;
   baseMonthlyKrw: number;
   discountedMonthlyKrw: number;
@@ -71,6 +72,7 @@ function pickTopHighlights(catalog: Catalog, usdToKrw: number): HighlightPick[] 
 
     picks.push({
       serviceName: service.name,
+      serviceSlug: service.slug,
       planName: chosenPlan.name,
       baseMonthlyKrw,
       discountedMonthlyKrw: bestCalc.discountedMonthlyKrw,
@@ -168,6 +170,10 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
     const highlights = pickTopHighlights(input.catalog, input.fxRates.rates.KRW);
     const facts = buildFacts(highlights, input.changes);
 
+    const siteUrl = (
+      process.env.SITE_URL || 'https://hounga13.github.io/sub-toad/'
+    ).replace(/\/?$/, '/');
+
     const activeChanges = input.changes.filter((c) => c.type !== 'LINK_BROKEN');
     const topPick = highlights[0];
     const secondPick = highlights[1];
@@ -189,7 +195,7 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
 
     const tableRows = highlights.map(
       (h) =>
-        `| ${h.serviceName} (${h.planName}) | ${formatKrw(h.baseMonthlyKrw)} | ${formatKrw(h.discountedMonthlyKrw)} | 연 ${formatKrw(h.annualSavingsKrw)} | [공식/안내](${h.sourceUrl}) |`,
+        `| [${h.serviceName}](${siteUrl}services/${h.serviceSlug}/) (${h.planName}) | ${formatKrw(h.baseMonthlyKrw)} | ${formatKrw(h.discountedMonthlyKrw)} | 연 ${formatKrw(h.annualSavingsKrw)} | [공식/안내](${h.sourceUrl}) |`,
     );
 
     const caveatLines = highlights.map(
@@ -199,9 +205,9 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
     const blogMarkdown = [
       `# ${blogTitle}`,
       '',
-      `> ${koreanDate} 오전 공식 페이지 확인 기준으로 구독 두꺼비가 주요 구독 서비스 요금제와 묶음·이벤트 할인 꿀팁을 다시 점검했습니다.`,
+      `> ${koreanDate} 오전 공식 페이지 확인 기준으로 [구독 두꺼비](${siteUrl})가 주요 구독 서비스 요금제와 묶음·이벤트 할인 꿀팁을 다시 점검했습니다.`,
       '',
-      '매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 **연간 결제 전환, 통신사·멤버십 묶음, 학생·가족 요금제**를 챙기면 지출을 차분하게 줄일 수 있습니다.',
+      '매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 **연간 결제 전환, 통신사·멤버십 묶음(유독·T우주·KT 구독), 학생·가족 요금제**를 챙기면 지출을 차분하게 줄일 수 있습니다.',
       '',
       '## 오늘의 가격·혜택 변동 요약',
       ...changeLines,
@@ -214,7 +220,9 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
       '## 적용 전 확인해야 할 조건 및 유의사항',
       ...caveatLines,
       '',
-      '## 마무리 안내',
+      '## 한눈에 비교하기',
+      `전체 구독 서비스 요금과 유독·T우주·공동구독 결합 할인 비교는 👉 **[구독 두꺼비에서 바로 확인하기](${siteUrl})**`,
+      '',
       `모든 가격과 할인 조건은 **${dateStr} 공식 페이지 확인 기준**으로 정리되었으며, 통신사/카드사 이벤트 정책에 따라 변경될 수 있습니다. 실제 결제 전 연결된 공식 안내 링크에서 세부 조건을 한 번 더 확인해 주세요.`,
     ].join('\n');
 
@@ -258,7 +266,7 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
         ? `• ${secondPick.serviceName}: 연간 최대 ${formatKrw(secondPick.annualSavingsKrw)} 절감 가능`
         : '',
       activeChanges[0] ? `• 오늘 변동: ${activeChanges[0].summary}` : '',
-      '공식 안내 조건 확인 후 알맞은 요금제를 골라보세요.',
+      `구독료·할인 비교 👉 ${siteUrl}`,
     ].filter(Boolean);
 
     const xHashtags = ['#구독절약', '#구독두꺼비', '#고정비관리'];
@@ -295,7 +303,7 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
       activeChanges[0]
         ? `오늘 새로 확인된 변동: ${activeChanges[0].summary}`
         : `오늘 기준 ${input.catalog.services.length}개 서비스 요금과 공식 링크 정상 확인 완료.`,
-      '각 서비스의 조건(전월 실적·연간 약정·학생 인증 등)은 공식 페이지 기준으로 비교해 두었습니다.',
+      `전체 구독료 & 유독·T우주 결합 할인 비교 👇\n${siteUrl}`,
     ];
 
     const threadsHashtags = ['#구독관리', '#생활비절약', '#OTT할인', '#구독두꺼비'];

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Clock } from 'lucide-react';
+import { ChevronDown, ChevronUp, Clock } from 'lucide-react';
 import {
   DISCOUNT_CATEGORY_LABELS,
   getDaysUntilExpiry,
@@ -20,6 +20,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
   const [selectedType, setSelectedType] = useState<DiscountCategory | 'ALL'>(
     'ALL',
   );
+  const [expanded, setExpanded] = useState(false);
 
   const allOffers = useMemo(() => {
     return catalog.services.flatMap((service) =>
@@ -35,6 +36,10 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
     if (selectedType === 'ALL') return allOffers;
     return allOffers.filter((item) => item.offer.type === selectedType);
   }, [allOffers, selectedType]);
+
+  const isCollapsedAll =
+    selectedType === 'ALL' && !expanded && filtered.length > 6;
+  const visibleOffers = isCollapsedAll ? filtered.slice(0, 6) : filtered;
 
   const discountTypes: Array<{ id: DiscountCategory | 'ALL'; label: string }> = [
     { id: 'ALL', label: '전체' },
@@ -75,7 +80,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
       </div>
 
       <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map(({ service, offer, daysLeft }) => {
+        {visibleOffers.map(({ service, offer, daysLeft }) => {
           const showAlertBadge =
             offer.linkStatus === 'EXPIRING' || offer.linkStatus === 'BROKEN';
 
@@ -160,6 +165,28 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
           );
         })}
       </div>
+
+      {selectedType === 'ALL' && filtered.length > 6 && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+          >
+            {expanded ? (
+              <>
+                <span>접기</span>
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span>할인 꿀팁 전체 보기 ({filtered.length}건)</span>
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

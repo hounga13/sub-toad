@@ -1,4 +1,4 @@
-import { Tag, TrendingDown, TrendingUp } from 'lucide-react';
+import { Layers, Table2, Tag, TrendingDown, TrendingUp } from 'lucide-react';
 import type { Catalog, ChangeEvent } from '@sub-toad/shared';
 import { ToadMascot } from './ToadMascot';
 
@@ -9,6 +9,9 @@ interface HeroSummaryProps {
 
 export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
   const totalServices = catalog.services.length;
+  const bundleCount = catalog.services.filter(
+    (s) => s.category === 'BUNDLE',
+  ).length;
   const totalDiscounts = catalog.services.reduce(
     (sum, s) => sum + s.discounts.length,
     0,
@@ -23,25 +26,51 @@ export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <ToadMascot variant={mascotVariant} size={64} className="shrink-0" />
+          <ToadMascot variant={mascotVariant} size={60} className="shrink-0" />
           <div>
             <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-xl">
               오늘의 구독료 &amp; 할인 꿀팁
             </h1>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-full bg-[var(--bg-muted)] px-2.5 py-0.5 font-semibold tabular-nums text-[var(--text-primary)]">
-                구독 {totalServices}종
-              </span>
-              <a
-                href="#discount-feed-heading"
-                className="inline-flex items-center gap-1 rounded-full bg-[var(--positive-soft)] px-2.5 py-0.5 font-semibold tabular-nums text-[var(--positive)] hover:underline"
-              >
-                <Tag className="h-3 w-3" aria-hidden="true" />
-                <span>할인 꿀팁 {totalDiscounts}건</span>
-              </a>
-            </div>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              구독 {totalServices}종 · 결합 플랫폼 {bundleCount}종 · 할인 꿀팁{' '}
+              {totalDiscounts}건
+            </p>
           </div>
         </div>
+
+        {/* 빠른 섹션 점프 칩 */}
+        <nav
+          aria-label="섹션 바로가기"
+          className="flex flex-wrap items-center gap-1.5 text-xs"
+        >
+          <a
+            href="#quick-prices-heading"
+            className="rounded-full bg-[var(--bg-muted)] px-3 py-1.5 font-semibold text-[var(--text-primary)] transition hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
+          >
+            구독료
+          </a>
+          <a
+            href="#bundle-platforms-heading"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-3 py-1.5 font-semibold text-[var(--brand)] transition hover:opacity-90"
+          >
+            <Layers className="h-3 w-3" aria-hidden="true" />
+            <span>결합 플랫폼</span>
+          </a>
+          <a
+            href="#discount-feed-heading"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--positive-soft)] px-3 py-1.5 font-semibold text-[var(--positive)] transition hover:opacity-90"
+          >
+            <Tag className="h-3 w-3" aria-hidden="true" />
+            <span>할인 꿀팁</span>
+          </a>
+          <a
+            href="#explorer-heading"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
+          >
+            <Table2 className="h-3 w-3" aria-hidden="true" />
+            <span>비교표</span>
+          </a>
+        </nav>
       </div>
 
       {recentChanges.length > 0 && (

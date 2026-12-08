@@ -10,8 +10,8 @@
       "planName": "광고형 스탠다드",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
-      "price": 5500,
-      "monthlyEquivalentKrw": 5500,
+      "price": 7000,
+      "monthlyEquivalentKrw": 7000,
       "sourceUrl": "https://help.netflix.com/ko/node/24926"
     },
     {
@@ -508,6 +508,171 @@
       "price": 99000,
       "monthlyEquivalentKrw": 8250,
       "sourceUrl": "https://www.millie.co.kr/"
+    },
+    {
+      "serviceId": "uplus-udok",
+      "serviceName": "LG U+ 유독",
+      "planId": "udok-double-streaming",
+      "planName": "더블 스트리밍 연간 (유튜브+넷플릭스)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 18900,
+      "monthlyEquivalentKrw": 18900,
+      "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "uplus-udok",
+      "serviceName": "LG U+ 유독",
+      "planId": "udok-double-vip",
+      "planName": "더블 스트리밍 VIP콕 (U+ VIP)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 14900,
+      "monthlyEquivalentKrw": 14900,
+      "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "uplus-udok",
+      "serviceName": "LG U+ 유독",
+      "planId": "udok-pick-combo",
+      "planName": "유독Pick2 (OTT + 생활혜택 1종)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 13900,
+      "monthlyEquivalentKrw": 13900,
+      "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "skt-t-universe",
+      "serviceName": "SKT T 우주",
+      "planId": "t-universe-yt",
+      "planName": "T 우주패스 with YouTube Premium",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 13900,
+      "monthlyEquivalentKrw": 13900,
+      "sourceUrl": "https://www.sktuniverse.co.kr/"
+    },
+    {
+      "serviceId": "skt-t-universe",
+      "serviceName": "SKT T 우주",
+      "planId": "t-universe-yt-wavve",
+      "planName": "유튜브 프리미엄 + 웨이브 결합팩",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 18900,
+      "monthlyEquivalentKrw": 18900,
+      "sourceUrl": "https://www.sktuniverse.co.kr/"
+    },
+    {
+      "serviceId": "kt-subscribe",
+      "serviceName": "KT 구독",
+      "planId": "kt-tving-standard",
+      "planName": "KT 티빙 스탠다드",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 12500,
+      "monthlyEquivalentKrw": 12500,
+      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+    },
+    {
+      "serviceId": "kt-subscribe",
+      "serviceName": "KT 구독",
+      "planId": "kt-disney-coffee",
+      "planName": "디즈니+ 스탠다드 + 스타벅스팩",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 9900,
+      "monthlyEquivalentKrw": 9900,
+      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+    },
+    {
+      "serviceId": "apple-one",
+      "serviceName": "Apple One",
+      "planId": "apple-one-individual",
+      "planName": "개인 (iCloud+ 50GB)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 14900,
+      "monthlyEquivalentKrw": 14900,
+      "sourceUrl": "https://www.apple.com/kr/apple-one/"
+    },
+    {
+      "serviceId": "apple-one",
+      "serviceName": "Apple One",
+      "planId": "apple-one-family",
+      "planName": "가족 (200GB · 최대 6인)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 20900,
+      "monthlyEquivalentKrw": 20900,
+      "sourceUrl": "https://www.apple.com/kr/apple-one/"
+    },
+    {
+      "serviceId": "pickle-plus",
+      "serviceName": "피클플러스",
+      "planId": "pickle-disney-wavve",
+      "planName": "디즈니+ · 웨이브 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 3965,
+      "monthlyEquivalentKrw": 3970,
+      "sourceUrl": "https://pickle.plus/"
+    },
+    {
+      "serviceId": "pickle-plus",
+      "serviceName": "피클플러스",
+      "planId": "pickle-tving",
+      "planName": "티빙 프리미엄 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 8490,
+      "monthlyEquivalentKrw": 8490,
+      "sourceUrl": "https://pickle.plus/"
+    },
+    {
+      "serviceId": "pickle-plus",
+      "serviceName": "피클플러스",
+      "planId": "pickle-netflix",
+      "planName": "넷플릭스 프리미엄 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 9490,
+      "monthlyEquivalentKrw": 9490,
+      "sourceUrl": "https://pickle.plus/"
+    },
+    {
+      "serviceId": "linkid",
+      "serviceName": "링키드",
+      "planId": "linkid-disney",
+      "planName": "디즈니+ 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 3775,
+      "monthlyEquivalentKrw": 3780,
+      "sourceUrl": "https://linkid.pw/"
+    },
+    {
+      "serviceId": "linkid",
+      "serviceName": "링키드",
+      "planId": "linkid-tving",
+      "planName": "티빙 프리미엄 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 8990,
+      "monthlyEquivalentKrw": 8990,
+      "sourceUrl": "https://linkid.pw/"
+    },
+    {
+      "serviceId": "linkid",
+      "serviceName": "링키드",
+      "planId": "linkid-netflix",
+      "planName": "넷플릭스 프리미엄 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 9900,
+      "monthlyEquivalentKrw": 9900,
+      "sourceUrl": "https://linkid.pw/"
     }
   ],
   "discounts": [
@@ -666,6 +831,48 @@
       "url": "https://www.millie.co.kr/",
       "expiresAt": "2026-12-14T23:59:59+09:00",
       "linkStatus": "EXPIRING"
+    },
+    {
+      "discountId": "udok-vip-4000",
+      "serviceId": "uplus-udok",
+      "title": "타 통신사도 가입 가능 · U+ VIP콕 월 14,900원",
+      "url": "https://www.lguplus.com/pogg/",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "t-universe-open-tip",
+      "serviceId": "skt-t-universe",
+      "title": "타 통신사 가능 · 유튜브 13,900원 + 제휴 쿠폰",
+      "url": "https://www.sktuniverse.co.kr/",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "kt-longterm-coupon",
+      "serviceId": "kt-subscribe",
+      "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
+      "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "apple-one-family-split",
+      "serviceId": "apple-one",
+      "title": "가족 6인 공유 시 1인당 월 3,480원꼴",
+      "url": "https://www.apple.com/kr/apple-one/",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "pickle-leader-free",
+      "serviceId": "pickle-plus",
+      "title": "파티장 수수료 0원 · 자동 정산 매칭",
+      "url": "https://pickle.plus/",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "linkid-deposit-safe",
+      "serviceId": "linkid",
+      "title": "보증금 안전 정산 · 조건별 파티 선택",
+      "url": "https://linkid.pw/",
+      "linkStatus": "OK"
     }
   ]
 }

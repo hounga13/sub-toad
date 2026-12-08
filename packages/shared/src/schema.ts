@@ -10,6 +10,7 @@ export const ServiceCategorySchema = z.enum([
   'CLOUD',
   'MEMBERSHIP',
   'READING',
+  'BUNDLE',
 ]);
 export type ServiceCategory = z.infer<typeof ServiceCategorySchema>;
 
@@ -20,6 +21,7 @@ export const SERVICE_CATEGORY_LABELS: Record<ServiceCategory, string> = {
   CLOUD: '클라우드',
   MEMBERSHIP: '멤버십 · 쇼핑',
   READING: '생활 · 도서',
+  BUNDLE: '결합 · 할인 플랫폼',
 };
 
 /**

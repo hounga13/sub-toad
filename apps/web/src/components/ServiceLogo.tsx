@@ -363,6 +363,100 @@ function renderSymbol(serviceId: string, name: string, brandColor: string) {
         </>
       );
 
+    case 'uplus-udok':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#E6007E" />
+          <path
+            d="M11 13.5v8.2a6.2 6.2 0 0012.4 0v-8.2"
+            stroke="#FFFFFF"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M27.5 14v8M23.5 18h8"
+            stroke="#FFD1EB"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+        </>
+      );
+
+    case 'skt-t-universe':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#3617CE" />
+          <circle cx="20" cy="20" r="10.5" stroke="#818CF8" strokeWidth="2.2" />
+          <path
+            d="M14 15h12M20 15v11.5"
+            stroke="#FFFFFF"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <circle cx="28.5" cy="12" r="2.2" fill="#F43F5E" />
+        </>
+      );
+
+    case 'kt-subscribe':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#18181B" />
+          <path
+            d="M11 12v16M11 20l6.5-6.5M14.5 17.5L18.5 28"
+            stroke="#FFFFFF"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M22.5 14h8M26.5 14v14"
+            stroke="#EF4444"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+        </>
+      );
+
+    case 'apple-one':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#1D1D1F" />
+          <circle cx="17" cy="21" r="6.5" fill="#FFFFFF" />
+          <path d="M18.2 11.2c1.4-.9 2.9-.5 3.3.7-1.4.8-2.8.5-3.3-.7z" fill="#A1A1AA" />
+          <path d="M26.5 14.5l3-1.5v13" stroke="#38BDF8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      );
+
+    case 'pickle-plus':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#5B4BFF" />
+          <rect x="13" y="10" width="14" height="20" rx="7" fill="#34D399" />
+          <circle cx="17.5" cy="16" r="1.4" fill="#065F46" />
+          <circle cx="22" cy="20" r="1.4" fill="#065F46" />
+          <circle cx="18" cy="24" r="1.4" fill="#065F46" />
+        </>
+      );
+
+    case 'linkid':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#7C3AED" />
+          <path
+            d="M16.5 23.5l-2.2 2.2a4 4 0 01-5.6-5.6l3.5-3.5a4 4 0 015.6 0M23.5 16.5l2.2-2.2a4 4 0 015.6 5.6l-3.5 3.5a4 4 0 01-5.6 0"
+            stroke="#FFFFFF"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M17.5 22.5l5-5"
+            stroke="#DDD6FE"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </>
+      );
+
     default:
       return (
         <>

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
   formatKrw,
   formatNativePrice,
@@ -29,6 +30,7 @@ const QUICK_FILTERS: Array<{ id: QuickFilter; label: string }> = [
 ];
 
 function matchQuickFilter(cat: ServiceCategory, filter: QuickFilter): boolean {
+  if (cat === 'BUNDLE') return false;
   if (filter === 'ALL') return true;
   if (filter === 'LIFE') return cat === 'MEMBERSHIP' || cat === 'READING';
   return cat === filter;
@@ -61,11 +63,15 @@ function formatShortTip(service: SubscriptionService): string | null {
 
 export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
   const [filter, setFilter] = useState<QuickFilter>('ALL');
+  const [expanded, setExpanded] = useState(false);
 
   const services = useMemo(
     () => catalog.services.filter((s) => matchQuickFilter(s.category, filter)),
     [catalog.services, filter],
   );
+
+  const isCollapsedAll = filter === 'ALL' && !expanded && services.length > 8;
+  const visibleServices = isCollapsedAll ? services.slice(0, 8) : services;
 
   return (
     <section aria-labelledby="quick-prices-heading" className="space-y-3.5">
@@ -100,7 +106,7 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((service) => {
+        {visibleServices.map((service) => {
           const plan = pickPrimaryPlan(service);
           const isUsd = plan.currency === 'USD';
           const approxKrw = getMonthlyEquivalentKrw(plan, usdToKrw);
@@ -162,6 +168,28 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
           );
         })}
       </div>
+
+      {filter === 'ALL' && services.length > 8 && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+          >
+            {expanded ? (
+              <>
+                <span>접기</span>
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span>전체 {services.length}종 펼쳐보기</span>
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
