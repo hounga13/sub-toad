@@ -380,6 +380,17 @@
     {
       "serviceId": "google-one",
       "serviceName": "Google One",
+      "planId": "google-one-2tb-monthly",
+      "planName": "Premium 2TB (월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 11900,
+      "monthlyEquivalentKrw": 11900,
+      "sourceUrl": "https://one.google.com/about/plans"
+    },
+    {
+      "serviceId": "google-one",
+      "serviceName": "Google One",
       "planId": "google-one-2tb-yearly",
       "planName": "Premium 2TB (연간)",
       "billingCycle": "YEARLY",

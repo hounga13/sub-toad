@@ -104,14 +104,45 @@ export interface DiscountedPriceResult {
   monthlySavingsKrw: number;
   annualSavingsKrw: number;
   effectiveDiscountPercent: number;
+  applied: boolean;
+  isBundleBenefit: boolean;
+}
+
+/**
+ * 특정 요금제에 해당 할인 혜택을 적용할 수 있는지 검증합니다.
+ * - applicablePlanIds가 지정된 경우 해당 요금제 ID가 포함될 때만 적용 가능
+ * - 이미 연간 결제(YEARLY)인 요금제에는 연간 할인(ANNUAL) 및 무료 개월 수(FREE_MONTHS) 이중 적용 차단
+ */
+export function isOfferApplicableToPlan(
+  plan: Pick<SubscriptionPlan, 'id' | 'billingCycle'>,
+  offer: Pick<DiscountOffer, 'applicablePlanIds' | 'type' | 'discountType'>,
+): boolean {
+  if (offer.applicablePlanIds && offer.applicablePlanIds.length > 0) {
+    if (!offer.applicablePlanIds.includes(plan.id)) {
+      return false;
+    }
+  }
+  if (
+    plan.billingCycle === 'YEARLY' &&
+    (offer.type === 'ANNUAL' || offer.discountType === 'FREE_MONTHS')
+  ) {
+    return false;
+  }
+  return true;
 }
 
 /**
  * 특정 할인 혜택을 월간 요금에 적용했을 때의 체감 월 요금과 절감액을 계산합니다.
+ * - plan을 전달하면 해당 요금제 적용 가능 여부를 먼저 검증해 이중 차감을 방지합니다.
+ * - BUNDLE 타입은 부가 서비스 포함 가치이므로 실제 결제 요금을 차감하지 않습니다.
  */
 export function calculateDiscountedMonthlyKrw(
   baseMonthlyKrw: number,
-  offer: Pick<DiscountOffer, 'discountType' | 'discountValue'>,
+  offer: Pick<
+    DiscountOffer,
+    'discountType' | 'discountValue' | 'applicablePlanIds' | 'type'
+  >,
+  plan?: Pick<SubscriptionPlan, 'id' | 'billingCycle'>,
 ): DiscountedPriceResult {
   if (baseMonthlyKrw <= 0) {
     return {
@@ -120,6 +151,32 @@ export function calculateDiscountedMonthlyKrw(
       monthlySavingsKrw: 0,
       annualSavingsKrw: 0,
       effectiveDiscountPercent: 0,
+      applied: false,
+      isBundleBenefit: offer.discountType === 'BUNDLE',
+    };
+  }
+
+  if (plan && !isOfferApplicableToPlan(plan, offer)) {
+    return {
+      baseMonthlyKrw,
+      discountedMonthlyKrw: baseMonthlyKrw,
+      monthlySavingsKrw: 0,
+      annualSavingsKrw: 0,
+      effectiveDiscountPercent: 0,
+      applied: false,
+      isBundleBenefit: false,
+    };
+  }
+
+  if (offer.discountType === 'BUNDLE') {
+    return {
+      baseMonthlyKrw,
+      discountedMonthlyKrw: baseMonthlyKrw,
+      monthlySavingsKrw: 0,
+      annualSavingsKrw: 0,
+      effectiveDiscountPercent: 0,
+      applied: true,
+      isBundleBenefit: true,
     };
   }
 
@@ -131,8 +188,7 @@ export function calculateDiscountedMonthlyKrw(
       discounted = Math.round((baseMonthlyKrw * (1 - rate / 100)) / 10) * 10;
       break;
     }
-    case 'FIXED_KRW':
-    case 'BUNDLE': {
+    case 'FIXED_KRW': {
       discounted = Math.max(
         0,
         Math.round((baseMonthlyKrw - offer.discountValue) / 10) * 10,
@@ -160,6 +216,8 @@ export function calculateDiscountedMonthlyKrw(
     monthlySavingsKrw,
     annualSavingsKrw,
     effectiveDiscountPercent,
+    applied: true,
+    isBundleBenefit: false,
   };
 }
 

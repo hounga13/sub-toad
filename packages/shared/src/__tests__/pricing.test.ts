@@ -5,6 +5,7 @@ import {
   getAnnualSavings,
   getMonthlyEquivalentKrw,
   getPerPersonMonthlyKrw,
+  isOfferApplicableToPlan,
   toKrw,
 } from '../pricing.ts';
 import type { SubscriptionPlan } from '../schema.ts';
@@ -84,6 +85,7 @@ describe('pricing 유틸리티', () => {
     const pct = calculateDiscountedMonthlyKrw(14900, {
       discountType: 'PERCENT',
       discountValue: 20,
+      type: 'CARD',
     });
     assert.equal(pct.discountedMonthlyKrw, 11920);
     assert.equal(pct.monthlySavingsKrw, 2980);
@@ -91,13 +93,53 @@ describe('pricing 유틸리티', () => {
     const fixed = calculateDiscountedMonthlyKrw(17000, {
       discountType: 'FIXED_KRW',
       discountValue: 3000,
+      type: 'CARRIER',
     });
     assert.equal(fixed.discountedMonthlyKrw, 14000);
 
     const freeMonths = calculateDiscountedMonthlyKrw(12000, {
       discountType: 'FREE_MONTHS',
       discountValue: 2,
+      type: 'PROMO',
     });
     assert.equal(freeMonths.discountedMonthlyKrw, 10000);
+  });
+
+  it('유튜브 라이트 웹(8,500원)에 iOS 대비 절감 팁이 이중 차감되지 않는다', () => {
+    const webPlan = { id: 'yt-lite-web', billingCycle: 'MONTHLY' as const };
+    const iosPlan = { id: 'yt-lite-ios', billingCycle: 'MONTHLY' as const };
+    const offer = {
+      type: 'PROMO' as const,
+      discountType: 'FIXED_KRW' as const,
+      discountValue: 2400,
+      applicablePlanIds: ['yt-lite-ios'],
+    };
+
+    const webRes = calculateDiscountedMonthlyKrw(8500, offer, webPlan);
+    assert.equal(webRes.applied, false);
+    assert.equal(webRes.discountedMonthlyKrw, 8500);
+
+    const iosRes = calculateDiscountedMonthlyKrw(10900, offer, iosPlan);
+    assert.equal(iosRes.applied, true);
+    assert.equal(iosRes.discountedMonthlyKrw, 8500);
+  });
+
+  it('연간 요금제에 연간 할인이 이중 적용되지 않고, BUNDLE 혜택은 요금을 임의 차감하지 않는다', () => {
+    const yearlyPlan = { id: 'tving-yearly', billingCycle: 'YEARLY' as const };
+    const annualOffer = {
+      type: 'ANNUAL' as const,
+      discountType: 'PERCENT' as const,
+      discountValue: 27,
+    };
+    assert.equal(isOfferApplicableToPlan(yearlyPlan, annualOffer), false);
+
+    const bundleRes = calculateDiscountedMonthlyKrw(7890, {
+      type: 'PROMO',
+      discountType: 'BUNDLE',
+      discountValue: 5000,
+    });
+    assert.equal(bundleRes.isBundleBenefit, true);
+    assert.equal(bundleRes.discountedMonthlyKrw, 7890);
+    assert.equal(bundleRes.monthlySavingsKrw, 0);
   });
 });

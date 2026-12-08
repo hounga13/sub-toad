@@ -18,6 +18,7 @@ import {
   getAnnualSavings,
   getMonthlyEquivalentKrw,
   getPerPersonMonthlyKrw,
+  isOfferApplicableToPlan,
   SERVICE_CATEGORY_LABELS,
   type ChangeEvent,
   type SubscriptionService,
@@ -37,11 +38,11 @@ export function ServiceDetailClient({
   usdToKrw,
   serviceChanges,
 }: ServiceDetailClientProps) {
-  const [selectedPlanId, setSelectedPlanId] = useState<string>(
-    service.plans[0]?.id ?? '',
-  );
+  const initialPlan = service.plans[0]!;
+  const [selectedPlanId, setSelectedPlanId] = useState<string>(initialPlan.id);
   const [selectedDiscountId, setSelectedDiscountId] = useState<string>(
-    service.discounts[0]?.id ?? 'NONE',
+    service.discounts.find((d) => isOfferApplicableToPlan(initialPlan, d))?.id ??
+      'NONE',
   );
 
   const selectedPlan = useMemo(
@@ -50,20 +51,50 @@ export function ServiceDetailClient({
     [service.plans, selectedPlanId],
   );
 
+  const applicableDiscounts = useMemo(
+    () =>
+      service.discounts.filter((d) =>
+        isOfferApplicableToPlan(selectedPlan, d),
+      ),
+    [service.discounts, selectedPlan],
+  );
+
+  const handleSelectPlan = (nextPlanId: string) => {
+    setSelectedPlanId(nextPlanId);
+    const nextPlan =
+      service.plans.find((p) => p.id === nextPlanId) ?? service.plans[0]!;
+    const stillValid = service.discounts.some(
+      (d) => d.id === selectedDiscountId && isOfferApplicableToPlan(nextPlan, d),
+    );
+    if (!stillValid) {
+      const firstMatch = service.discounts.find((d) =>
+        isOfferApplicableToPlan(nextPlan, d),
+      );
+      setSelectedDiscountId(firstMatch?.id ?? 'NONE');
+    }
+  };
+
   const selectedDiscount = useMemo(
-    () => service.discounts.find((d) => d.id === selectedDiscountId) ?? null,
-    [service.discounts, selectedDiscountId],
+    () =>
+      applicableDiscounts.find((d) => d.id === selectedDiscountId) ?? null,
+    [applicableDiscounts, selectedDiscountId],
   );
 
   const baseMonthlyKrw = getMonthlyEquivalentKrw(selectedPlan, usdToKrw);
   const simulated = selectedDiscount
-    ? calculateDiscountedMonthlyKrw(baseMonthlyKrw, selectedDiscount)
+    ? calculateDiscountedMonthlyKrw(
+        baseMonthlyKrw,
+        selectedDiscount,
+        selectedPlan,
+      )
     : {
         baseMonthlyKrw,
         discountedMonthlyKrw: baseMonthlyKrw,
         monthlySavingsKrw: 0,
         annualSavingsKrw: 0,
         effectiveDiscountPercent: 0,
+        applied: false,
+        isBundleBenefit: false,
       };
 
   const annualCompare = getAnnualSavings(service.plans, usdToKrw);
@@ -229,7 +260,7 @@ export function ServiceDetailClient({
 
                 <button
                   type="button"
-                  onClick={() => setSelectedPlanId(plan.id)}
+                  onClick={() => handleSelectPlan(plan.id)}
                   className={`mt-4 w-full rounded-xl py-2 text-xs font-semibold transition cursor-pointer ${
                     isSelected
                       ? 'bg-[var(--brand)] text-[var(--brand-text)]'
@@ -275,7 +306,7 @@ export function ServiceDetailClient({
                 <select
                   id="sim-plan"
                   value={selectedPlan.id}
-                  onChange={(e) => setSelectedPlanId(e.target.value)}
+                  onChange={(e) => handleSelectPlan(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-canvas)] px-3 py-2 text-sm"
                 >
                   {service.plans.map((p) => (
@@ -291,16 +322,20 @@ export function ServiceDetailClient({
                   htmlFor="sim-discount"
                   className="block text-xs font-semibold text-[var(--text-secondary)]"
                 >
-                  적용할 할인 혜택
+                  적용 가능한 할인 · 혜택
                 </label>
                 <select
                   id="sim-discount"
-                  value={selectedDiscountId}
+                  value={selectedDiscount ? selectedDiscount.id : 'NONE'}
                   onChange={(e) => setSelectedDiscountId(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-canvas)] px-3 py-2 text-sm"
                 >
-                  <option value="NONE">할인 미적용 (기본 정가)</option>
-                  {service.discounts.map((d) => (
+                  <option value="NONE">
+                    {applicableDiscounts.length === 0
+                      ? '이 요금제에 추가 적용 할인 없음 (정가)'
+                      : '할인 미적용 (기본 정가)'}
+                  </option>
+                  {applicableDiscounts.map((d) => (
                     <option key={d.id} value={d.id}>
                       [{DISCOUNT_CATEGORY_LABELS[d.type]}] {d.title}
                     </option>
@@ -353,9 +388,15 @@ export function ServiceDetailClient({
                 {formatKrw(simulated.annualSavingsKrw)} 절감 (
                 {simulated.effectiveDiscountPercent}%)
               </div>
+            ) : simulated.isBundleBenefit ? (
+              <div className="mt-2 rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand)]">
+                월 정가 동일 · 부가 서비스 포함 혜택
+              </div>
             ) : (
               <div className="mt-2 text-xs text-[var(--text-muted)]">
-                할인 옵션을 선택하면 예상 절감액이 계산됩니다.
+                {applicableDiscounts.length === 0
+                  ? '이미 최저/단독 요금제로 추가 차감 없이 이용합니다.'
+                  : '할인 옵션을 선택하면 예상 절감액이 계산됩니다.'}
               </div>
             )}
           </div>

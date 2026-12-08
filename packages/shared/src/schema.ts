@@ -119,6 +119,8 @@ export const DiscountOfferSchema = z.object({
    */
   discountValue: z.number().nonnegative(),
   summary: z.string(),
+  badgeText: z.string().optional(),
+  applicablePlanIds: z.array(z.string()).optional(),
   conditions: z.array(z.string()),
   caveats: z.array(z.string()),
   startsAt: z.string().optional(),

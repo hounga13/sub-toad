@@ -43,6 +43,7 @@ function pickPrimaryPlan(service: SubscriptionService) {
 function formatShortTip(service: SubscriptionService): string | null {
   const offer = service.discounts[0];
   if (!offer) return null;
+  if (offer.badgeText) return offer.badgeText;
 
   switch (offer.discountType) {
     case 'PERCENT':
@@ -54,7 +55,7 @@ function formatShortTip(service: SubscriptionService): string | null {
     case 'FREE_MONTHS':
       return `${offer.discountValue}개월 무료`;
     case 'BUNDLE':
-      return '묶음 할인';
+      return '묶음 혜택';
   }
 }
 

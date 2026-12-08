@@ -3,6 +3,7 @@ import {
   formatKrw,
   getAnnualSavings,
   getMonthlyEquivalentKrw,
+  isOfferApplicableToPlan,
   validatePromoContent,
   type Catalog,
   type ChangeEvent,
@@ -30,42 +31,55 @@ function pickTopHighlights(catalog: Catalog, usdToKrw: number): HighlightPick[] 
   const picks: HighlightPick[] = [];
 
   for (const service of catalog.services) {
-    const monthlyPlan =
-      service.plans.find((p) => p.billingCycle === 'MONTHLY') ?? service.plans[0];
-    if (!monthlyPlan) continue;
-
-    const baseMonthlyKrw = getMonthlyEquivalentKrw(monthlyPlan, usdToKrw);
     const annual = getAnnualSavings(service.plans, usdToKrw);
+    let chosenPlan =
+      service.plans.find((p) => p.billingCycle === 'MONTHLY') ?? service.plans[0];
+    if (!chosenPlan) continue;
 
     let bestOffer = service.discounts[0];
-    let bestMonthlyAfter = baseMonthlyKrw;
+    let bestCalc = bestOffer
+      ? calculateDiscountedMonthlyKrw(
+          getMonthlyEquivalentKrw(chosenPlan, usdToKrw),
+          bestOffer,
+          chosenPlan,
+        )
+      : null;
 
-    for (const offer of service.discounts) {
-      const calc = calculateDiscountedMonthlyKrw(baseMonthlyKrw, offer);
-      if (calc.discountedMonthlyKrw < bestMonthlyAfter) {
-        bestMonthlyAfter = calc.discountedMonthlyKrw;
-        bestOffer = offer;
+    for (const plan of service.plans) {
+      const planBase = getMonthlyEquivalentKrw(plan, usdToKrw);
+      for (const offer of service.discounts) {
+        if (!isOfferApplicableToPlan(plan, offer)) continue;
+        const calc = calculateDiscountedMonthlyKrw(planBase, offer, plan);
+        if (
+          calc.monthlySavingsKrw > 0 &&
+          (!bestCalc || calc.monthlySavingsKrw > bestCalc.monthlySavingsKrw)
+        ) {
+          chosenPlan = plan;
+          bestOffer = offer;
+          bestCalc = calc;
+        }
       }
     }
 
-    if (!bestOffer) continue;
-    const calc = calculateDiscountedMonthlyKrw(baseMonthlyKrw, bestOffer);
+    if (!bestOffer || !bestCalc || bestCalc.monthlySavingsKrw <= 0) continue;
+
+    const baseMonthlyKrw = bestCalc.baseMonthlyKrw;
     const annualSavingsKrw = Math.max(
-      calc.annualSavingsKrw,
+      bestCalc.annualSavingsKrw,
       annual?.savingsKrw ?? 0,
     );
 
     picks.push({
       serviceName: service.name,
-      planName: monthlyPlan.name,
+      planName: chosenPlan.name,
       baseMonthlyKrw,
-      discountedMonthlyKrw: calc.discountedMonthlyKrw,
+      discountedMonthlyKrw: bestCalc.discountedMonthlyKrw,
       discountTitle: bestOffer.title,
       discountPercent:
         bestOffer.discountType === 'PERCENT'
           ? Math.round(bestOffer.discountValue)
-          : calc.effectiveDiscountPercent > 0
-            ? calc.effectiveDiscountPercent
+          : bestCalc.effectiveDiscountPercent > 0
+            ? bestCalc.effectiveDiscountPercent
             : undefined,
       annualSavingsKrw,
       caveat: bestOffer.caveats[0] ?? '적용 전 공식 페이지 조건 확인 권장',

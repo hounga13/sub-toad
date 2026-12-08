@@ -37,6 +37,7 @@ interface ServiceRow {
   perPersonKrw: number;
   bestDiscountTitle: string;
   bestDiscountedMonthlyKrw: number;
+  hasDirectDiscount: boolean;
 }
 
 export function SubscriptionExplorer({
@@ -93,12 +94,31 @@ export function SubscriptionExplorer({
 
         let bestDiscountedMonthlyKrw = monthlyKrw;
         let bestDiscountTitle = '기본가';
+        let hasDirectDiscount = false;
+        let bundleTipTitle: string | null = null;
+
         for (const offer of service.discounts) {
-          const calc = calculateDiscountedMonthlyKrw(monthlyKrw, offer);
+          const calc = calculateDiscountedMonthlyKrw(
+            monthlyKrw,
+            offer,
+            representativePlan,
+          );
+          if (!calc.applied) continue;
+
+          if (calc.isBundleBenefit) {
+            bundleTipTitle = bundleTipTitle ?? (offer.badgeText ?? offer.title);
+            continue;
+          }
+
           if (calc.discountedMonthlyKrw < bestDiscountedMonthlyKrw) {
             bestDiscountedMonthlyKrw = calc.discountedMonthlyKrw;
-            bestDiscountTitle = offer.title;
+            bestDiscountTitle = offer.badgeText ?? offer.title;
+            hasDirectDiscount = true;
           }
+        }
+
+        if (!hasDirectDiscount && bundleTipTitle) {
+          bestDiscountTitle = bundleTipTitle;
         }
 
         return {
@@ -108,6 +128,7 @@ export function SubscriptionExplorer({
           perPersonKrw,
           bestDiscountTitle,
           bestDiscountedMonthlyKrw,
+          hasDirectDiscount,
         };
       });
   }, [catalog.services, selectedCategory, query, cyclePreference, onlyShared, usdToKrw]);
@@ -373,7 +394,13 @@ export function SubscriptionExplorer({
                   </td>
 
                   <td data-label="할인 체감가">
-                    <div className="font-bold tabular-nums text-[var(--positive)]">
+                    <div
+                      className={`font-bold tabular-nums ${
+                        row.hasDirectDiscount
+                          ? 'text-[var(--positive)]'
+                          : 'text-[var(--text-primary)]'
+                      }`}
+                    >
                       {formatKrw(row.bestDiscountedMonthlyKrw)}
                     </div>
                     <div className="max-w-[200px] truncate text-[11px] text-[var(--text-muted)]">

@@ -72,6 +72,10 @@
           "discountType": "FIXED_KRW",
           "discountValue": 600,
           "summary": "네이버플러스(월 4,900원) 혜택으로 광고형 스탠다드를 선택 이용합니다.",
+          "badgeText": "네이버+ 4,900원",
+          "applicablePlanIds": [
+            "netflix-ad-standard"
+          ],
           "conditions": [
             "네이버플러스 유료 구독",
             "광고형 요금제 연동"
@@ -93,6 +97,11 @@
           "discountType": "FIXED_KRW",
           "discountValue": 2000,
           "summary": "KT·LG U+ 초이스 요금제 선택 시 스탠다드·프리미엄을 묶음 할인합니다.",
+          "badgeText": "통신사 -2,000원",
+          "applicablePlanIds": [
+            "netflix-standard",
+            "netflix-premium"
+          ],
           "conditions": [
             "대상 5G 요금제",
             "통신사 앱 부가서비스 신청"
@@ -145,6 +154,10 @@
           "discountType": "FIXED_KRW",
           "discountValue": 1000,
           "summary": "T 우주 결합 이용 시 정가 대비 월 1,000원 이상 절감 + 추가 제휴 혜택을 받습니다.",
+          "badgeText": "T우주 -1,000원",
+          "applicablePlanIds": [
+            "yt-individual"
+          ],
           "conditions": [
             "T 우주 계정 가입",
             "타 통신사도 일부 상품 가능"
@@ -166,6 +179,10 @@
           "discountType": "PERCENT",
           "discountValue": 20,
           "summary": "디지털 구독 할인 카드로 웹 정기결제 시 월 최대 20% 청구 할인이 적용됩니다.",
+          "badgeText": "카드 최대 20%↓",
+          "applicablePlanIds": [
+            "yt-individual"
+          ],
           "conditions": [
             "전월 실적 충족",
             "웹 정기결제 등록"
@@ -233,6 +250,10 @@
           "discountType": "FIXED_KRW",
           "discountValue": 2400,
           "summary": "아이폰 사용자도 Safari·크롬 웹에서 가입하면 10,900원 대신 8,500원으로 이용합니다.",
+          "badgeText": "웹결제 8,500원",
+          "applicablePlanIds": [
+            "yt-lite-ios"
+          ],
           "conditions": [
             "웹 브라우저 유튜브 로그인 결제"
           ],
@@ -314,6 +335,11 @@
           "discountType": "PERCENT",
           "discountValue": 17,
           "summary": "스탠다드 연 115,000원(월 9,580원) · 프리미엄 연 165,000원으로 약 17% 절감됩니다.",
+          "badgeText": "연간 17%↓",
+          "applicablePlanIds": [
+            "disney-standard-monthly",
+            "disney-premium-monthly"
+          ],
           "conditions": [
             "공식 웹 연간 멤버십 선택"
           ],
@@ -395,6 +421,10 @@
           "discountType": "PERCENT",
           "discountValue": 27,
           "summary": "연간 118,800원 결제 시 월 9,900원 수준으로 이용할 수 있습니다.",
+          "badgeText": "연간 월 9,900원",
+          "applicablePlanIds": [
+            "tving-standard-monthly"
+          ],
           "conditions": [
             "웹·모바일 웹 연간권 결제"
           ],
@@ -475,6 +505,11 @@
           "discountType": "PERCENT",
           "discountValue": 17,
           "summary": "12개월 약정 시 2개월분 무료이며, SKT 우주패스·요금제 결합 할인도 지원됩니다.",
+          "badgeText": "연간 17%↓",
+          "applicablePlanIds": [
+            "wavve-basic",
+            "wavve-standard-monthly"
+          ],
           "conditions": [
             "웹 12개월 이용권 선택",
             "SKT 요금제 결합"
@@ -556,6 +591,10 @@
           "discountType": "PERCENT",
           "discountValue": 45,
           "summary": "대학생 인증 시 개인 요금제(11,990원) 대비 45% 저렴한 월 6,600원에 이용합니다.",
+          "badgeText": "학생 6,600원",
+          "applicablePlanIds": [
+            "spotify-individual"
+          ],
           "conditions": [
             "정규 대학 재학생 인증",
             "연 1회 재인증"
@@ -576,6 +615,10 @@
           "discountType": "PERCENT",
           "discountValue": 25,
           "summary": "2인이 듀오(17,985원)를 나누면 1인당 월 8,990원꼴로 절감됩니다.",
+          "badgeText": "듀오 1인 8,990원",
+          "applicablePlanIds": [
+            "spotify-individual"
+          ],
           "conditions": [
             "동일 주소지 2인"
           ],
@@ -641,6 +684,10 @@
           "discountType": "FIXED_KRW",
           "discountValue": 3400,
           "summary": "UNiDAYS 대학생 인증 시 월 5,500원에 Apple TV+ 일부 혜택과 함께 이용합니다.",
+          "badgeText": "학생 5,500원",
+          "applicablePlanIds": [
+            "apple-music-individual"
+          ],
           "conditions": [
             "UNiDAYS 대학생 인증",
             "최대 48개월"
@@ -706,6 +753,11 @@
           "discountType": "PERCENT",
           "discountValue": 30,
           "summary": "SKT T 멤버십 할인 및 첫 구독 특가 프로모션을 통해 2~3개월 할인 적용이 가능합니다.",
+          "badgeText": "통신사 30%↓",
+          "applicablePlanIds": [
+            "melon-streaming-club",
+            "melon-streaming-plus"
+          ],
           "conditions": [
             "SKT 멤버십 연동 또는 이벤트 대상 계정"
           ],
@@ -787,6 +839,10 @@
           "discountType": "BUNDLE",
           "discountValue": 11900,
           "summary": "기존 Google One 2TB(월 11,900원) 이용자라면 AI Pro 전환 시 추가 부담이 월 17,100원 수준입니다.",
+          "badgeText": "2TB 포함",
+          "applicablePlanIds": [
+            "google-ai-pro"
+          ],
           "conditions": [
             "Google One 2TB 필요 사용자",
             "저장공간 6인 가족 공유"
@@ -854,6 +910,11 @@
           "discountType": "PERCENT",
           "discountValue": 3,
           "summary": "달러($) 결제 시 트래블카드·해외수수료 면제 카드를 쓰면 이중환전·브랜드 수수료를 아낍니다.",
+          "badgeText": "수수료 3%↓",
+          "applicablePlanIds": [
+            "chatgpt-plus-monthly",
+            "chatgpt-team-yearly"
+          ],
           "conditions": [
             "해외 온라인 결제 수수료 면제 카드 등록"
           ],
@@ -919,6 +980,10 @@
           "discountType": "PERCENT",
           "discountValue": 10,
           "summary": "월간($20) 대신 연간($216) 선택 시 매월 $2씩 연간 $24를 아낍니다.",
+          "badgeText": "연간 10%↓",
+          "applicablePlanIds": [
+            "claude-pro-monthly"
+          ],
           "conditions": [
             "Claude 웹 설정에서 연간 선택"
           ],
@@ -984,6 +1049,10 @@
           "discountType": "PERCENT",
           "discountValue": 17,
           "summary": "연간 $200 결제 시 17% 절감되며, SKT 에이닷 등 국내 통신사 제휴 무료/할인 이벤트가 수시 제공됩니다.",
+          "badgeText": "연간 17%↓",
+          "applicablePlanIds": [
+            "perplexity-pro-monthly"
+          ],
           "conditions": [
             "연간 결제 선택 또는 통신사 제휴 코드"
           ],
@@ -1049,6 +1118,11 @@
           "discountType": "PERCENT",
           "discountValue": 100,
           "summary": "학교 이메일(.ac.kr / .edu) 인증 시 개인용 Plus 플랜을 무료로 이용합니다.",
+          "badgeText": "학생 무료",
+          "applicablePlanIds": [
+            "notion-plus-monthly",
+            "notion-plus-yearly"
+          ],
           "conditions": [
             "교육기관 이메일 인증",
             "1인 개인 워크스페이스"
@@ -1090,6 +1164,21 @@
           "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
+          "id": "google-one-2tb-monthly",
+          "name": "Premium 2TB (월간)",
+          "billingCycle": "MONTHLY",
+          "currency": "KRW",
+          "price": 11900,
+          "maxMembers": 6,
+          "isFamilyOrShared": true,
+          "features": [
+            "2TB 용량",
+            "가족 6인 공유"
+          ],
+          "sourceUrl": "https://one.google.com/about/plans",
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
+        },
+        {
           "id": "google-one-2tb-yearly",
           "name": "Premium 2TB (연간)",
           "billingCycle": "YEARLY",
@@ -1115,6 +1204,10 @@
           "discountType": "PERCENT",
           "discountValue": 16,
           "summary": "월 11,900원 대신 연 119,000원으로 2개월분 요금을 아낄 수 있습니다.",
+          "badgeText": "2TB 연간 16%↓",
+          "applicablePlanIds": [
+            "google-one-2tb-monthly"
+          ],
           "conditions": [
             "Google One 연간 청구 선택"
           ],
@@ -1178,9 +1271,14 @@
           "serviceId": "icloud-plus",
           "title": "Apple One 가족 묶음 할인 (월 4,000원↓)",
           "type": "FAMILY",
-          "discountType": "FIXED_KRW",
+          "discountType": "BUNDLE",
           "discountValue": 4000,
           "summary": "Apple Music·TV+·Arcade·iCloud+ 200GB를 개별 구독 대비 묶음으로 절감합니다.",
+          "badgeText": "Apple One 묶음",
+          "applicablePlanIds": [
+            "icloud-200gb",
+            "icloud-2tb"
+          ],
           "conditions": [
             "Apple One 가족 플랜 가입"
           ],
@@ -1262,6 +1360,10 @@
           "discountType": "PERCENT",
           "discountValue": 78,
           "summary": "Personal(8,900원) 대신 Family(11,900원)를 6인이 나누면 1인당 1TB + Office를 1,980원에 이용합니다.",
+          "badgeText": "6인 1인 1,980원",
+          "applicablePlanIds": [
+            "m365-personal-monthly"
+          ],
           "conditions": [
             "최대 6인 가족 그룹 공유"
           ],
@@ -1327,6 +1429,10 @@
           "discountType": "PERCENT",
           "discountValue": 20,
           "summary": "연 46,800원 결제 시 월 3,900원으로 쇼핑 적립과 넷플릭스/티빙 혜택을 유지합니다.",
+          "badgeText": "연간 월 3,900원",
+          "applicablePlanIds": [
+            "naver-plus-monthly"
+          ],
           "conditions": [
             "연간 정기결제 선택"
           ],
@@ -1377,6 +1483,10 @@
           "discountType": "BUNDLE",
           "discountValue": 5000,
           "summary": "쿠팡플레이(스포츠·오리지널)와 이츠 무료배달을 함께 쓰면 단독 OTT 대비 체감 비용이 크게 낮아집니다.",
+          "badgeText": "쿠팡플레이 포함",
+          "applicablePlanIds": [
+            "coupang-wow-monthly"
+          ],
           "conditions": [
             "쿠팡플레이·쿠팡이츠 계정 연동"
           ],
@@ -1441,6 +1551,10 @@
           "discountType": "FREE_MONTHS",
           "discountValue": 2,
           "summary": "KT망 알뜰폰 밀리 결합 요금제 또는 연간 결제(99,000원)로 2개월분을 아낄 수 있습니다.",
+          "badgeText": "연간 2개월 무료",
+          "applicablePlanIds": [
+            "millie-monthly"
+          ],
           "conditions": [
             "제휴 알뜰폰 요금제 또는 연간 구독"
           ],
