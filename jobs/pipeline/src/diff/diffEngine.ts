@@ -1,5 +1,4 @@
 import {
-  formatKrw,
   formatNativePrice,
   getDaysUntilExpiry,
   getMonthlyEquivalentKrw,
@@ -75,19 +74,21 @@ export function computeCatalogDiff(
   );
 
   for (const service of nextCatalog.services) {
-    // 1. 요금제 가격 변동 비교
+    // 1. 요금제 공식 정가 변동 비교 (환율 변동에 의한 노이즈는 제외하고 실제 결제 통화 정가 변경만 감지)
     for (const plan of service.plans) {
       const prevPlan = prevPlanMap.get(plan.id);
       if (!prevPlan) continue;
 
-      const currentMonthlyKrw = getMonthlyEquivalentKrw(plan, usdToKrw);
-      const nativeChanged = prevPlan.price !== plan.price;
-      const krwDelta = currentMonthlyKrw - prevPlan.monthlyEquivalentKrw;
-      // 달러 환산의 미세한 환율 변동(±100원 이하)은 노이즈 방지를 위해 원가 변동 시에만 기록
-      const significantKrwChange = Math.abs(krwDelta) >= 150;
+      const nativeChanged =
+        prevPlan.price !== plan.price || prevPlan.currency !== plan.currency;
 
-      if (nativeChanged || significantKrwChange) {
-        const isIncrease = krwDelta > 0 || plan.price > prevPlan.price;
+      if (nativeChanged) {
+        const currentMonthlyKrw = getMonthlyEquivalentKrw(plan, usdToKrw);
+        const isIncrease =
+          prevPlan.currency === plan.currency
+            ? plan.price > prevPlan.price
+            : currentMonthlyKrw > prevPlan.monthlyEquivalentKrw;
+
         events.push({
           id: `${batchId}-price-${plan.id}`,
           batchId,
@@ -97,9 +98,7 @@ export function computeCatalogDiff(
           serviceName: service.name,
           targetId: plan.id,
           targetName: plan.name,
-          summary: nativeChanged
-            ? `${service.name} '${plan.name}' 정가가 ${formatNativePrice(prevPlan.price, prevPlan.currency)}에서 ${formatNativePrice(plan.price, plan.currency)}로 ${isIncrease ? '인상' : '인하'}되었습니다.`
-            : `${service.name} '${plan.name}' 원화 환산 월 요금이 환율 반영으로 ${formatKrw(prevPlan.monthlyEquivalentKrw)} → ${formatKrw(currentMonthlyKrw)}로 변동되었습니다.`,
+          summary: `${service.name} '${plan.name}' 공식 정가가 ${formatNativePrice(prevPlan.price, prevPlan.currency)}에서 ${formatNativePrice(plan.price, plan.currency)}로 ${isIncrease ? '인상' : '인하'}되었습니다.`,
           previousValue: formatNativePrice(prevPlan.price, prevPlan.currency),
           currentValue: formatNativePrice(plan.price, plan.currency),
           sourceUrl: plan.sourceUrl,

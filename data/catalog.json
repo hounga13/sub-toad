@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T14:26:38+09:00",
+  "updatedAt": "2026-12-08T07:00:00+09:00",
   "services": [
     {
       "id": "netflix",
@@ -27,7 +27,7 @@
             "시간당 일부 광고 포함"
           ],
           "sourceUrl": "https://help.netflix.com/ko/node/24926",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "netflix-standard",
@@ -43,7 +43,7 @@
             "저장 기능 지원"
           ],
           "sourceUrl": "https://help.netflix.com/ko/node/24926",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "netflix-premium",
@@ -59,7 +59,7 @@
             "공간 음향 지원"
           ],
           "sourceUrl": "https://help.netflix.com/ko/node/24926",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00",
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00",
           "notes": "추가 회원(가구 외 공유) 시 별도 요금 발생 가능"
         }
       ],
@@ -83,7 +83,7 @@
           "url": "https://nid.naver.com/membership/my",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "netflix-carrier-kt",
@@ -103,7 +103,7 @@
           "url": "https://www.netflix.com/kr/",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -132,7 +132,7 @@
             "YouTube Music Premium 포함"
           ],
           "sourceUrl": "https://www.youtube.com/premium",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00",
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00",
           "notes": "iOS 앱 인앱 결제 시 수수료로 인해 더 높은 금액이 청구되므로 웹 브라우저 결제 권장"
         }
       ],
@@ -155,7 +155,7 @@
           "url": "https://www.sktuniverse.co.kr/",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "yt-card-kb",
@@ -176,7 +176,7 @@
           "url": "https://www.youtube.com/premium",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -205,7 +205,7 @@
             "일부 광고 포함"
           ],
           "sourceUrl": "https://www.tving.com/pass",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "tving-standard-monthly",
@@ -221,7 +221,7 @@
             "스마트TV 지원"
           ],
           "sourceUrl": "https://www.tving.com/pass",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "tving-standard-yearly",
@@ -237,7 +237,7 @@
             "1080p 화질"
           ],
           "sourceUrl": "https://www.tving.com/pass",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -258,7 +258,7 @@
           "url": "https://www.tving.com/pass",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -286,7 +286,7 @@
             "오프라인 저장 미포함"
           ],
           "sourceUrl": "https://www.spotify.com/kr-ko/premium/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "spotify-individual",
@@ -302,7 +302,7 @@
             "고음질 스트리밍"
           ],
           "sourceUrl": "https://www.spotify.com/kr-ko/premium/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "spotify-duo",
@@ -317,7 +317,7 @@
             "Duo Mix 플레이리스트"
           ],
           "sourceUrl": "https://www.spotify.com/kr-ko/premium/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -338,7 +338,7 @@
           "url": "https://www.spotify.com/kr-ko/duo/",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -367,7 +367,7 @@
             "Apple 기기 완벽 연동"
           ],
           "sourceUrl": "https://www.apple.com/kr/apple-music/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "apple-music-family",
@@ -383,7 +383,7 @@
             "무손실 음원"
           ],
           "sourceUrl": "https://www.apple.com/kr/apple-music/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -405,7 +405,7 @@
           "url": "https://www.apple.com/kr/apple-music/",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -434,7 +434,7 @@
             "음성/이미지 멀티모달"
           ],
           "sourceUrl": "https://openai.com/chatgpt/pricing/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "chatgpt-team-yearly",
@@ -450,7 +450,7 @@
             "기본 학습 데이터 제외"
           ],
           "sourceUrl": "https://openai.com/chatgpt/pricing/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -471,7 +471,7 @@
           "url": "https://openai.com/chatgpt/pricing/",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -500,7 +500,7 @@
             "최신 Claude 모델 우선 접근"
           ],
           "sourceUrl": "https://www.anthropic.com/pricing",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "claude-pro-yearly",
@@ -516,7 +516,7 @@
             "웹 결제 지원"
           ],
           "sourceUrl": "https://www.anthropic.com/pricing",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -537,7 +537,7 @@
           "url": "https://www.anthropic.com/pricing",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -566,7 +566,7 @@
             "커스텀 사이트 게시"
           ],
           "sourceUrl": "https://www.notion.so/pricing",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "notion-plus-yearly",
@@ -582,7 +582,7 @@
             "게스트 최대 100명 초대"
           ],
           "sourceUrl": "https://www.notion.so/pricing",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -604,7 +604,7 @@
           "url": "https://www.notion.so/product/notion-for-education",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -632,7 +632,7 @@
             "최대 5명 추가 가족 공유"
           ],
           "sourceUrl": "https://one.google.com/about/plans",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "google-one-2tb-yearly",
@@ -648,7 +648,7 @@
             "월 환산 약 9,920원"
           ],
           "sourceUrl": "https://one.google.com/about/plans",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -669,7 +669,7 @@
           "url": "https://one.google.com/about/plans",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -698,7 +698,7 @@
             "iCloud 비공개 릴레이"
           ],
           "sourceUrl": "https://support.apple.com/ko-kr/108047",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "icloud-2tb",
@@ -714,7 +714,7 @@
             "가족 공유 6인"
           ],
           "sourceUrl": "https://support.apple.com/ko-kr/108047",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -735,7 +735,7 @@
           "url": "https://www.apple.com/kr/apple-one/",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -764,7 +764,7 @@
             "패밀리 3인 무료 초대"
           ],
           "sourceUrl": "https://nid.naver.com/membership/my",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "naver-plus-yearly",
@@ -780,7 +780,7 @@
             "패밀리 3인 무료 초대"
           ],
           "sourceUrl": "https://nid.naver.com/membership/my",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -801,7 +801,7 @@
           "url": "https://nid.naver.com/membership/my",
           "isAffiliate": false,
           "linkStatus": "OK",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     },
@@ -829,7 +829,7 @@
             "크레마/뷰어 기기 최대 5대 등록"
           ],
           "sourceUrl": "https://www.millie.co.kr/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         },
         {
           "id": "millie-yearly",
@@ -844,7 +844,7 @@
             "월 환산 8,250원"
           ],
           "sourceUrl": "https://www.millie.co.kr/",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ],
       "discounts": [
@@ -866,7 +866,7 @@
           "url": "https://www.millie.co.kr/",
           "isAffiliate": false,
           "linkStatus": "EXPIRING",
-          "lastVerifiedAt": "2026-12-08T14:26:38+09:00"
+          "lastVerifiedAt": "2026-12-08T07:00:00+09:00"
         }
       ]
     }

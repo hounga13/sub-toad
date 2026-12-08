@@ -82,19 +82,8 @@ function pickTopHighlights(catalog: Catalog, usdToKrw: number): HighlightPick[] 
 function buildFacts(
   highlights: HighlightPick[],
   changes: ChangeEvent[],
-  usdToKrw: number,
-  verifiedAt: string,
 ): PromoFact[] {
-  const facts: PromoFact[] = [
-    {
-      serviceName: '기준 환율',
-      label: 'USD/KRW 적용 환율',
-      numericValue: Math.round(usdToKrw),
-      unit: 'KRW',
-      sourceUrl: 'https://open.er-api.com/v6/latest/USD',
-      lastVerifiedAt: verifiedAt,
-    },
-  ];
+  const facts: PromoFact[] = [];
 
   for (const item of highlights) {
     facts.push(
@@ -163,12 +152,7 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
     const koreanDate = `${Number(month)}월 ${Number(day)}일`;
 
     const highlights = pickTopHighlights(input.catalog, input.fxRates.rates.KRW);
-    const facts = buildFacts(
-      highlights,
-      input.changes,
-      input.fxRates.rates.KRW,
-      createdAt,
-    );
+    const facts = buildFacts(highlights, input.changes);
 
     const activeChanges = input.changes.filter((c) => c.type !== 'LINK_BROKEN');
     const topPick = highlights[0];
@@ -201,9 +185,9 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
     const blogMarkdown = [
       `# ${blogTitle}`,
       '',
-      `> ${koreanDate} 오전 확인 기준(USD/KRW ${Math.round(input.fxRates.rates.KRW).toLocaleString('ko-KR')}원 적용)으로 구독 두꺼비가 주요 구독 서비스 요금과 공식 할인 조건을 다시 점검했습니다.`,
+      `> ${koreanDate} 오전 공식 페이지 확인 기준으로 구독 두꺼비가 주요 구독 서비스 요금제와 묶음·이벤트 할인 꿀팁을 다시 점검했습니다.`,
       '',
-      '매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 **연간 결제 전환, 통신사 결합, 학생·가족 요금제**를 확인하면 지출을 차분하게 줄일 수 있습니다.',
+      '매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 **연간 결제 전환, 통신사·멤버십 묶음, 학생·가족 요금제**를 챙기면 지출을 차분하게 줄일 수 있습니다.',
       '',
       '## 오늘의 가격·혜택 변동 요약',
       ...changeLines,

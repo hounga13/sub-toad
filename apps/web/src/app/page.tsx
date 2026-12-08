@@ -20,6 +20,7 @@ export default function HomePage() {
       />
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
+        {/* 1. 첫 화면: 구독료 한눈에 보기 + 오늘의 핵심 변동 */}
         <HeroSummary
           catalog={catalog}
           fxRates={fxRates}
@@ -27,13 +28,16 @@ export default function HomePage() {
           draftCount={draftCount}
         />
 
+        {/* 2. 이벤트 · 묶음 할인 · 실전 꿀팁 피드 (상단 우선 배치) */}
+        <DiscountFeed catalog={catalog} />
+
+        {/* 3. 전체 요금제 상세 비교 & 검색·정렬 */}
         <SubscriptionExplorer
           catalog={catalog}
           usdToKrw={fxRates.rates.KRW}
         />
 
-        <DiscountFeed catalog={catalog} />
-
+        {/* 4. 일일 갱신 관측 로그 */}
         <PipelineHealthPanel batches={batches} />
       </main>
 

@@ -23,6 +23,7 @@ import {
   type SubscriptionPlan,
   type SubscriptionService,
 } from '@sub-toad/shared';
+import { ServiceLogo } from './ServiceLogo';
 
 interface SubscriptionExplorerProps {
   catalog: Catalog;
@@ -396,10 +397,11 @@ export function SubscriptionExplorer({
                 <tr key={row.service.id}>
                   <th scope="row" className="text-left font-normal">
                     <div className="flex items-center gap-2.5">
-                      <span
-                        className="inline-block h-3 w-3 shrink-0 rounded-full"
-                        style={{ backgroundColor: row.service.brandColor }}
-                        aria-hidden="true"
+                      <ServiceLogo
+                        serviceId={row.service.id}
+                        name={row.service.name}
+                        brandColor={row.service.brandColor}
+                        size="sm"
                       />
                       <div>
                         <div className="font-bold text-[var(--text-primary)]">
@@ -417,6 +419,17 @@ export function SubscriptionExplorer({
                       {row.representativePlan.name}
                     </div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                          row.representativePlan.currency === 'USD'
+                            ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                            : 'bg-[var(--bg-muted)] text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        {row.representativePlan.currency === 'USD'
+                          ? '달러 결제'
+                          : '원화 결제'}
+                      </span>
                       <span className="tabular-nums">
                         {formatNativePrice(
                           row.representativePlan.price,
@@ -434,9 +447,26 @@ export function SubscriptionExplorer({
                   </td>
 
                   <td data-label="월 환산 요금" className="tabular-nums">
-                    <span className="text-base font-bold text-[var(--text-primary)]">
-                      {formatKrw(row.monthlyKrw)}
-                    </span>
+                    {row.representativePlan.currency === 'USD' ? (
+                      <div>
+                        <div className="text-base font-bold text-[var(--text-primary)]">
+                          {formatNativePrice(
+                            row.representativePlan.billingCycle === 'YEARLY'
+                              ? row.representativePlan.price / 12
+                              : row.representativePlan.price,
+                            'USD',
+                          )}
+                          /월
+                        </div>
+                        <div className="text-[11px] text-[var(--text-muted)]">
+                          참고 약 {formatKrw(row.monthlyKrw)}
+                        </div>
+                      </div>
+                    ) : (
+                      <span className="text-base font-bold text-[var(--text-primary)]">
+                        {formatKrw(row.monthlyKrw)}
+                      </span>
+                    )}
                   </td>
 
                   <td data-label="최대 할인 체감가">
@@ -489,17 +519,26 @@ export function SubscriptionExplorer({
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span
-                      className="inline-block h-3 w-3 rounded-full"
-                      style={{ backgroundColor: row.service.brandColor }}
-                      aria-hidden="true"
+                    <ServiceLogo
+                      serviceId={row.service.id}
+                      name={row.service.name}
+                      brandColor={row.service.brandColor}
+                      size="sm"
                     />
                     <span className="text-xs font-semibold text-[var(--text-muted)]">
                       {SERVICE_CATEGORY_LABELS[row.service.category]}
                     </span>
                   </div>
-                  <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
-                    {formatVerifiedDate(row.representativePlan.lastVerifiedAt)} 확인
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      row.representativePlan.currency === 'USD'
+                        ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                        : 'bg-[var(--bg-muted)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {row.representativePlan.currency === 'USD'
+                      ? '달러 결제'
+                      : '원화 결제'}
                   </span>
                 </div>
 

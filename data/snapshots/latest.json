@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
-  "capturedAt": "2026-12-08T14:26:37+09:00",
-  "usdToKrw": 1312.79,
+  "capturedAt": "2026-12-08T07:00:00+09:00",
+  "usdToKrw": 1420,
   "plans": [
     {
       "serviceId": "netflix",
@@ -143,7 +143,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26260,
+      "monthlyEquivalentKrw": 28400,
       "sourceUrl": "https://openai.com/chatgpt/pricing/"
     },
     {
@@ -154,7 +154,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 32820,
+      "monthlyEquivalentKrw": 35500,
       "sourceUrl": "https://openai.com/chatgpt/pricing/"
     },
     {
@@ -165,7 +165,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26260,
+      "monthlyEquivalentKrw": 28400,
       "sourceUrl": "https://www.anthropic.com/pricing"
     },
     {
@@ -176,7 +176,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 23630,
+      "monthlyEquivalentKrw": 25560,
       "sourceUrl": "https://www.anthropic.com/pricing"
     },
     {
@@ -187,7 +187,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 12,
-      "monthlyEquivalentKrw": 15750,
+      "monthlyEquivalentKrw": 17040,
       "sourceUrl": "https://www.notion.so/pricing"
     },
     {
@@ -198,7 +198,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 120,
-      "monthlyEquivalentKrw": 13130,
+      "monthlyEquivalentKrw": 14200,
       "sourceUrl": "https://www.notion.so/pricing"
     },
     {

@@ -10,6 +10,7 @@ import {
   type DiscountCategory,
 } from '@sub-toad/shared';
 import { SafeExternalLinkButton } from './SafeExternalLinkModal';
+import { ServiceLogo } from './ServiceLogo';
 
 interface DiscountFeedProps {
   catalog: Catalog;
@@ -36,7 +37,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
   }, [allOffers, selectedType]);
 
   const discountTypes: Array<{ id: DiscountCategory | 'ALL'; label: string }> = [
-    { id: 'ALL', label: '전체 혜택' },
+    { id: 'ALL', label: '전체 꿀팁' },
     ...(Object.keys(DISCOUNT_CATEGORY_LABELS) as DiscountCategory[]).map(
       (k) => ({
         id: k,
@@ -53,11 +54,11 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
             id="discount-feed-heading"
             className="text-xl font-bold text-[var(--text-primary)]"
           >
-            실전 구독 할인 · 결합 혜택 피드
+            이벤트 · 묶음 할인 실전 꿀팁
           </h2>
           <p className="text-sm text-[var(--text-secondary)]">
             통신사 결합, 카드 청구할인, 학생·가족·연간 결제 조건과 공식 안내
-            링크 상태를 함께 제공합니다.
+            링크 상태를 바로 확인하세요.
           </p>
         </div>
 
@@ -70,7 +71,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
               className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                 selectedType === dt.id
                   ? 'bg-[var(--brand)] text-[var(--brand-text)]'
-                  : 'bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  : 'border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {dt.label}
@@ -95,13 +96,19 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <ServiceLogo
+                      serviceId={service.id}
+                      name={service.name}
+                      brandColor={service.brandColor}
+                      size="sm"
+                    />
+                    <span className="text-xs font-bold text-[var(--text-primary)]">
+                      {service.name}
+                    </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand)]">
                       <Tag className="h-3 w-3" aria-hidden="true" />
                       {DISCOUNT_CATEGORY_LABELS[offer.type]}
-                    </span>
-                    <span className="text-xs font-bold text-[var(--text-secondary)]">
-                      {service.name}
                     </span>
                   </div>
 

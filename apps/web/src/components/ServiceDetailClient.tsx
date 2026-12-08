@@ -23,6 +23,7 @@ import {
   type SubscriptionService,
 } from '@sub-toad/shared';
 import { SafeExternalLinkButton } from './SafeExternalLinkModal';
+import { ServiceLogo } from './ServiceLogo';
 import { ToadMascot } from './ToadMascot';
 
 interface ServiceDetailClientProps {
@@ -81,26 +82,30 @@ export function ServiceDetailClient({
 
       {/* 상단 서비스 헤더 */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[var(--border)] bg-[var(--bg-surface)] p-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span
-              className="inline-block h-3.5 w-3.5 rounded-full"
-              style={{ backgroundColor: service.brandColor }}
-              aria-hidden="true"
-            />
-            <span className="rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand)]">
-              {SERVICE_CATEGORY_LABELS[service.category]}
-            </span>
-            <span className="text-xs text-[var(--text-muted)]">
-              {service.englishName}
-            </span>
+        <div className="flex items-start gap-4">
+          <ServiceLogo
+            serviceId={service.id}
+            name={service.name}
+            brandColor={service.brandColor}
+            size="lg"
+            className="mt-1"
+          />
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand)]">
+                {SERVICE_CATEGORY_LABELS[service.category]}
+              </span>
+              <span className="text-xs text-[var(--text-muted)]">
+                {service.englishName}
+              </span>
+            </div>
+            <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+              {service.name} 요금제 · 할인 상세 비교
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              {service.tagline}
+            </p>
           </div>
-          <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-            {service.name} 요금제 · 할인 상세 비교
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            {service.tagline}
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -150,9 +155,20 @@ export function ServiceDetailClient({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
-                      {plan.billingCycle === 'YEARLY' ? '연간 결제' : '월간 결제'}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
+                        {plan.billingCycle === 'YEARLY' ? '연간 결제' : '월간 결제'}
+                      </span>
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                          plan.currency === 'USD'
+                            ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                            : 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                        }`}
+                      >
+                        {plan.currency === 'USD' ? '달러 결제' : '원화 결제'}
+                      </span>
+                    </div>
                     <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
                       {plan.lastVerifiedAt.slice(0, 10)} 확인
                     </span>
@@ -164,16 +180,22 @@ export function ServiceDetailClient({
 
                   <div className="mt-3">
                     <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                      {formatKrw(monthlyKrw)}
+                      {formatNativePrice(plan.price, plan.currency)}
                       <span className="text-sm font-medium text-[var(--text-muted)]">
-                        /월 환산
+                        /{plan.billingCycle === 'YEARLY' ? '년' : '월'}
                       </span>
                     </div>
-                    <div className="text-xs tabular-nums text-[var(--text-muted)]">
-                      공식 청구액:{' '}
-                      {formatNativePrice(plan.price, plan.currency)}/
-                      {plan.billingCycle === 'YEARLY' ? '년' : '월'}
-                    </div>
+                    {plan.currency === 'USD' ? (
+                      <div className="text-xs tabular-nums text-[var(--text-muted)]">
+                        참고 원화 환산 약 {formatKrw(monthlyKrw)}/월
+                      </div>
+                    ) : (
+                      plan.billingCycle === 'YEARLY' && (
+                        <div className="text-xs tabular-nums text-[var(--text-muted)]">
+                          월 환산 {formatKrw(monthlyKrw)}/월
+                        </div>
+                      )
+                    )}
                   </div>
 
                   {plan.isFamilyOrShared && (

@@ -41,4 +41,17 @@ describe('diffEngine', () => {
     assert.ok(types.has('NEW_DISCOUNT'));
     assert.ok(types.has('DISCOUNT_EXPIRING'));
   });
+
+  it('USD/KRW 환율만 바뀌고 USD 공식 정가가 동일할 때는 가격 변동 이벤트를 생성하지 않는다', () => {
+    const prevFx: FxRates = { ...fx, rates: { KRW: 1300 } };
+    const nextFx: FxRates = { ...fx, rates: { KRW: 1450 } };
+    const prevSnap = buildPriceSnapshot(catalog, prevFx, now);
+
+    const events = computeCatalogDiff(prevSnap, catalog, nextFx, 'batch-fx', now);
+    const priceEvents = events.filter(
+      (e) => e.type === 'PRICE_INCREASE' || e.type === 'PRICE_DECREASE',
+    );
+
+    assert.equal(priceEvents.length, 0);
+  });
 });
