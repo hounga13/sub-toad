@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Clock, Tag } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import {
   DISCOUNT_CATEGORY_LABELS,
   getDaysUntilExpiry,
@@ -37,7 +37,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
   }, [allOffers, selectedType]);
 
   const discountTypes: Array<{ id: DiscountCategory | 'ALL'; label: string }> = [
-    { id: 'ALL', label: '전체 꿀팁' },
+    { id: 'ALL', label: '전체' },
     ...(Object.keys(DISCOUNT_CATEGORY_LABELS) as DiscountCategory[]).map(
       (k) => ({
         id: k,
@@ -47,20 +47,14 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
   ];
 
   return (
-    <section aria-labelledby="discount-feed-heading" className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2
-            id="discount-feed-heading"
-            className="text-xl font-bold text-[var(--text-primary)]"
-          >
-            이벤트 · 묶음 할인 실전 꿀팁
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)]">
-            통신사 결합, 카드 청구할인, 학생·가족·연간 결제 조건과 공식 안내
-            링크 상태를 바로 확인하세요.
-          </p>
-        </div>
+    <section aria-labelledby="discount-feed-heading" className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2
+          id="discount-feed-heading"
+          className="text-lg font-bold text-[var(--text-primary)]"
+        >
+          할인 · 묶음 꿀팁
+        </h2>
 
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="할인 유형 필터">
           {discountTypes.map((dt) => (
@@ -80,85 +74,78 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map(({ service, offer, daysLeft }) => {
-          const statusStyle =
-            offer.linkStatus === 'OK'
-              ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
-              : offer.linkStatus === 'EXPIRING'
-                ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
-                : 'bg-[var(--danger-soft)] text-[var(--danger)]';
+          const showAlertBadge =
+            offer.linkStatus === 'EXPIRING' || offer.linkStatus === 'BROKEN';
 
           return (
             <article
               key={offer.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-5"
+              className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-4"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <ServiceLogo
                       serviceId={service.id}
                       name={service.name}
                       brandColor={service.brandColor}
                       size="sm"
                     />
-                    <span className="text-xs font-bold text-[var(--text-primary)]">
+                    <span className="truncate text-xs font-bold text-[var(--text-primary)]">
                       {service.name}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand)]">
-                      <Tag className="h-3 w-3" aria-hidden="true" />
+                    <span className="shrink-0 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand)]">
                       {DISCOUNT_CATEGORY_LABELS[offer.type]}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
-                    {daysLeft !== null && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--text-secondary)]">
-                        <Clock className="h-3 w-3" aria-hidden="true" />
-                        {daysLeft >= 0 ? `D-${daysLeft}` : '기간 경과'}
+                  <div className="flex shrink-0 items-center gap-1">
+                    {daysLeft !== null && daysLeft <= 14 && (
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[var(--warning-soft)] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--warning)]">
+                        <Clock className="h-2.5 w-2.5" aria-hidden="true" />
+                        {daysLeft >= 0 ? `D-${daysLeft}` : '종료'}
                       </span>
                     )}
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusStyle}`}
-                    >
-                      {LINK_STATUS_LABELS[offer.linkStatus]}
-                    </span>
+                    {showAlertBadge && (
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          offer.linkStatus === 'EXPIRING'
+                            ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                            : 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                        }`}
+                      >
+                        {LINK_STATUS_LABELS[offer.linkStatus]}
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                <h3 className="mt-3 text-base font-bold text-[var(--text-primary)]">
+                <h3 className="mt-2.5 text-sm font-bold leading-snug text-[var(--text-primary)]">
                   {offer.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {offer.summary}
                 </p>
 
-                <div className="mt-3 space-y-2 rounded-xl bg-[var(--bg-elevated)] p-3 text-xs">
-                  <div>
-                    <span className="font-semibold text-[var(--text-primary)]">
-                      적용 조건:
-                    </span>{' '}
-                    <span className="text-[var(--text-secondary)]">
-                      {offer.conditions.join(' · ')}
-                    </span>
-                  </div>
-                  {offer.caveats.length > 0 && (
-                    <div>
-                      <span className="font-semibold text-[var(--warning)]">
-                        유의사항:
-                      </span>{' '}
-                      <span className="text-[var(--text-secondary)]">
-                        {offer.caveats.join(' · ')}
+                {offer.conditions.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap gap-1">
+                    {offer.conditions.slice(0, 2).map((cond, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded-md bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                      >
+                        {cond}
                       </span>
-                    </div>
-                  )}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
                 <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
-                  최종 확인: {offer.lastVerifiedAt.slice(0, 10)}
+                  {offer.lastVerifiedAt.slice(5, 10).replace('-', '.')} 확인
                 </span>
                 <SafeExternalLinkButton
                   url={offer.url}
@@ -166,6 +153,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
                   serviceName={service.name}
                   status={offer.linkStatus}
                   isAffiliate={offer.isAffiliate}
+                  label="바로가기"
                 />
               </div>
             </article>

@@ -40,12 +40,67 @@
       "serviceId": "youtube-premium",
       "serviceName": "유튜브 프리미엄",
       "planId": "yt-individual",
-      "planName": "개인 멤버십 (웹 결제 기준)",
+      "planName": "개인 (웹 결제)",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
       "price": 14900,
       "monthlyEquivalentKrw": 14900,
       "sourceUrl": "https://www.youtube.com/premium"
+    },
+    {
+      "serviceId": "youtube-lite",
+      "serviceName": "유튜브 라이트",
+      "planId": "yt-lite-web",
+      "planName": "라이트 (웹·안드로이드)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 8500,
+      "monthlyEquivalentKrw": 8500,
+      "sourceUrl": "https://www.youtube.com/premium"
+    },
+    {
+      "serviceId": "youtube-lite",
+      "serviceName": "유튜브 라이트",
+      "planId": "yt-lite-ios",
+      "planName": "라이트 (iOS 인앱)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 10900,
+      "monthlyEquivalentKrw": 10900,
+      "sourceUrl": "https://www.youtube.com/premium"
+    },
+    {
+      "serviceId": "disney-plus",
+      "serviceName": "디즈니+",
+      "planId": "disney-standard-monthly",
+      "planName": "스탠다드 (월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 11500,
+      "monthlyEquivalentKrw": 11500,
+      "sourceUrl": "https://www.disneyplus.com/ko-kr"
+    },
+    {
+      "serviceId": "disney-plus",
+      "serviceName": "디즈니+",
+      "planId": "disney-standard-yearly",
+      "planName": "스탠다드 (연간)",
+      "billingCycle": "YEARLY",
+      "currency": "KRW",
+      "price": 115000,
+      "monthlyEquivalentKrw": 9580,
+      "sourceUrl": "https://www.disneyplus.com/ko-kr"
+    },
+    {
+      "serviceId": "disney-plus",
+      "serviceName": "디즈니+",
+      "planId": "disney-premium-monthly",
+      "planName": "프리미엄 (월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 16500,
+      "monthlyEquivalentKrw": 16500,
+      "sourceUrl": "https://www.disneyplus.com/ko-kr"
     },
     {
       "serviceId": "tving",
@@ -81,14 +136,47 @@
       "sourceUrl": "https://www.tving.com/pass"
     },
     {
-      "serviceId": "spotify",
-      "serviceName": "스포티파이",
-      "planId": "spotify-basic",
-      "planName": "베이직 (광고 제거 전용)",
+      "serviceId": "wavve",
+      "serviceName": "웨이브",
+      "planId": "wavve-basic",
+      "planName": "베이직 (월간)",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
       "price": 7900,
       "monthlyEquivalentKrw": 7900,
+      "sourceUrl": "https://www.wavve.com/voucher/index.html"
+    },
+    {
+      "serviceId": "wavve",
+      "serviceName": "웨이브",
+      "planId": "wavve-standard-monthly",
+      "planName": "스탠다드 (월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 10900,
+      "monthlyEquivalentKrw": 10900,
+      "sourceUrl": "https://www.wavve.com/voucher/index.html"
+    },
+    {
+      "serviceId": "wavve",
+      "serviceName": "웨이브",
+      "planId": "wavve-standard-yearly",
+      "planName": "스탠다드 (연간)",
+      "billingCycle": "YEARLY",
+      "currency": "KRW",
+      "price": 109000,
+      "monthlyEquivalentKrw": 9080,
+      "sourceUrl": "https://www.wavve.com/voucher/index.html"
+    },
+    {
+      "serviceId": "spotify",
+      "serviceName": "스포티파이",
+      "planId": "spotify-basic",
+      "planName": "베이직 (오프라인 제외)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 8690,
+      "monthlyEquivalentKrw": 8690,
       "sourceUrl": "https://www.spotify.com/kr-ko/premium/"
     },
     {
@@ -98,8 +186,8 @@
       "planName": "개인 (Individual)",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
-      "price": 10900,
-      "monthlyEquivalentKrw": 10900,
+      "price": 11990,
+      "monthlyEquivalentKrw": 11990,
       "sourceUrl": "https://www.spotify.com/kr-ko/premium/"
     },
     {
@@ -109,9 +197,9 @@
       "planName": "듀오 (Duo · 2인)",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
-      "price": 16350,
-      "monthlyEquivalentKrw": 16350,
-      "sourceUrl": "https://www.spotify.com/kr-ko/premium/"
+      "price": 17985,
+      "monthlyEquivalentKrw": 17990,
+      "sourceUrl": "https://www.spotify.com/kr-ko/duo/"
     },
     {
       "serviceId": "apple-music",
@@ -136,6 +224,61 @@
       "sourceUrl": "https://www.apple.com/kr/apple-music/"
     },
     {
+      "serviceId": "melon",
+      "serviceName": "멜론",
+      "planId": "melon-streaming-club",
+      "planName": "스트리밍 클럽",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 7900,
+      "monthlyEquivalentKrw": 7900,
+      "sourceUrl": "https://www.melon.com/buy/pamphlet/all.htm"
+    },
+    {
+      "serviceId": "melon",
+      "serviceName": "멜론",
+      "planId": "melon-streaming-plus",
+      "planName": "스트리밍 플러스",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 10900,
+      "monthlyEquivalentKrw": 10900,
+      "sourceUrl": "https://www.melon.com/buy/pamphlet/all.htm"
+    },
+    {
+      "serviceId": "google-ai",
+      "serviceName": "Google AI",
+      "planId": "google-ai-plus",
+      "planName": "Google AI Plus",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 7500,
+      "monthlyEquivalentKrw": 7500,
+      "sourceUrl": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
+      "serviceId": "google-ai",
+      "serviceName": "Google AI",
+      "planId": "google-ai-pro",
+      "planName": "Google AI Pro (2TB 포함)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 29000,
+      "monthlyEquivalentKrw": 29000,
+      "sourceUrl": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
+      "serviceId": "google-ai",
+      "serviceName": "Google AI",
+      "planId": "google-ai-ultra",
+      "planName": "Google AI Ultra (5배)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 119000,
+      "monthlyEquivalentKrw": 119000,
+      "sourceUrl": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
       "serviceId": "chatgpt-plus",
       "serviceName": "ChatGPT Plus",
       "planId": "chatgpt-plus-monthly",
@@ -150,7 +293,7 @@
       "serviceId": "chatgpt-plus",
       "serviceName": "ChatGPT Plus",
       "planId": "chatgpt-team-yearly",
-      "planName": "Team (연간 결제 · 1인당)",
+      "planName": "Team (연간 · 1인)",
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
@@ -178,6 +321,28 @@
       "price": 216,
       "monthlyEquivalentKrw": 25560,
       "sourceUrl": "https://www.anthropic.com/pricing"
+    },
+    {
+      "serviceId": "perplexity-pro",
+      "serviceName": "Perplexity Pro",
+      "planId": "perplexity-pro-monthly",
+      "planName": "Pro (월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "USD",
+      "price": 20,
+      "monthlyEquivalentKrw": 28400,
+      "sourceUrl": "https://www.perplexity.ai/pro"
+    },
+    {
+      "serviceId": "perplexity-pro",
+      "serviceName": "Perplexity Pro",
+      "planId": "perplexity-pro-yearly",
+      "planName": "Pro (연간)",
+      "billingCycle": "YEARLY",
+      "currency": "USD",
+      "price": 200,
+      "monthlyEquivalentKrw": 23670,
+      "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
       "serviceId": "notion-plus",
@@ -246,8 +411,41 @@
       "sourceUrl": "https://support.apple.com/ko-kr/108047"
     },
     {
+      "serviceId": "microsoft-365",
+      "serviceName": "Microsoft 365",
+      "planId": "m365-personal-monthly",
+      "planName": "Personal (1인 · 월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 8900,
+      "monthlyEquivalentKrw": 8900,
+      "sourceUrl": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products"
+    },
+    {
+      "serviceId": "microsoft-365",
+      "serviceName": "Microsoft 365",
+      "planId": "m365-family-monthly",
+      "planName": "Family (6인 · 월간)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 11900,
+      "monthlyEquivalentKrw": 11900,
+      "sourceUrl": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products"
+    },
+    {
+      "serviceId": "microsoft-365",
+      "serviceName": "Microsoft 365",
+      "planId": "m365-family-yearly",
+      "planName": "Family (6인 · 연간)",
+      "billingCycle": "YEARLY",
+      "currency": "KRW",
+      "price": 119000,
+      "monthlyEquivalentKrw": 9920,
+      "sourceUrl": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products"
+    },
+    {
       "serviceId": "naver-plus",
-      "serviceName": "네이버플러스 멤버십",
+      "serviceName": "네이버플러스",
       "planId": "naver-plus-monthly",
       "planName": "월간 이용권",
       "billingCycle": "MONTHLY",
@@ -258,7 +456,7 @@
     },
     {
       "serviceId": "naver-plus",
-      "serviceName": "네이버플러스 멤버십",
+      "serviceName": "네이버플러스",
       "planId": "naver-plus-yearly",
       "planName": "연간 이용권",
       "billingCycle": "YEARLY",
@@ -268,10 +466,21 @@
       "sourceUrl": "https://nid.naver.com/membership/my"
     },
     {
+      "serviceId": "coupang-wow",
+      "serviceName": "쿠팡 와우",
+      "planId": "coupang-wow-monthly",
+      "planName": "와우 멤버십",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 7890,
+      "monthlyEquivalentKrw": 7890,
+      "sourceUrl": "https://www.coupang.com/"
+    },
+    {
       "serviceId": "millie",
       "serviceName": "밀리의 서재",
       "planId": "millie-monthly",
-      "planName": "전자책 월 정기구독",
+      "planName": "월 정기구독",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
       "price": 9900,
@@ -282,7 +491,7 @@
       "serviceId": "millie",
       "serviceName": "밀리의 서재",
       "planId": "millie-yearly",
-      "planName": "전자책 연 정기구독",
+      "planName": "연 정기구독",
       "billingCycle": "YEARLY",
       "currency": "KRW",
       "price": 99000,
@@ -294,7 +503,7 @@
     {
       "discountId": "netflix-naver-plus",
       "serviceId": "netflix",
-      "title": "네이버플러스 멤버십 × 넷플릭스 광고형 스탠다드",
+      "title": "네이버플러스 × 넷플릭스 광고형 결합",
       "url": "https://nid.naver.com/membership/my",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
@@ -302,14 +511,14 @@
     {
       "discountId": "netflix-carrier-kt",
       "serviceId": "netflix",
-      "title": "KT/LG U+ 요금제 OTT 초이스 할인",
+      "title": "통신사 5G OTT 초이스 결합 할인",
       "url": "https://www.netflix.com/kr/",
       "linkStatus": "OK"
     },
     {
       "discountId": "yt-skt-udok",
       "serviceId": "youtube-premium",
-      "title": "SKT 우주패스 / T 우주 유튜브 프리미엄 할인",
+      "title": "SKT T 우주패스 유튜브 결합 할인",
       "url": "https://www.sktuniverse.co.kr/",
       "expiresAt": "2026-12-20T23:59:59+09:00",
       "linkStatus": "OK"
@@ -317,8 +526,22 @@
     {
       "discountId": "yt-card-kb",
       "serviceId": "youtube-premium",
-      "title": "디지털 구독 특화 신용카드 청구 할인",
+      "title": "디지털 구독 특화 카드 20% 청구할인",
       "url": "https://www.youtube.com/premium",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "yt-lite-web-tip",
+      "serviceId": "youtube-lite",
+      "title": "iOS 대신 웹 브라우저 결제 시 월 2,400원 절감",
+      "url": "https://www.youtube.com/premium",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "disney-annual-17",
+      "serviceId": "disney-plus",
+      "title": "디즈니+ 연간 결제 시 2개월분(17%) 절감",
+      "url": "https://www.disneyplus.com/ko-kr",
       "linkStatus": "OK"
     },
     {
@@ -329,23 +552,51 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "wavve-annual-17",
+      "serviceId": "wavve",
+      "title": "웨이브 연간 이용권 17% 할인 + SKT 결합",
+      "url": "https://www.wavve.com/voucher/index.html",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "spotify-student",
+      "serviceId": "spotify",
+      "title": "스포티파이 대학생 플랜 45% 할인 (월 6,600원)",
+      "url": "https://www.spotify.com/kr-ko/student/",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "spotify-duo-share",
       "serviceId": "spotify",
-      "title": "듀오 플랜 2인 공유 시 1인당 25% 절감",
+      "title": "듀오 2인 공유 시 1인당 25% 절감",
       "url": "https://www.spotify.com/kr-ko/duo/",
       "linkStatus": "OK"
     },
     {
       "discountId": "apple-music-student",
       "serviceId": "apple-music",
-      "title": "대학생 요금제 (월 5,500원 · 약 38% 할인)",
+      "title": "대학생 요금제 월 5,500원 (3,400원 할인)",
       "url": "https://www.apple.com/kr/apple-music/",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "melon-carrier-promo",
+      "serviceId": "melon",
+      "title": "통신사 멤버십 · 카카오페이 첫 결제 할인",
+      "url": "https://www.melon.com/buy/pamphlet/all.htm",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "google-ai-storage-bundle",
+      "serviceId": "google-ai",
+      "title": "Google One 2TB(월 11,900원) 묶음 절감",
+      "url": "https://one.google.com/about/google-ai-plans/",
       "linkStatus": "OK"
     },
     {
       "discountId": "chatgpt-card-fx",
       "serviceId": "chatgpt-plus",
-      "title": "해외결제 수수료 면제 카드(트래블카드 등) 결제",
+      "title": "해외결제 수수료 면제 카드 3% 절감 팁",
       "url": "https://openai.com/chatgpt/pricing/",
       "linkStatus": "OK"
     },
@@ -357,37 +608,58 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "perplexity-carrier-promo",
+      "serviceId": "perplexity-pro",
+      "title": "연간 17% 할인 및 통신사 제휴 프로모션",
+      "url": "https://www.perplexity.ai/pro",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "notion-education-free",
       "serviceId": "notion-plus",
-      "title": "학생·교직원 무료 Education Plus 업그레이드",
+      "title": "학생·교직원 무료 Education Plus (100% 할인)",
       "url": "https://www.notion.so/product/notion-for-education",
       "linkStatus": "OK"
     },
     {
       "discountId": "google-one-annual-16",
       "serviceId": "google-one",
-      "title": "Google One 2TB 연간 결제 시 약 16% 절감",
+      "title": "2TB 연간 결제 시 16% 절감 (2개월 무료)",
       "url": "https://one.google.com/about/plans",
       "linkStatus": "OK"
     },
     {
       "discountId": "icloud-apple-one",
       "serviceId": "icloud-plus",
-      "title": "Apple One 가족 요금제 묶음 할인",
+      "title": "Apple One 가족 묶음 할인 (월 4,000원↓)",
       "url": "https://www.apple.com/kr/apple-one/",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "m365-family-share",
+      "serviceId": "microsoft-365",
+      "title": "Family 6인 공유 시 1인당 월 1,980원 (78% 절감)",
+      "url": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products",
       "linkStatus": "OK"
     },
     {
       "discountId": "naver-plus-annual-20",
       "serviceId": "naver-plus",
-      "title": "연간 이용권 결제 시 월 3,900원 (20% 할인)",
+      "title": "연간 결제 시 월 3,900원 (20% 할인 + OTT)",
       "url": "https://nid.naver.com/membership/my",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "coupang-wow-bundle",
+      "serviceId": "coupang-wow",
+      "title": "쇼핑·배달·쿠팡플레이 OTT 3종 통합 절감",
+      "url": "https://www.coupangplay.com/",
       "linkStatus": "OK"
     },
     {
       "discountId": "millie-mvno-bundle",
       "serviceId": "millie",
-      "title": "알뜰폰(MVNO) 밀리의 서재 결합 요금제 무료/할인",
+      "title": "알뜰폰 결합 무료 및 연간 2개월 무료",
       "url": "https://www.millie.co.kr/",
       "expiresAt": "2026-12-14T23:59:59+09:00",
       "linkStatus": "EXPIRING"

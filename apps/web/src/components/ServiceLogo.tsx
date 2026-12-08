@@ -233,6 +233,136 @@ function renderSymbol(serviceId: string, name: string, brandColor: string) {
         </>
       );
 
+    case 'google-ai':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#1A56DB" />
+          <path
+            d="M20 7.5c1.1 6.7 5.8 11.4 12.5 12.5-6.7 1.1-11.4 5.8-12.5 12.5-1.1-6.7-5.8-11.4-12.5-12.5C14.2 18.9 18.9 14.2 20 7.5z"
+            fill="#93C5FD"
+          />
+          <path
+            d="M20 11.2c.8 4.6 4.2 8 8.8 8.8-4.6.8-8 4.2-8.8 8.8-.8-4.6-4.2-8-8.8-8.8 4.6-.8 8-4.2 8.8-8.8z"
+            fill="#FFFFFF"
+          />
+        </>
+      );
+
+    case 'youtube-lite':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#FFF1F2" />
+          <rect
+            x="6.5"
+            y="10.5"
+            width="27"
+            height="19"
+            rx="5.5"
+            fill="#FFFFFF"
+            stroke="#FF3B30"
+            strokeWidth="2.4"
+          />
+          <path d="M16.5 16l7.5 4-7.5 4v-8z" fill="#FF3B30" />
+          <circle cx="30" cy="11.5" r="4.5" fill="#FF3B30" />
+          <path d="M28.6 9.5v4h2.8" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      );
+
+    case 'disney-plus':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#0A1A4A" />
+          <path
+            d="M8.5 22.5c5.5-7 16.5-8 22.5-2.5"
+            stroke="#38BDF8"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M15.5 19.5v9M11.5 24h8"
+            stroke="#FFFFFF"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M27.5 18.5v7M24 22h7"
+            stroke="#7DD3FC"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+        </>
+      );
+
+    case 'wavve':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#1351F9" />
+          <path
+            d="M8.5 16l4 10 4.2-7.5L21 26l4.2-7.5L29.5 26l2-10"
+            stroke="#FFFFFF"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="30.5" cy="12" r="2" fill="#93C5FD" />
+        </>
+      );
+
+    case 'melon':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#00CD3C" />
+          <path
+            d="M10.5 26V16.5c0-1.7 1.4-3 3.1-3 1.4 0 2.5.9 2.9 2.2l1.5 5.1 1.5-5.1c.4-1.3 1.5-2.2 2.9-2.2 1.7 0 3.1 1.3 3.1 3V26"
+            stroke="#FFFFFF"
+            strokeWidth="2.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="30" cy="14" r="2.2" fill="#FFFFFF" />
+        </>
+      );
+
+    case 'perplexity-pro':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#145863" />
+          <path
+            d="M20 9v22M11 14l9 6 9-6M11 26l9-6 9 6M14 10v20M26 10v20"
+            stroke="#5EEAD4"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      );
+
+    case 'microsoft-365':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#FFFFFF" />
+          <rect x="9.5" y="9.5" width="9.5" height="9.5" rx="1.5" fill="#F25022" />
+          <rect x="21" y="9.5" width="9.5" height="9.5" rx="1.5" fill="#7FBA00" />
+          <rect x="9.5" y="21" width="9.5" height="9.5" rx="1.5" fill="#00A4EF" />
+          <rect x="21" y="21" width="9.5" height="9.5" rx="1.5" fill="#FFB900" />
+        </>
+      );
+
+    case 'coupang-wow':
+      return (
+        <>
+          <rect width="40" height="40" rx="10" fill="#0074E9" />
+          <path
+            d="M9 15.5l3 9.5 3.3-6.5 3.3 6.5 3-9.5"
+            stroke="#FFFFFF"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="27.5" cy="20" r="4.5" stroke="#FBBF24" strokeWidth="2.5" />
+        </>
+      );
+
     default:
       return (
         <>
