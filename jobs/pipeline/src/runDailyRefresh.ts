@@ -20,6 +20,10 @@ import { buildPriceSnapshot, computeCatalogDiff } from './diff/diffEngine.ts';
 import { CuratedCatalogConnector } from './ingestion/curatedCatalogConnector.ts';
 import { DEFAULT_FALLBACK_FX, LiveFxConnector } from './ingestion/fxConnector.ts';
 import { checkCatalogLinks } from './ingestion/linkChecker.ts';
+import {
+  applyCrawledOverrides,
+  runAllBundleScrapers,
+} from './ingestion/scrapers/adapters.ts';
 import { createPublisherRegistry, publishPromoItem } from './publishers/registry.ts';
 import { shouldAutoPublish } from './publishers/types.ts';
 import {
@@ -36,6 +40,7 @@ const PromoQueueSchema = z.array(PromoContentSchema);
 
 export interface RunDailyOptions {
   skipLinkCheck?: boolean;
+  skipScrape?: boolean;
   offline?: boolean;
   publishMode?: PublishMode;
   generator?: ContentGenerator;
@@ -106,12 +111,28 @@ export async function runDailyRefresh(
   const catalogRes = await catalogConnector.fetch(prevCatalog.data);
   notes.push(catalogRes.note);
 
+  const overridden = applyCrawledOverrides(catalogRes.data);
+  if (overridden.appliedCount > 0) {
+    notes.push(
+      `crawled-overrides.json에서 ${overridden.appliedCount}개 요금제 가격을 병합했습니다.`,
+    );
+  }
+
+  const scraperReports = await runAllBundleScrapers({
+    offline: Boolean(options.offline || options.skipScrape),
+    now,
+  });
+  const okScrapes = scraperReports.filter((r) => r.status === 'OK').length;
+  notes.push(
+    `결합 플랫폼 크롤러 ${scraperReports.length}개 실행 (정적 추출 성공 ${okScrapes}건, 나머지 기존 정상 데이터 보존).`,
+  );
+
   // 3. 외부 링크 유효성 & 만료 임박 점검
   const skipLinks =
     options.skipLinkCheck ??
     (process.env.SKIP_LINK_CHECK === 'true' || Boolean(options.offline));
 
-  const linkChecked = await checkCatalogLinks(catalogRes.data, {
+  const linkChecked = await checkCatalogLinks(overridden.catalog, {
     skipNetwork: skipLinks,
     now,
   });
@@ -192,6 +213,7 @@ export async function runDailyRefresh(
     generatedContents: processedGenerated.length,
     publishedContents: publishedCount,
     notes,
+    scraperReports,
   };
 
   writeJsonAtomic(dataPath('fx-rates.json'), fxRes.data, FxRatesSchema);

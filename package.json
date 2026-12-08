@@ -14,6 +14,7 @@
     "typecheck": "npm run typecheck --workspace=@sub-toad/shared && npm run typecheck --workspace=@sub-toad/pipeline && npm run typecheck --workspace=@sub-toad/web",
     "test": "npm run test --workspace=@sub-toad/shared && npm run test --workspace=@sub-toad/pipeline",
     "seed": "tsx jobs/pipeline/src/cli/seed.ts",
+    "crawl:bundles": "tsx jobs/pipeline/src/cli/crawlBundles.ts",
     "pipeline:daily": "tsx jobs/pipeline/src/cli/dailyRefresh.ts",
     "publish:approved": "tsx jobs/pipeline/src/cli/publishApproved.ts"
   },

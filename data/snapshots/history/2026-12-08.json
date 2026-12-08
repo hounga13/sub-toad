@@ -534,13 +534,79 @@
     {
       "serviceId": "uplus-udok",
       "serviceName": "LG U+ 유독",
+      "planId": "udok-google-ai-pro",
+      "planName": "구글 AI Pro 결합 (유독 특가)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 19800,
+      "monthlyEquivalentKrw": 19800,
+      "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "uplus-udok",
+      "serviceName": "LG U+ 유독",
+      "planId": "udok-usoo-ai",
+      "planName": "우수AI + 라이프 쿠폰 (GPT·Gemini·Claude 통합)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 20300,
+      "monthlyEquivalentKrw": 20300,
+      "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "uplus-udok",
+      "serviceName": "LG U+ 유독",
+      "planId": "udok-pick-ai",
+      "planName": "유독Pick AI (검색AI + 특화AI 조합)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 19800,
+      "monthlyEquivalentKrw": 19800,
+      "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "uplus-udok",
+      "serviceName": "LG U+ 유독",
       "planId": "udok-pick-combo",
-      "planName": "유독Pick2 (OTT + 생활혜택 1종)",
+      "planName": "유독Pick2 (OTT + AI/생활혜택 조합)",
       "billingCycle": "MONTHLY",
       "currency": "KRW",
       "price": 13900,
       "monthlyEquivalentKrw": 13900,
       "sourceUrl": "https://www.lguplus.com/pogg/"
+    },
+    {
+      "serviceId": "skt-t-universe",
+      "serviceName": "SKT T 우주",
+      "planId": "t-universe-google-ai-400",
+      "planName": "T 우주 구글 AI 플러스 400GB",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 6900,
+      "monthlyEquivalentKrw": 6900,
+      "sourceUrl": "https://www.sktuniverse.co.kr/"
+    },
+    {
+      "serviceId": "skt-t-universe",
+      "serviceName": "SKT T 우주",
+      "planId": "t-universe-google-ai-2tb",
+      "planName": "T 우주 구글 AI 플러스 2TB",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 10900,
+      "monthlyEquivalentKrw": 10900,
+      "sourceUrl": "https://www.sktuniverse.co.kr/"
+    },
+    {
+      "serviceId": "skt-t-universe",
+      "serviceName": "SKT T 우주",
+      "planId": "t-universe-google-ai-pro",
+      "planName": "T 우주 구글 AI 프로 (5TB)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 26900,
+      "monthlyEquivalentKrw": 26900,
+      "sourceUrl": "https://www.sktuniverse.co.kr/"
     },
     {
       "serviceId": "skt-t-universe",
@@ -565,6 +631,28 @@
       "sourceUrl": "https://www.sktuniverse.co.kr/"
     },
     {
+      "serviceId": "skt-t-universe",
+      "serviceName": "SKT T 우주",
+      "planId": "t-universe-best-ai-ott",
+      "planName": "SKT 베스트 Pro/Max (Google AI + OTT 선택 결합)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 1000,
+      "monthlyEquivalentKrw": 1000,
+      "sourceUrl": "https://www.sktuniverse.co.kr/"
+    },
+    {
+      "serviceId": "kt-subscribe",
+      "serviceName": "KT 구독",
+      "planId": "kt-tving-ad-coffee",
+      "planName": "티빙 광고형 스탠다드 + 메가MGC커피",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 5500,
+      "monthlyEquivalentKrw": 5500,
+      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+    },
+    {
       "serviceId": "kt-subscribe",
       "serviceName": "KT 구독",
       "planId": "kt-tving-standard",
@@ -584,6 +672,28 @@
       "currency": "KRW",
       "price": 9900,
       "monthlyEquivalentKrw": 9900,
+      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+    },
+    {
+      "serviceId": "kt-subscribe",
+      "serviceName": "KT 구독",
+      "planId": "kt-choice-google-ai",
+      "planName": "5G 초이스 구글 AI 플러스 (제미나이+400GB 포함)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 0,
+      "monthlyEquivalentKrw": 0,
+      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+    },
+    {
+      "serviceId": "kt-subscribe",
+      "serviceName": "KT 구독",
+      "planId": "kt-choice-tving-millie",
+      "planName": "티빙·지니·밀리 초이스 (요금제 포함)",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 0,
+      "monthlyEquivalentKrw": 0,
       "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
     },
     {
@@ -622,6 +732,28 @@
     {
       "serviceId": "pickle-plus",
       "serviceName": "피클플러스",
+      "planId": "pickle-google-ai-pro",
+      "planName": "Google AI Pro (2TB) 가족공유 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 5900,
+      "monthlyEquivalentKrw": 5900,
+      "sourceUrl": "https://pickle.plus/"
+    },
+    {
+      "serviceId": "pickle-plus",
+      "serviceName": "피클플러스",
+      "planId": "pickle-apple-one",
+      "planName": "Apple One 가족 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 4470,
+      "monthlyEquivalentKrw": 4470,
+      "sourceUrl": "https://pickle.plus/"
+    },
+    {
+      "serviceId": "pickle-plus",
+      "serviceName": "피클플러스",
       "planId": "pickle-tving",
       "planName": "티빙 프리미엄 파티원",
       "billingCycle": "MONTHLY",
@@ -642,6 +774,17 @@
       "sourceUrl": "https://pickle.plus/"
     },
     {
+      "serviceId": "pickle-plus",
+      "serviceName": "피클플러스",
+      "planId": "pickle-youtube",
+      "planName": "유튜브 프리미엄 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 10900,
+      "monthlyEquivalentKrw": 10900,
+      "sourceUrl": "https://pickle.plus/"
+    },
+    {
       "serviceId": "linkid",
       "serviceName": "링키드",
       "planId": "linkid-disney",
@@ -650,6 +793,28 @@
       "currency": "KRW",
       "price": 3775,
       "monthlyEquivalentKrw": 3780,
+      "sourceUrl": "https://linkid.pw/"
+    },
+    {
+      "serviceId": "linkid",
+      "serviceName": "링키드",
+      "planId": "linkid-wavve",
+      "planName": "웨이브 프리미엄 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 4075,
+      "monthlyEquivalentKrw": 4080,
+      "sourceUrl": "https://linkid.pw/"
+    },
+    {
+      "serviceId": "linkid",
+      "serviceName": "링키드",
+      "planId": "linkid-google-ai",
+      "planName": "Google AI Pro 가족공유 파티원",
+      "billingCycle": "MONTHLY",
+      "currency": "KRW",
+      "price": 6000,
+      "monthlyEquivalentKrw": 6000,
       "sourceUrl": "https://linkid.pw/"
     },
     {
@@ -848,6 +1013,13 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "udok-google-ai-deal",
+      "serviceId": "uplus-udok",
+      "title": "구글 AI Pro 유독 특가 월 19,800원 (정가 29,000원)",
+      "url": "https://www.lguplus.com/pogg/",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "t-universe-open-tip",
       "serviceId": "skt-t-universe",
       "title": "타 통신사 가능 · 유튜브 13,900원 + 제휴 쿠폰",
@@ -855,9 +1027,23 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "t-universe-google-ai-discount",
+      "serviceId": "skt-t-universe",
+      "title": "T 우주 Google AI 플랜 전 등급 상시 할인 (6,900원~)",
+      "url": "https://www.sktuniverse.co.kr/",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "kt-longterm-coupon",
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
+      "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "kt-contentpay-ai",
+      "serviceId": "kt-subscribe",
+      "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
       "linkStatus": "OK"
     },
@@ -871,7 +1057,7 @@
     {
       "discountId": "pickle-leader-free",
       "serviceId": "pickle-plus",
-      "title": "파티장 수수료 0원 · 자동 정산 매칭",
+      "title": "파티장 수수료 0원 · OTT/AI 자동 정산 매칭",
       "url": "https://pickle.plus/",
       "linkStatus": "OK"
     },

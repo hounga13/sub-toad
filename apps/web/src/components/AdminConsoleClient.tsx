@@ -1179,6 +1179,59 @@ export function AdminConsoleClient({
             </div>
           </section>
 
+          {/* 결합 플랫폼 크롤러 상태 */}
+          {batches[0]?.scraperReports && batches[0].scraperReports.length > 0 && (
+            <section className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 space-y-3">
+              <h2 className="text-base font-bold">
+                결합 플랫폼 크롤러 수집 상태
+              </h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border)] text-[var(--text-muted)]">
+                      <th className="py-2 pr-3">플랫폼</th>
+                      <th className="py-2 pr-3">상태</th>
+                      <th className="py-2 pr-3">가격 토큰</th>
+                      <th className="py-2">비고</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {batches[0].scraperReports.map((sr) => (
+                      <tr
+                        key={sr.adapterId}
+                        className="border-b border-[var(--border)] last:border-0"
+                      >
+                        <td className="py-2 pr-3 font-semibold">
+                          {sr.platformName}
+                        </td>
+                        <td className="py-2 pr-3">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                              sr.status === 'OK'
+                                ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
+                                : sr.status === 'BLOCKED_OR_SPA' ||
+                                    sr.status === 'SKIPPED'
+                                  ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                                  : 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                            }`}
+                          >
+                            {sr.status}
+                          </span>
+                        </td>
+                        <td className="py-2 pr-3 tabular-nums">
+                          {sr.detectedPriceCount}건
+                        </td>
+                        <td className="py-2 text-[var(--text-secondary)]">
+                          {sr.note}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
           {/* 링크 상태 및 변경 이력 */}
           <div className="grid gap-5 lg:grid-cols-2">
             <section className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 space-y-3">

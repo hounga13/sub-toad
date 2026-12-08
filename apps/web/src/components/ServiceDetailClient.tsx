@@ -19,6 +19,7 @@ import {
   getAnnualSavings,
   getMonthlyEquivalentKrw,
   getPerPersonMonthlyKrw,
+  getPlanIncludedServiceIds,
   isOfferApplicableToPlan,
   SERVICE_CATEGORY_LABELS,
   type ChangeEvent,
@@ -32,19 +33,39 @@ interface ServiceDetailClientProps {
   service: SubscriptionService;
   usdToKrw: number;
   serviceChanges: ChangeEvent[];
+  serviceNames?: Record<string, string>;
 }
 
 export function ServiceDetailClient({
   service,
   usdToKrw,
   serviceChanges,
+  serviceNames = {},
 }: ServiceDetailClientProps) {
   const initialPlan = service.plans[0]!;
   const [selectedPlanId, setSelectedPlanId] = useState<string>(initialPlan.id);
+  const [planFilterId, setPlanFilterId] = useState<string>('ALL');
   const [selectedDiscountId, setSelectedDiscountId] = useState<string>(
     service.discounts.find((d) => isOfferApplicableToPlan(initialPlan, d))?.id ??
       'NONE',
   );
+
+  const includedChipIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const plan of service.plans) {
+      for (const id of plan.includedServiceIds ?? []) {
+        if (id !== service.id) set.add(id);
+      }
+    }
+    return [...set];
+  }, [service.plans, service.id]);
+
+  const visiblePlans = useMemo(() => {
+    if (planFilterId === 'ALL') return service.plans;
+    return service.plans.filter((plan) =>
+      getPlanIncludedServiceIds(service.id, plan).includes(planFilterId),
+    );
+  }, [service.plans, service.id, planFilterId]);
 
   const selectedPlan = useMemo(
     () =>
@@ -216,15 +237,51 @@ export function ServiceDetailClient({
       <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         {/* 좌측: 요금제 선택 리스트 */}
         <section aria-labelledby="plans-heading" className="space-y-3">
-          <h2
-            id="plans-heading"
-            className="text-base font-bold text-[var(--text-primary)]"
-          >
-            요금제 비교 ({service.plans.length}종)
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2
+              id="plans-heading"
+              className="text-base font-bold text-[var(--text-primary)]"
+            >
+              요금제 비교 ({visiblePlans.length}종)
+            </h2>
+          </div>
+
+          {includedChipIds.length > 0 && (
+            <div
+              className="flex flex-wrap gap-1.5"
+              role="group"
+              aria-label="포함 서비스 필터"
+            >
+              <button
+                type="button"
+                onClick={() => setPlanFilterId('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer ${
+                  planFilterId === 'ALL'
+                    ? 'bg-[var(--brand)] text-[var(--brand-text)]'
+                    : 'border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                }`}
+              >
+                전체
+              </button>
+              {includedChipIds.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setPlanFilterId(id)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer ${
+                    planFilterId === id
+                      ? 'bg-[var(--brand)] text-[var(--brand-text)]'
+                      : 'border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--brand)]'
+                  }`}
+                >
+                  {serviceNames[id] ?? id}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="space-y-3">
-            {service.plans.map((plan) => {
+            {visiblePlans.map((plan) => {
               const monthlyKrw = getMonthlyEquivalentKrw(plan, usdToKrw);
               const perPerson = getPerPersonMonthlyKrw(plan, usdToKrw);
               const isSelected = plan.id === selectedPlan.id;
@@ -289,6 +346,16 @@ export function ServiceDetailClient({
                   </div>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {(plan.includedServiceIds ?? [])
+                      .filter((id) => id !== service.id)
+                      .map((id) => (
+                        <span
+                          key={id}
+                          className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand)]"
+                        >
+                          +{serviceNames[id] ?? id}
+                        </span>
+                      ))}
                     {plan.features.map((feat, i) => (
                       <span
                         key={i}

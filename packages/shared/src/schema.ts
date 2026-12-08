@@ -100,6 +100,7 @@ export const SubscriptionPlanSchema = z.object({
   price: z.number().nonnegative(),
   maxMembers: z.number().int().positive().default(1),
   isFamilyOrShared: z.boolean().default(false),
+  includedServiceIds: z.array(z.string()).optional(),
   features: z.array(z.string()),
   sourceUrl: z.string().url(),
   lastVerifiedAt: z.string(),
@@ -123,6 +124,7 @@ export const DiscountOfferSchema = z.object({
   summary: z.string(),
   badgeText: z.string().optional(),
   applicablePlanIds: z.array(z.string()).optional(),
+  includedServiceIds: z.array(z.string()).optional(),
   conditions: z.array(z.string()),
   caveats: z.array(z.string()),
   startsAt: z.string().optional(),
@@ -229,6 +231,22 @@ export const ChangeEventSchema = z.object({
 export type ChangeEvent = z.infer<typeof ChangeEventSchema>;
 
 /**
+ * 결합 플랫폼 크롤러 상태 리포트 스키마
+ */
+export const ScraperStatusEntrySchema = z.object({
+  adapterId: z.string(),
+  platformName: z.string(),
+  targetUrl: z.string(),
+  status: z.enum(['OK', 'BLOCKED_OR_SPA', 'SKIPPED', 'ERROR']),
+  httpStatus: z.number().int().optional(),
+  detectedPriceCount: z.number().int().nonnegative(),
+  detectedKeywords: z.array(z.string()),
+  checkedAt: z.string(),
+  note: z.string(),
+});
+export type ScraperStatusEntry = z.infer<typeof ScraperStatusEntrySchema>;
+
+/**
  * 일일 갱신 배치 관측 로그 스키마
  */
 export const DailyUpdateBatchSchema = z.object({
@@ -249,6 +267,7 @@ export const DailyUpdateBatchSchema = z.object({
   generatedContents: z.number().int().nonnegative(),
   publishedContents: z.number().int().nonnegative(),
   notes: z.array(z.string()),
+  scraperReports: z.array(ScraperStatusEntrySchema).optional(),
 });
 export type DailyUpdateBatch = z.infer<typeof DailyUpdateBatchSchema>;
 

@@ -25,6 +25,9 @@ export default async function ServiceDetailPage({
 
   const serviceChanges = changes.filter((c) => c.serviceId === service.id);
   const latestBatch = batches[0];
+  const serviceNames = Object.fromEntries(
+    catalog.services.map((s) => [s.id, s.name]),
+  );
 
   return (
     <div className="min-h-screen">
@@ -37,6 +40,7 @@ export default async function ServiceDetailPage({
           service={service}
           usdToKrw={fxRates.rates.KRW}
           serviceChanges={serviceChanges}
+          serviceNames={serviceNames}
         />
       </main>
     </div>

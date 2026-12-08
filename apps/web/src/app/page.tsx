@@ -5,6 +5,7 @@ import { DiscountFeed } from '@/components/DiscountFeed';
 import { Header } from '@/components/Header';
 import { HeroSummary } from '@/components/HeroSummary';
 import { QuickPriceGrid } from '@/components/QuickPriceGrid';
+import { ServiceInclusionFinder } from '@/components/ServiceInclusionFinder';
 import { SubscriptionExplorer } from '@/components/SubscriptionExplorer';
 import { loadDashboardDataset } from '@/lib/dataLoader';
 
@@ -21,6 +22,11 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
         <HeroSummary catalog={catalog} changes={changes} />
+
+        <ServiceInclusionFinder
+          catalog={catalog}
+          usdToKrw={fxRates.rates.KRW}
+        />
 
         <QuickPriceGrid catalog={catalog} usdToKrw={fxRates.rates.KRW} />
 
