@@ -16,8 +16,7 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { catalog, fxRates, changes, batches, promoQueue } =
-    loadDashboardDataset();
+  const { catalog, fxRates, changes, batches } = loadDashboardDataset();
 
   const service = catalog.services.find((s) => s.slug === slug);
   if (!service) {
@@ -26,14 +25,12 @@ export default async function ServiceDetailPage({
 
   const serviceChanges = changes.filter((c) => c.serviceId === service.id);
   const latestBatch = batches[0];
-  const draftCount = promoQueue.filter((i) => i.status === 'DRAFT').length;
 
   return (
     <div className="min-h-screen">
       <Header
         lastUpdatedAt={latestBatch?.finishedAt ?? catalog.updatedAt}
         batchStatus={latestBatch?.status ?? 'SUCCESS'}
-        draftCount={draftCount}
       />
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <ServiceDetailClient

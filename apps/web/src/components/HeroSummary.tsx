@@ -1,19 +1,13 @@
-import Link from 'next/link';
-import { ArrowRight, Tag, TrendingDown, TrendingUp } from 'lucide-react';
+import { Tag, TrendingDown, TrendingUp } from 'lucide-react';
 import type { Catalog, ChangeEvent } from '@sub-toad/shared';
 import { ToadMascot } from './ToadMascot';
 
 interface HeroSummaryProps {
   catalog: Catalog;
   changes: ChangeEvent[];
-  draftCount: number;
 }
 
-export function HeroSummary({
-  catalog,
-  changes,
-  draftCount,
-}: HeroSummaryProps) {
+export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
   const totalServices = catalog.services.length;
   const totalDiscounts = catalog.services.reduce(
     (sum, s) => sum + s.discounts.length,
@@ -48,14 +42,6 @@ export function HeroSummary({
             </div>
           </div>
         </div>
-
-        <Link
-          href="/studio/"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-text)] transition hover:bg-[var(--brand-hover)]"
-        >
-          <span>홍보 초안 {draftCount}건</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
       </div>
 
       {recentChanges.length > 0 && (
