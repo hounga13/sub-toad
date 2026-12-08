@@ -1,0 +1,47 @@
+[
+  {
+    "id": "batch-2026-12-08-7818",
+    "startedAt": "2026-12-08T14:26:37+09:00",
+    "finishedAt": "2026-12-08T14:26:38+09:00",
+    "status": "SUCCESS",
+    "usdToKrw": 1312.79,
+    "fxFallbackUsed": false,
+    "catalogFallbackUsed": false,
+    "servicesChecked": 12,
+    "plansChecked": 26,
+    "discountsChecked": 14,
+    "linksOk": 13,
+    "linksExpiring": 1,
+    "linksBroken": 0,
+    "changesDetected": 7,
+    "generatedContents": 3,
+    "publishedContents": 0,
+    "notes": [
+      "실시간 USD/KRW 환율(1312.79)을 갱신했습니다.",
+      "내장 큐레이션 카탈로그 12개 서비스를 정규화했습니다.",
+      "링크 네트워크 검사를 생략하고 만료일 기준 14개 링크 상태를 점검했습니다."
+    ]
+  },
+  {
+    "id": "batch-2026-12-08-seed",
+    "startedAt": "2026-12-08T07:00:00+09:00",
+    "finishedAt": "2026-12-08T07:00:12+09:00",
+    "status": "SUCCESS",
+    "usdToKrw": 1420,
+    "fxFallbackUsed": false,
+    "catalogFallbackUsed": false,
+    "servicesChecked": 12,
+    "plansChecked": 26,
+    "discountsChecked": 14,
+    "linksOk": 13,
+    "linksExpiring": 1,
+    "linksBroken": 0,
+    "changesDetected": 3,
+    "generatedContents": 3,
+    "publishedContents": 0,
+    "notes": [
+      "초기 시드 데이터 생성 완료 (구독 서비스 12종, 전일 스냅샷 대비 변경 감지 반영)",
+      "만료 임박 혜택 1건 자동 감지"
+    ]
+  }
+]

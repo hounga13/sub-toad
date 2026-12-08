@@ -1,0 +1,17 @@
+{
+  "name": "@sub-toad/pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/__tests__/*.test.ts",
+    "seed": "tsx src/cli/seed.ts",
+    "daily": "tsx src/cli/dailyRefresh.ts",
+    "publish:approved": "tsx src/cli/publishApproved.ts"
+  },
+  "dependencies": {
+    "@sub-toad/shared": "*",
+    "zod": "^3.24.2"
+  }
+}

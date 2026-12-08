@@ -1,0 +1,25 @@
+{
+  "name": "gudok-dukkeobi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "구독 두꺼비 (Gudok Dukkeobi) - 구독 가격 조회·할인 안내 및 일일 자동 갱신·홍보글 생성 대시보드",
+  "workspaces": [
+    "packages/*",
+    "jobs/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@sub-toad/web",
+    "build": "npm run build --workspace=@sub-toad/web",
+    "typecheck": "npm run typecheck --workspace=@sub-toad/shared && npm run typecheck --workspace=@sub-toad/pipeline && npm run typecheck --workspace=@sub-toad/web",
+    "test": "npm run test --workspace=@sub-toad/shared && npm run test --workspace=@sub-toad/pipeline",
+    "seed": "tsx jobs/pipeline/src/cli/seed.ts",
+    "pipeline:daily": "tsx jobs/pipeline/src/cli/dailyRefresh.ts",
+    "publish:approved": "tsx jobs/pipeline/src/cli/publishApproved.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

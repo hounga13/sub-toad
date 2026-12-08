@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native Modal Dialog — Modern Web Guidance 준수 */
+dialog.toad-dialog {
+  margin: auto;
+  max-width: min(30rem, calc(100vw - 2rem));
+  width: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 1.5rem;
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.28);
+}
+
+dialog.toad-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.toad-dialog::backdrop {
+  background-color: rgb(15 23 18 / 0.56);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive & Sortable Table — Modern Web Guidance 준수 */
+.toad-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.toad-table-region:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+table.toad-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+table.toad-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.toad-table thead th:not(:has(> button)) {
+  padding: 0.85rem 1rem;
+}
+
+table.toad-table thead th > button.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 24px;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+table.toad-table thead th > button.sort-btn:hover {
+  color: var(--text-primary);
+}
+
+table.toad-table thead th > button.sort-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+table.toad-table thead th[aria-sort] > button.sort-btn {
+  color: var(--brand);
+}
+
+table.toad-table tbody th,
+table.toad-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+table.toad-table tbody tr:last-child th,
+table.toad-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+table.toad-table tbody tr:hover th,
+table.toad-table tbody tr:hover td {
+  background: var(--bg-elevated);
+}
+
+@container (width < 680px) {
+  table.toad-table,
+  table.toad-table thead,
+  table.toad-table tbody,
+  table.toad-table tr,
+  table.toad-table th,
+  table.toad-table td {
+    display: block;
+  }
+
+  table.toad-table thead {
+    display: none;
+  }
+
+  table.toad-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  table.toad-table tbody th {
+    background: var(--bg-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.toad-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+  }
+
+  table.toad-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+}
+
+/* Accessible Tabs Indicator (Shape + Border, not color alone) */
+.toad-tab {
+  position: relative;
+  padding: 0.75rem 1.1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+
+.toad-tab[aria-selected="true"] {
+  color: var(--brand);
+}
+
+.toad-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--brand);
+}
+
+/* Visually hidden live region */
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Markdown rendered preview */
+.toad-prose h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.toad-prose h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--brand);
+}
+
+.toad-prose p {
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.toad-prose blockquote {
+  border-left: 3px solid var(--brand);
+  background: var(--bg-elevated);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.toad-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.toad-prose li {
+  margin-bottom: 0.3rem;
+}
+
+.toad-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.875rem;
+}
+
+.toad-prose th,
+.toad-prose td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.65rem;
+}
+
+.toad-prose th {
+  background: var(--bg-muted);
+}
+
+.toad-prose a {
+  color: var(--brand);
+  text-decoration: underline;
+}

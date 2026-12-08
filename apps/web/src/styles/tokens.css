@@ -1,0 +1,130 @@
+/* 구독 두꺼비 디자인 토큰 — Modern Web Guidance (light-dark + color-scheme) 준수 */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw light & dark values */
+  --bg-canvas-light: #faf6ee;
+  --bg-surface-light: #ffffff;
+  --bg-muted-light: #f1e9da;
+  --bg-elevated-light: #f7f1e5;
+
+  --bg-canvas-dark: #141916;
+  --bg-surface-dark: #1c231f;
+  --bg-muted-dark: #252e28;
+  --bg-elevated-dark: #212a24;
+
+  --text-primary-light: #1c241f;
+  --text-secondary-light: #4e5d54;
+  --text-muted-light: #6e7d73;
+
+  --text-primary-dark: #edf3ee;
+  --text-secondary-dark: #b6c5bb;
+  --text-muted-dark: #8ca093;
+
+  --border-light: #e2d8c5;
+  --border-strong-light: #cbbba0;
+  --border-dark: #2e3b33;
+  --border-strong-dark: #3f5046;
+
+  --brand-light: #2e7d5b;
+  --brand-hover-light: #246448;
+  --brand-soft-light: #e3f2eb;
+  --brand-text-light: #ffffff;
+
+  --brand-dark: #5ec496;
+  --brand-hover-dark: #74d3a8;
+  --brand-soft-dark: #1b382a;
+  --brand-text-dark: #0f1f17;
+
+  --positive-light: #15803d;
+  --positive-soft-light: #dcfce7;
+  --positive-dark: #4ade80;
+  --positive-soft-dark: #143322;
+
+  --warning-light: #b45309;
+  --warning-soft-light: #fef3c7;
+  --warning-dark: #fbbf24;
+  --warning-soft-dark: #3a2a11;
+
+  --danger-light: #c2410c;
+  --danger-soft-light: #ffedd5;
+  --danger-dark: #fb923c;
+  --danger-soft-dark: #3c1f14;
+
+  /* Fallback defaults (light) */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-muted: var(--bg-muted-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-soft: var(--brand-soft-light);
+  --brand-text: var(--brand-text-light);
+  --positive: var(--positive-light);
+  --positive-soft: var(--positive-soft-light);
+  --warning: var(--warning-light);
+  --warning-soft: var(--warning-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-muted: var(--bg-muted-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --brand-text: var(--brand-text-dark);
+    --positive: var(--positive-dark);
+    --positive-soft: var(--positive-soft-dark);
+    --warning: var(--warning-dark);
+    --warning-soft: var(--warning-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-muted: light-dark(var(--bg-muted-light), var(--bg-muted-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+    --positive: light-dark(var(--positive-light), var(--positive-dark));
+    --positive-soft: light-dark(var(--positive-soft-light), var(--positive-soft-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+    --warning-soft: light-dark(var(--warning-soft-light), var(--warning-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--brand);
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
+}

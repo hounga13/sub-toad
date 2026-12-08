@@ -1,0 +1,227 @@
+import { z } from 'zod';
+import {
+  CatalogSchema,
+  ChangeEventSchema,
+  DailyUpdateBatchSchema,
+  FxRatesSchema,
+  PriceSnapshotSchema,
+  PromoContentSchema,
+  type Catalog,
+  type ChangeEvent,
+  type DailyUpdateBatch,
+  type FxRates,
+  type PriceSnapshot,
+  type PromoContent,
+  type PublishMode,
+} from '@sub-toad/shared';
+import { RuleBasedTemplateGenerator } from './content/templateGenerator.ts';
+import type { ContentGenerator } from './content/types.ts';
+import { buildPriceSnapshot, computeCatalogDiff } from './diff/diffEngine.ts';
+import { CuratedCatalogConnector } from './ingestion/curatedCatalogConnector.ts';
+import { DEFAULT_FALLBACK_FX, LiveFxConnector } from './ingestion/fxConnector.ts';
+import { checkCatalogLinks } from './ingestion/linkChecker.ts';
+import { createPublisherRegistry, publishPromoItem } from './publishers/registry.ts';
+import { shouldAutoPublish } from './publishers/types.ts';
+import {
+  dataPath,
+  formatKstDate,
+  formatKstIso,
+  readJsonValidated,
+  writeJsonAtomic,
+} from './storage/jsonStore.ts';
+
+const ChangeListSchema = z.array(ChangeEventSchema);
+const BatchListSchema = z.array(DailyUpdateBatchSchema);
+const PromoQueueSchema = z.array(PromoContentSchema);
+
+export interface RunDailyOptions {
+  skipLinkCheck?: boolean;
+  offline?: boolean;
+  publishMode?: PublishMode;
+  generator?: ContentGenerator;
+  now?: Date;
+}
+
+export async function runDailyRefresh(
+  options: RunDailyOptions = {},
+): Promise<{
+  batch: DailyUpdateBatch;
+  changes: ChangeEvent[];
+  generated: PromoContent[];
+}> {
+  const now = options.now ?? new Date();
+  const startedAt = formatKstIso(now);
+  const dateStr = formatKstDate(now);
+  const batchId = `batch-${dateStr}-${now.getTime().toString().slice(-4)}`;
+
+  const publishMode: PublishMode =
+    options.publishMode ??
+    (process.env.PUBLISH_MODE === 'AUTO_PUBLISH' ? 'AUTO_PUBLISH' : 'DRAFT');
+  const minEventsForAutoPublish = Number(
+    process.env.AUTO_PUBLISH_MIN_EVENTS ?? '1',
+  );
+
+  // 1. 기존 정상 데이터 로드 (수집 실패 시 Fallback 보존용)
+  const prevFx = readJsonValidated<FxRates>(
+    dataPath('fx-rates.json'),
+    FxRatesSchema,
+    DEFAULT_FALLBACK_FX,
+  );
+  const prevCatalog = readJsonValidated<Catalog | null>(
+    dataPath('catalog.json'),
+    CatalogSchema,
+    null,
+  );
+  const prevSnapshot = readJsonValidated<PriceSnapshot | null>(
+    dataPath('snapshots', 'latest.json'),
+    PriceSnapshotSchema,
+    null,
+  );
+  const prevChanges = readJsonValidated<ChangeEvent[]>(
+    dataPath('changes.json'),
+    ChangeListSchema,
+    [],
+  );
+  const prevBatches = readJsonValidated<DailyUpdateBatch[]>(
+    dataPath('batches.json'),
+    BatchListSchema,
+    [],
+  );
+  const prevPromoQueue = readJsonValidated<PromoContent[]>(
+    dataPath('promo-queue.json'),
+    PromoQueueSchema,
+    [],
+  );
+
+  const notes: string[] = [];
+
+  // 2. 환율 및 구독 카탈로그 수집
+  const fxConnector = new LiveFxConnector({ offline: options.offline });
+  const fxRes = await fxConnector.fetch(prevFx.loaded ? prevFx.data : null);
+  notes.push(fxRes.note);
+
+  const catalogConnector = new CuratedCatalogConnector({
+    offline: options.offline,
+  });
+  const catalogRes = await catalogConnector.fetch(prevCatalog.data);
+  notes.push(catalogRes.note);
+
+  // 3. 외부 링크 유효성 & 만료 임박 점검
+  const skipLinks =
+    options.skipLinkCheck ??
+    (process.env.SKIP_LINK_CHECK === 'true' || Boolean(options.offline));
+
+  const linkChecked = await checkCatalogLinks(catalogRes.data, {
+    skipNetwork: skipLinks,
+    now,
+  });
+  notes.push(
+    skipLinks
+      ? `링크 네트워크 검사를 생략하고 만료일 기준 ${linkChecked.summary.totalChecked}개 링크 상태를 점검했습니다.`
+      : `링크 ${linkChecked.summary.totalChecked}건 점검 완료 (정상 ${linkChecked.summary.okCount}, 만료임박 ${linkChecked.summary.expiringCount}, 점검필요 ${linkChecked.summary.brokenCount}).`,
+  );
+
+  // 4. 이전 스냅샷 대비 Diff 추출
+  const changes = computeCatalogDiff(
+    prevSnapshot.data,
+    linkChecked.catalog,
+    fxRes.data,
+    batchId,
+    now,
+  );
+  const nextSnapshot = buildPriceSnapshot(
+    linkChecked.catalog,
+    fxRes.data,
+    now,
+  );
+
+  // 5. 홍보 콘텐츠 생성 (블로그 · X · 스레드) + 조건부 자동 발행
+  const generator = options.generator ?? new RuleBasedTemplateGenerator();
+  const generated = await generator.generate({
+    batchId,
+    catalog: linkChecked.catalog,
+    fxRates: fxRes.data,
+    changes,
+    publishMode,
+    now,
+  });
+
+  const registry = createPublisherRegistry();
+  let publishedCount = 0;
+  const processedGenerated: PromoContent[] = [];
+
+  for (const item of generated) {
+    const decision = shouldAutoPublish(item, changes.length, {
+      publishMode,
+      minEventsForAutoPublish,
+    });
+    if (decision.allow) {
+      const resultItem = await publishPromoItem(item, registry);
+      if (resultItem.status === 'PUBLISHED') publishedCount += 1;
+      processedGenerated.push(resultItem);
+    } else {
+      processedGenerated.push(item);
+    }
+  }
+
+  // 6. 배치 관측 로그 생성 및 JSON 저장소 원자적 반영
+  const finishedAt = formatKstIso(new Date());
+  const plansChecked = linkChecked.catalog.services.reduce(
+    (sum, s) => sum + s.plans.length,
+    0,
+  );
+
+  const batch: DailyUpdateBatch = {
+    id: batchId,
+    startedAt,
+    finishedAt,
+    status:
+      fxRes.usedFallback || catalogRes.usedFallback
+        ? 'PARTIAL_FALLBACK'
+        : 'SUCCESS',
+    usdToKrw: fxRes.data.rates.KRW,
+    fxFallbackUsed: fxRes.usedFallback,
+    catalogFallbackUsed: catalogRes.usedFallback,
+    servicesChecked: linkChecked.catalog.services.length,
+    plansChecked,
+    discountsChecked: linkChecked.summary.totalChecked,
+    linksOk: linkChecked.summary.okCount,
+    linksExpiring: linkChecked.summary.expiringCount,
+    linksBroken: linkChecked.summary.brokenCount,
+    changesDetected: changes.length,
+    generatedContents: processedGenerated.length,
+    publishedContents: publishedCount,
+    notes,
+  };
+
+  writeJsonAtomic(dataPath('fx-rates.json'), fxRes.data, FxRatesSchema);
+  writeJsonAtomic(dataPath('catalog.json'), linkChecked.catalog, CatalogSchema);
+  writeJsonAtomic(
+    dataPath('snapshots', 'latest.json'),
+    nextSnapshot,
+    PriceSnapshotSchema,
+  );
+  writeJsonAtomic(
+    dataPath('snapshots', 'history', `${dateStr}.json`),
+    nextSnapshot,
+    PriceSnapshotSchema,
+  );
+
+  const mergedChanges = [...changes, ...prevChanges.data].slice(0, 100);
+  writeJsonAtomic(dataPath('changes.json'), mergedChanges, ChangeListSchema);
+
+  const mergedBatches = [batch, ...prevBatches.data].slice(0, 30);
+  writeJsonAtomic(dataPath('batches.json'), mergedBatches, BatchListSchema);
+
+  const mergedQueue = [...processedGenerated, ...prevPromoQueue.data].slice(
+    0,
+    60,
+  );
+  writeJsonAtomic(
+    dataPath('promo-queue.json'),
+    mergedQueue,
+    PromoQueueSchema,
+  );
+
+  return { batch, changes, generated: processedGenerated };
+}
