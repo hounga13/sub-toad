@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-08",
-  "capturedAt": "2026-12-08T07:00:00+09:00",
-  "usdToKrw": 1420,
+  "date": "2026-12-09",
+  "capturedAt": "2026-12-09T15:16:56+09:00",
+  "usdToKrw": 1318.9,
   "plans": [
     {
       "serviceId": "netflix",
@@ -286,7 +286,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 28400,
+      "monthlyEquivalentKrw": 26380,
       "sourceUrl": "https://openai.com/chatgpt/pricing/"
     },
     {
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 35500,
+      "monthlyEquivalentKrw": 32970,
       "sourceUrl": "https://openai.com/chatgpt/pricing/"
     },
     {
@@ -308,7 +308,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 28400,
+      "monthlyEquivalentKrw": 26380,
       "sourceUrl": "https://www.anthropic.com/pricing"
     },
     {
@@ -319,7 +319,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 25560,
+      "monthlyEquivalentKrw": 23740,
       "sourceUrl": "https://www.anthropic.com/pricing"
     },
     {
@@ -330,7 +330,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 28400,
+      "monthlyEquivalentKrw": 26380,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -341,7 +341,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 200,
-      "monthlyEquivalentKrw": 23670,
+      "monthlyEquivalentKrw": 21980,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -352,7 +352,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 12,
-      "monthlyEquivalentKrw": 17040,
+      "monthlyEquivalentKrw": 15830,
       "sourceUrl": "https://www.notion.so/pricing"
     },
     {
@@ -363,7 +363,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 120,
-      "monthlyEquivalentKrw": 14200,
+      "monthlyEquivalentKrw": 13190,
       "sourceUrl": "https://www.notion.so/pricing"
     },
     {
@@ -862,7 +862,7 @@
       "title": "SKT T 우주패스 유튜브 결합 할인",
       "url": "https://www.sktuniverse.co.kr/",
       "expiresAt": "2026-12-20T23:59:59+09:00",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "yt-card-kb",
@@ -890,7 +890,7 @@
       "serviceId": "tving",
       "title": "티빙 연간 이용권 정가 대비 27% 절감",
       "url": "https://www.tving.com/pass",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "wavve-annual-17",
@@ -939,7 +939,7 @@
       "serviceId": "chatgpt-plus",
       "title": "해외결제 수수료 면제 카드 3% 절감 팁",
       "url": "https://openai.com/chatgpt/pricing/",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "claude-annual-10",
@@ -1024,28 +1024,28 @@
       "serviceId": "skt-t-universe",
       "title": "타 통신사 가능 · 유튜브 13,900원 + 제휴 쿠폰",
       "url": "https://www.sktuniverse.co.kr/",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "t-universe-google-ai-discount",
       "serviceId": "skt-t-universe",
       "title": "T 우주 Google AI 플랜 전 등급 상시 할인 (6,900원~)",
       "url": "https://www.sktuniverse.co.kr/",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "kt-longterm-coupon",
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "apple-one-family-split",
