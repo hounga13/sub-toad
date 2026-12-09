@@ -1,5 +1,33 @@
 [
   {
+    "id": "batch-2026-12-10-8998-new-discount-naver-membership-20s-club",
+    "batchId": "batch-2026-12-10-8998",
+    "detectedAt": "2026-12-10T07:36:28+09:00",
+    "type": "NEW_DISCOUNT",
+    "serviceId": "naver-plus",
+    "serviceName": "네이버 멤버십",
+    "targetId": "naver-membership-20s-club",
+    "targetName": "네이버 멤버십 스무살클럽 (20대 초반 1년 무료)",
+    "summary": "네이버 멤버십 신규 할인 '네이버 멤버십 스무살클럽 (20대 초반 1년 무료)'이 등록되었습니다.",
+    "currentValue": "2026년 12월 리브랜딩과 함께 신설된 스무살클럽(2003~2007년생 대상) 가입 시 1년 무료 이용권 및 패션·여행 혜택을 제공합니다.",
+    "sourceUrl": "https://nid.naver.com/membership/my",
+    "severity": "POSITIVE"
+  },
+  {
+    "id": "batch-2026-12-10-8998-expiring-millie-mvno-bundle",
+    "batchId": "batch-2026-12-10-8998",
+    "detectedAt": "2026-12-10T07:36:28+09:00",
+    "type": "DISCOUNT_EXPIRING",
+    "serviceId": "millie",
+    "serviceName": "밀리의 서재",
+    "targetId": "millie-mvno-bundle",
+    "targetName": "알뜰폰 결합 무료 및 연간 2개월 무료",
+    "summary": "밀리의 서재 '알뜰폰 결합 무료 및 연간 2개월 무료' 혜택 종료가 D-5일 남았습니다.",
+    "currentValue": "D-5",
+    "sourceUrl": "https://www.millie.co.kr/",
+    "severity": "WARNING"
+  },
+  {
     "id": "batch-2026-12-10-0974-new-discount-netflix-card-ott",
     "batchId": "batch-2026-12-10-0974",
     "detectedAt": "2026-12-10T06:51:20+09:00",

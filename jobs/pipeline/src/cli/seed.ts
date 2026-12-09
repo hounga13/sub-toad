@@ -56,7 +56,7 @@ async function seed() {
       return p;
     }),
     discounts: todaySnapshot.discounts.filter(
-      // 넷플릭스 네이버플러스 결합 혜택이 오늘 신규로 포착된 시나리오
+      // 넷플릭스 네이버 멤버십 결합 혜택이 오늘 신규로 포착된 시나리오
       (d) => d.discountId !== 'netflix-naver-plus',
     ),
   });

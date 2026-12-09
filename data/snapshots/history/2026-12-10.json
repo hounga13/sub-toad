@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "capturedAt": "2026-12-10T06:51:20+09:00",
+  "capturedAt": "2026-12-10T07:36:28+09:00",
   "usdToKrw": 1318.9,
   "plans": [
     {
@@ -456,7 +456,7 @@
     },
     {
       "serviceId": "naver-plus",
-      "serviceName": "네이버플러스",
+      "serviceName": "네이버 멤버십",
       "planId": "naver-plus-monthly",
       "planName": "월간 이용권",
       "billingCycle": "MONTHLY",
@@ -467,7 +467,7 @@
     },
     {
       "serviceId": "naver-plus",
-      "serviceName": "네이버플러스",
+      "serviceName": "네이버 멤버십",
       "planId": "naver-plus-yearly",
       "planName": "연간 이용권",
       "billingCycle": "YEARLY",
@@ -844,7 +844,7 @@
     {
       "discountId": "netflix-naver-plus",
       "serviceId": "netflix",
-      "title": "네이버플러스 × 넷플릭스 광고형 결합",
+      "title": "네이버 멤버십 × 넷플릭스 광고형 결합",
       "url": "https://nid.naver.com/membership/my",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
@@ -925,7 +925,7 @@
     {
       "discountId": "tving-naver-plus",
       "serviceId": "tving",
-      "title": "네이버플러스 멤버십 선택 혜택 (월 4,900원)",
+      "title": "네이버 멤버십 선택 혜택 (월 4,900원)",
       "url": "https://nid.naver.com/membership/my",
       "linkStatus": "OK"
     },
@@ -1054,6 +1054,13 @@
       "discountId": "naver-plus-annual-20",
       "serviceId": "naver-plus",
       "title": "연간 결제 시 월 3,900원 (20% 할인 + OTT)",
+      "url": "https://nid.naver.com/membership/my",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "naver-membership-20s-club",
+      "serviceId": "naver-plus",
+      "title": "네이버 멤버십 스무살클럽 (20대 초반 1년 무료)",
       "url": "https://nid.naver.com/membership/my",
       "linkStatus": "OK"
     },
