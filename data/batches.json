@@ -1,5 +1,91 @@
 [
   {
+    "id": "batch-2026-12-10-5334",
+    "startedAt": "2026-12-10T07:54:15+09:00",
+    "finishedAt": "2026-12-10T07:54:15+09:00",
+    "status": "PARTIAL_FALLBACK",
+    "usdToKrw": 1318.9,
+    "fxFallbackUsed": true,
+    "catalogFallbackUsed": false,
+    "servicesChecked": 26,
+    "plansChecked": 76,
+    "discountsChecked": 42,
+    "linksOk": 41,
+    "linksExpiring": 1,
+    "linksBroken": 0,
+    "changesDetected": 29,
+    "generatedContents": 3,
+    "publishedContents": 0,
+    "notes": [
+      "오프라인 모드: 기존 환율 데이터를 보존했습니다.",
+      "주요 구독 서비스 26종 카탈로그를 정규화했습니다.",
+      "결합 플랫폼 크롤러 6개 실행 (정적 추출 성공 0건, 나머지 기존 정상 데이터 보존).",
+      "링크 네트워크 검사를 생략하고 만료일 기준 42개 링크 상태를 점검했습니다."
+    ],
+    "scraperReports": [
+      {
+        "adapterId": "uplus-udok-scraper",
+        "platformName": "LG U+ 유독",
+        "targetUrl": "https://www.lguplus.com/pogg/main",
+        "status": "SKIPPED",
+        "detectedPriceCount": 0,
+        "detectedKeywords": [],
+        "checkedAt": "2026-12-10T07:54:15+09:00",
+        "note": "오프라인 모드: 기존 검증 카탈로그를 보존했습니다."
+      },
+      {
+        "adapterId": "skt-t-universe-scraper",
+        "platformName": "SKT T 우주",
+        "targetUrl": "https://m.sktuniverse.co.kr/",
+        "status": "SKIPPED",
+        "detectedPriceCount": 0,
+        "detectedKeywords": [],
+        "checkedAt": "2026-12-10T07:54:15+09:00",
+        "note": "오프라인 모드: 기존 검증 카탈로그를 보존했습니다."
+      },
+      {
+        "adapterId": "kt-subscribe-scraper",
+        "platformName": "KT 구독",
+        "targetUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+        "status": "SKIPPED",
+        "detectedPriceCount": 0,
+        "detectedKeywords": [],
+        "checkedAt": "2026-12-10T07:54:15+09:00",
+        "note": "오프라인 모드: 기존 검증 카탈로그를 보존했습니다."
+      },
+      {
+        "adapterId": "apple-one-scraper",
+        "platformName": "Apple One",
+        "targetUrl": "https://www.apple.com/kr/apple-one/",
+        "status": "SKIPPED",
+        "detectedPriceCount": 0,
+        "detectedKeywords": [],
+        "checkedAt": "2026-12-10T07:54:15+09:00",
+        "note": "오프라인 모드: 기존 검증 카탈로그를 보존했습니다."
+      },
+      {
+        "adapterId": "pickle-plus-scraper",
+        "platformName": "피클플러스",
+        "targetUrl": "https://pickle.plus/",
+        "status": "SKIPPED",
+        "detectedPriceCount": 0,
+        "detectedKeywords": [],
+        "checkedAt": "2026-12-10T07:54:15+09:00",
+        "note": "오프라인 모드: 기존 검증 카탈로그를 보존했습니다."
+      },
+      {
+        "adapterId": "linkid-scraper",
+        "platformName": "링키드",
+        "targetUrl": "https://linkid.pw/",
+        "status": "SKIPPED",
+        "detectedPriceCount": 0,
+        "detectedKeywords": [],
+        "checkedAt": "2026-12-10T07:54:15+09:00",
+        "note": "오프라인 모드: 기존 검증 카탈로그를 보존했습니다."
+      }
+    ]
+  },
+  {
     "id": "batch-2026-12-10-8998",
     "startedAt": "2026-12-10T07:36:28+09:00",
     "finishedAt": "2026-12-10T07:36:29+09:00",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "capturedAt": "2026-12-10T07:36:28+09:00",
+  "capturedAt": "2026-12-10T07:54:15+09:00",
   "usdToKrw": 1318.9,
   "plans": [
     {
@@ -56,7 +56,7 @@
       "currency": "KRW",
       "price": 8500,
       "monthlyEquivalentKrw": 8500,
-      "sourceUrl": "https://www.youtube.com/premium"
+      "sourceUrl": "https://www.youtube.com/premium/lite"
     },
     {
       "serviceId": "youtube-lite",
@@ -67,7 +67,7 @@
       "currency": "KRW",
       "price": 10900,
       "monthlyEquivalentKrw": 10900,
-      "sourceUrl": "https://www.youtube.com/premium"
+      "sourceUrl": "https://www.youtube.com/premium/lite"
     },
     {
       "serviceId": "disney-plus",
@@ -78,7 +78,7 @@
       "currency": "KRW",
       "price": 11500,
       "monthlyEquivalentKrw": 11500,
-      "sourceUrl": "https://www.disneyplus.com/ko-kr"
+      "sourceUrl": "https://help.disneyplus.com/ko/article/disneyplus-price"
     },
     {
       "serviceId": "disney-plus",
@@ -89,7 +89,7 @@
       "currency": "KRW",
       "price": 115000,
       "monthlyEquivalentKrw": 9580,
-      "sourceUrl": "https://www.disneyplus.com/ko-kr"
+      "sourceUrl": "https://help.disneyplus.com/ko/article/disneyplus-price"
     },
     {
       "serviceId": "disney-plus",
@@ -100,7 +100,7 @@
       "currency": "KRW",
       "price": 16500,
       "monthlyEquivalentKrw": 16500,
-      "sourceUrl": "https://www.disneyplus.com/ko-kr"
+      "sourceUrl": "https://help.disneyplus.com/ko/article/disneyplus-price"
     },
     {
       "serviceId": "tving",
@@ -111,7 +111,7 @@
       "currency": "KRW",
       "price": 5500,
       "monthlyEquivalentKrw": 5500,
-      "sourceUrl": "https://www.tving.com/pass"
+      "sourceUrl": "https://www.tving.com/help/faq"
     },
     {
       "serviceId": "tving",
@@ -122,7 +122,7 @@
       "currency": "KRW",
       "price": 13500,
       "monthlyEquivalentKrw": 13500,
-      "sourceUrl": "https://www.tving.com/pass"
+      "sourceUrl": "https://www.tving.com/help/faq"
     },
     {
       "serviceId": "tving",
@@ -133,7 +133,7 @@
       "currency": "KRW",
       "price": 118800,
       "monthlyEquivalentKrw": 9900,
-      "sourceUrl": "https://www.tving.com/pass"
+      "sourceUrl": "https://www.tving.com/help/faq"
     },
     {
       "serviceId": "wavve",
@@ -287,7 +287,7 @@
       "currency": "USD",
       "price": 20,
       "monthlyEquivalentKrw": 26380,
-      "sourceUrl": "https://openai.com/chatgpt/pricing/"
+      "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
       "serviceId": "chatgpt-plus",
@@ -298,7 +298,7 @@
       "currency": "USD",
       "price": 300,
       "monthlyEquivalentKrw": 32970,
-      "sourceUrl": "https://openai.com/chatgpt/pricing/"
+      "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
       "serviceId": "claude-pro",
@@ -309,7 +309,7 @@
       "currency": "USD",
       "price": 20,
       "monthlyEquivalentKrw": 26380,
-      "sourceUrl": "https://www.anthropic.com/pricing"
+      "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
       "serviceId": "claude-pro",
@@ -320,7 +320,7 @@
       "currency": "USD",
       "price": 216,
       "monthlyEquivalentKrw": 23740,
-      "sourceUrl": "https://www.anthropic.com/pricing"
+      "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
       "serviceId": "perplexity-pro",
@@ -353,7 +353,7 @@
       "currency": "USD",
       "price": 12,
       "monthlyEquivalentKrw": 15830,
-      "sourceUrl": "https://www.notion.so/pricing"
+      "sourceUrl": "https://www.notion.com/pricing"
     },
     {
       "serviceId": "notion-plus",
@@ -364,7 +364,7 @@
       "currency": "USD",
       "price": 120,
       "monthlyEquivalentKrw": 13190,
-      "sourceUrl": "https://www.notion.so/pricing"
+      "sourceUrl": "https://www.notion.com/pricing"
     },
     {
       "serviceId": "google-one",
@@ -463,7 +463,7 @@
       "currency": "KRW",
       "price": 4900,
       "monthlyEquivalentKrw": 4900,
-      "sourceUrl": "https://nid.naver.com/membership/my"
+      "sourceUrl": "https://nid.naver.com/membership/join"
     },
     {
       "serviceId": "naver-plus",
@@ -474,7 +474,7 @@
       "currency": "KRW",
       "price": 46800,
       "monthlyEquivalentKrw": 3900,
-      "sourceUrl": "https://nid.naver.com/membership/my"
+      "sourceUrl": "https://nid.naver.com/membership/join"
     },
     {
       "serviceId": "coupang-wow",
@@ -485,7 +485,7 @@
       "currency": "KRW",
       "price": 7890,
       "monthlyEquivalentKrw": 7890,
-      "sourceUrl": "https://www.coupang.com/"
+      "sourceUrl": "https://mc.coupang.com/ssr/desktop/contact/faq"
     },
     {
       "serviceId": "millie",
@@ -518,7 +518,7 @@
       "currency": "KRW",
       "price": 18900,
       "monthlyEquivalentKrw": 18900,
-      "sourceUrl": "https://www.lguplus.com/pogg/"
+      "sourceUrl": "https://www.lguplus.com/pogg/main"
     },
     {
       "serviceId": "uplus-udok",
@@ -529,7 +529,7 @@
       "currency": "KRW",
       "price": 14900,
       "monthlyEquivalentKrw": 14900,
-      "sourceUrl": "https://www.lguplus.com/pogg/"
+      "sourceUrl": "https://www.lguplus.com/pogg/main"
     },
     {
       "serviceId": "uplus-udok",
@@ -540,7 +540,7 @@
       "currency": "KRW",
       "price": 19800,
       "monthlyEquivalentKrw": 19800,
-      "sourceUrl": "https://www.lguplus.com/pogg/"
+      "sourceUrl": "https://www.lguplus.com/pogg/main"
     },
     {
       "serviceId": "uplus-udok",
@@ -551,7 +551,7 @@
       "currency": "KRW",
       "price": 20300,
       "monthlyEquivalentKrw": 20300,
-      "sourceUrl": "https://www.lguplus.com/pogg/"
+      "sourceUrl": "https://www.lguplus.com/pogg/main"
     },
     {
       "serviceId": "uplus-udok",
@@ -562,7 +562,7 @@
       "currency": "KRW",
       "price": 19800,
       "monthlyEquivalentKrw": 19800,
-      "sourceUrl": "https://www.lguplus.com/pogg/"
+      "sourceUrl": "https://www.lguplus.com/pogg/main"
     },
     {
       "serviceId": "uplus-udok",
@@ -573,7 +573,7 @@
       "currency": "KRW",
       "price": 13900,
       "monthlyEquivalentKrw": 13900,
-      "sourceUrl": "https://www.lguplus.com/pogg/"
+      "sourceUrl": "https://www.lguplus.com/pogg/main"
     },
     {
       "serviceId": "skt-t-universe",
@@ -584,7 +584,7 @@
       "currency": "KRW",
       "price": 6900,
       "monthlyEquivalentKrw": 6900,
-      "sourceUrl": "https://www.sktuniverse.co.kr/"
+      "sourceUrl": "https://m.sktuniverse.co.kr/"
     },
     {
       "serviceId": "skt-t-universe",
@@ -595,7 +595,7 @@
       "currency": "KRW",
       "price": 10900,
       "monthlyEquivalentKrw": 10900,
-      "sourceUrl": "https://www.sktuniverse.co.kr/"
+      "sourceUrl": "https://m.sktuniverse.co.kr/"
     },
     {
       "serviceId": "skt-t-universe",
@@ -606,7 +606,7 @@
       "currency": "KRW",
       "price": 26900,
       "monthlyEquivalentKrw": 26900,
-      "sourceUrl": "https://www.sktuniverse.co.kr/"
+      "sourceUrl": "https://m.sktuniverse.co.kr/"
     },
     {
       "serviceId": "skt-t-universe",
@@ -617,7 +617,7 @@
       "currency": "KRW",
       "price": 13900,
       "monthlyEquivalentKrw": 13900,
-      "sourceUrl": "https://www.sktuniverse.co.kr/"
+      "sourceUrl": "https://m.sktuniverse.co.kr/"
     },
     {
       "serviceId": "skt-t-universe",
@@ -628,7 +628,7 @@
       "currency": "KRW",
       "price": 18900,
       "monthlyEquivalentKrw": 18900,
-      "sourceUrl": "https://www.sktuniverse.co.kr/"
+      "sourceUrl": "https://m.sktuniverse.co.kr/"
     },
     {
       "serviceId": "skt-t-universe",
@@ -639,7 +639,7 @@
       "currency": "KRW",
       "price": 1000,
       "monthlyEquivalentKrw": 1000,
-      "sourceUrl": "https://www.sktuniverse.co.kr/"
+      "sourceUrl": "https://m.sktuniverse.co.kr/"
     },
     {
       "serviceId": "kt-subscribe",
@@ -650,7 +650,7 @@
       "currency": "KRW",
       "price": 5500,
       "monthlyEquivalentKrw": 5500,
-      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+      "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do"
     },
     {
       "serviceId": "kt-subscribe",
@@ -661,7 +661,7 @@
       "currency": "KRW",
       "price": 12500,
       "monthlyEquivalentKrw": 12500,
-      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+      "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do"
     },
     {
       "serviceId": "kt-subscribe",
@@ -672,7 +672,7 @@
       "currency": "KRW",
       "price": 9900,
       "monthlyEquivalentKrw": 9900,
-      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+      "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do"
     },
     {
       "serviceId": "kt-subscribe",
@@ -683,7 +683,7 @@
       "currency": "KRW",
       "price": 0,
       "monthlyEquivalentKrw": 0,
-      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+      "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do"
     },
     {
       "serviceId": "kt-subscribe",
@@ -694,7 +694,7 @@
       "currency": "KRW",
       "price": 0,
       "monthlyEquivalentKrw": 0,
-      "sourceUrl": "https://product.kt.com/benefit/membership/web/ott_subscribe.html"
+      "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do"
     },
     {
       "serviceId": "apple-one",
@@ -845,7 +845,7 @@
       "discountId": "netflix-naver-plus",
       "serviceId": "netflix",
       "title": "네이버 멤버십 × 넷플릭스 광고형 결합",
-      "url": "https://nid.naver.com/membership/my",
+      "url": "https://nid.naver.com/membership/join",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
@@ -853,21 +853,21 @@
       "discountId": "netflix-carrier-kt",
       "serviceId": "netflix",
       "title": "통신사 5G OTT 초이스 결합 할인",
-      "url": "https://www.netflix.com/kr/",
+      "url": "https://product.kt.com/wDic/simple/ottMain.do",
       "linkStatus": "OK"
     },
     {
       "discountId": "netflix-card-ott",
       "serviceId": "netflix",
       "title": "OTT 특화 카드 최대 30% 청구할인",
-      "url": "https://www.netflix.com/kr/",
+      "url": "https://help.netflix.com/ko/node/116380",
       "linkStatus": "OK"
     },
     {
       "discountId": "yt-skt-udok",
       "serviceId": "youtube-premium",
       "title": "SKT T 우주패스 유튜브 결합 할인",
-      "url": "https://www.sktuniverse.co.kr/",
+      "url": "https://m.sktuniverse.co.kr/",
       "expiresAt": "2026-12-20T23:59:59+09:00",
       "linkStatus": "OK"
     },
@@ -875,35 +875,35 @@
       "discountId": "yt-card-kb",
       "serviceId": "youtube-premium",
       "title": "OTT 특화 카드 30% 청구할인 (월 최대 5,000원)",
-      "url": "https://www.youtube.com/premium",
+      "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
       "linkStatus": "OK"
     },
     {
       "discountId": "yt-lite-web-tip",
       "serviceId": "youtube-lite",
       "title": "iOS 대신 웹 브라우저 결제 시 월 2,400원 절감",
-      "url": "https://www.youtube.com/premium",
+      "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
       "linkStatus": "OK"
     },
     {
       "discountId": "yt-lite-card",
       "serviceId": "youtube-lite",
       "title": "디지털 구독 특화 카드 20% 청구할인",
-      "url": "https://www.youtube.com/premium",
+      "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
       "linkStatus": "OK"
     },
     {
       "discountId": "disney-annual-17",
       "serviceId": "disney-plus",
       "title": "디즈니+ 연간 결제 시 2개월분(17%) 절감",
-      "url": "https://www.disneyplus.com/ko-kr",
+      "url": "https://help.disneyplus.com/ko/article/disneyplus-price",
       "linkStatus": "OK"
     },
     {
       "discountId": "disney-season-bf",
       "serviceId": "disney-plus",
       "title": "블랙프라이데이 · 연말 연간권 시즌 특가 (최대 40%↓)",
-      "url": "https://www.disneyplus.com/ko-kr",
+      "url": "https://help.disneyplus.com/ko/article/disneyplus-price",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
@@ -911,14 +911,14 @@
       "discountId": "tving-annual-26",
       "serviceId": "tving",
       "title": "티빙 연간 이용권 정가 대비 27% 절감",
-      "url": "https://www.tving.com/pass",
+      "url": "https://www.tving.com/help/faq",
       "linkStatus": "OK"
     },
     {
       "discountId": "tving-season-promo",
       "serviceId": "tving",
       "title": "블랙프라이데이 · 연말 연간 이용권 시즌 특가 (최대 45%↓)",
-      "url": "https://www.tving.com/pass",
+      "url": "https://www.tving.com/event/list",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
@@ -926,7 +926,7 @@
       "discountId": "tving-naver-plus",
       "serviceId": "tving",
       "title": "네이버 멤버십 선택 혜택 (월 4,900원)",
-      "url": "https://nid.naver.com/membership/my",
+      "url": "https://nid.naver.com/membership/join",
       "linkStatus": "OK"
     },
     {
@@ -940,7 +940,7 @@
       "discountId": "wavve-season-bf",
       "serviceId": "wavve",
       "title": "블랙프라이데이 · 연말 12개월 이용권 특가 (최대 40%↓)",
-      "url": "https://www.wavve.com/voucher/index.html",
+      "url": "https://www.wavve.com/event/index.html",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
@@ -962,14 +962,14 @@
       "discountId": "apple-music-student",
       "serviceId": "apple-music",
       "title": "대학생 요금제 월 5,500원 (3,400원 할인)",
-      "url": "https://www.apple.com/kr/apple-music/",
+      "url": "https://support.apple.com/ko-kr/106008",
       "linkStatus": "OK"
     },
     {
       "discountId": "melon-carrier-promo",
       "serviceId": "melon",
       "title": "통신사 멤버십 · 카카오페이 첫 결제 할인",
-      "url": "https://www.melon.com/buy/pamphlet/all.htm",
+      "url": "https://www.melon.com/event/list.htm",
       "linkStatus": "OK"
     },
     {
@@ -983,7 +983,7 @@
       "discountId": "google-ai-student",
       "serviceId": "google-ai",
       "title": "대학생 Google AI Pro 학기·시즌 프로모션 혜택",
-      "url": "https://one.google.com/about/google-ai-plans/",
+      "url": "https://gemini.google/students/",
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
@@ -991,14 +991,14 @@
       "discountId": "chatgpt-card-fx",
       "serviceId": "chatgpt-plus",
       "title": "해외결제 수수료 면제 카드 3% 절감 팁",
-      "url": "https://openai.com/chatgpt/pricing/",
+      "url": "https://chatgpt.com/ko-KR/pricing/",
       "linkStatus": "OK"
     },
     {
       "discountId": "claude-annual-10",
       "serviceId": "claude-pro",
       "title": "Claude Pro 연간 결제 10% 할인 ($18/월)",
-      "url": "https://www.anthropic.com/pricing",
+      "url": "https://claude.com/ko/pricing",
       "linkStatus": "OK"
     },
     {
@@ -1012,7 +1012,7 @@
       "discountId": "perplexity-student",
       "serviceId": "perplexity-pro",
       "title": "대학생 SheerID 교육 할인 프로모션 (최대 75%↓)",
-      "url": "https://www.perplexity.ai/pro",
+      "url": "https://www.perplexity.ai/help-center/en",
       "linkStatus": "OK"
     },
     {
@@ -1054,14 +1054,14 @@
       "discountId": "naver-plus-annual-20",
       "serviceId": "naver-plus",
       "title": "연간 결제 시 월 3,900원 (20% 할인 + OTT)",
-      "url": "https://nid.naver.com/membership/my",
+      "url": "https://nid.naver.com/membership/join",
       "linkStatus": "OK"
     },
     {
       "discountId": "naver-membership-20s-club",
       "serviceId": "naver-plus",
       "title": "네이버 멤버십 스무살클럽 (20대 초반 1년 무료)",
-      "url": "https://nid.naver.com/membership/my",
+      "url": "https://nid.naver.com/membership/join",
       "linkStatus": "OK"
     },
     {
@@ -1075,7 +1075,7 @@
       "discountId": "millie-mvno-bundle",
       "serviceId": "millie",
       "title": "알뜰폰 결합 무료 및 연간 2개월 무료",
-      "url": "https://www.millie.co.kr/",
+      "url": "https://www.millie.co.kr/v3/customer/faq",
       "expiresAt": "2026-12-14T23:59:59+09:00",
       "linkStatus": "EXPIRING"
     },
@@ -1083,42 +1083,42 @@
       "discountId": "udok-vip-4000",
       "serviceId": "uplus-udok",
       "title": "타 통신사도 가입 가능 · U+ VIP콕 월 14,900원",
-      "url": "https://www.lguplus.com/pogg/",
+      "url": "https://www.lguplus.com/pogg/main",
       "linkStatus": "OK"
     },
     {
       "discountId": "udok-google-ai-deal",
       "serviceId": "uplus-udok",
       "title": "구글 AI Pro 유독 특가 월 19,800원 (정가 29,000원)",
-      "url": "https://www.lguplus.com/pogg/",
+      "url": "https://www.lguplus.com/pogg/main",
       "linkStatus": "OK"
     },
     {
       "discountId": "t-universe-open-tip",
       "serviceId": "skt-t-universe",
       "title": "타 통신사 가능 · 유튜브 13,900원 + 제휴 쿠폰",
-      "url": "https://www.sktuniverse.co.kr/",
+      "url": "https://m.sktuniverse.co.kr/",
       "linkStatus": "OK"
     },
     {
       "discountId": "t-universe-google-ai-discount",
       "serviceId": "skt-t-universe",
       "title": "T 우주 Google AI 플랜 전 등급 상시 할인 (6,900원~)",
-      "url": "https://www.sktuniverse.co.kr/",
+      "url": "https://m.sktuniverse.co.kr/",
       "linkStatus": "OK"
     },
     {
       "discountId": "kt-longterm-coupon",
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
-      "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
+      "url": "https://product.kt.com/wDic/simple/ottMain.do",
       "linkStatus": "OK"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
-      "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
+      "url": "https://product.kt.com/wDic/simple/ottMain.do",
       "linkStatus": "OK"
     },
     {

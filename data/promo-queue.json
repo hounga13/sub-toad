@@ -1,5 +1,551 @@
 [
   {
+    "id": "batch-2026-12-10-5334-blog",
+    "batchId": "batch-2026-12-10-5334",
+    "createdAt": "2026-12-10T07:54:15+09:00",
+    "channel": "BLOG",
+    "title": "[12월 10일 구독 체크] 오늘 확인된 구독 가격 변동과 실속 할인 정리",
+    "bodyMarkdown": "# [12월 10일 구독 체크] 오늘 확인된 구독 가격 변동과 실속 할인 정리\n\n> 12월 10일 오전 공식 페이지 확인 기준으로 [구독 두꺼비](https://hounga13.github.io/sub-toad/)가 주요 구독 서비스 요금제와 묶음·이벤트 할인 꿀팁을 다시 점검했습니다.\n\n매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 **연간 결제 전환, 통신사·멤버십 묶음(유독·T우주·KT 구독), 학생·가족 요금제**를 챙기면 지출을 차분하게 줄일 수 있습니다.\n\n## 오늘의 가격·혜택 변동 요약\n- **넷플릭스**: 넷플릭스 '네이버 멤버십 × 넷플릭스 광고형 결합' 안내 링크가 변경되었습니다. ([출처 확인](https://nid.naver.com/membership/join))\n- **넷플릭스**: 넷플릭스 '통신사 5G OTT 초이스 결합 할인' 안내 링크가 변경되었습니다. ([출처 확인](https://product.kt.com/wDic/simple/ottMain.do))\n- **넷플릭스**: 넷플릭스 'OTT 특화 카드 최대 30% 청구할인' 안내 링크가 변경되었습니다. ([출처 확인](https://help.netflix.com/ko/node/116380))\n- **유튜브 프리미엄**: 유튜브 프리미엄 'SKT T 우주패스 유튜브 결합 할인' 안내 링크가 변경되었습니다. ([출처 확인](https://m.sktuniverse.co.kr/))\n\n## 주요 구독 서비스 체감가 비교 표\n| 서비스 (기준 요금제) | 기본 월 요금 | 할인 적용 체감가 | 연간 절감 가능액 | 출처 |\n| :--- | ---: | ---: | ---: | :---: |\n| [Perplexity Pro](https://hounga13.github.io/sub-toad/services/perplexity-pro/) (Pro (월간)) | 26,380원 | 6,600원 | 연 237,360원 | [공식/안내](https://www.perplexity.ai/help-center/en) |\n| [Notion Plus](https://hounga13.github.io/sub-toad/services/notion-plus/) (Plus (월간)) | 15,830원 | 0원 | 연 189,960원 | [공식/안내](https://www.notion.so/product/notion-for-education) |\n| [Google AI](https://hounga13.github.io/sub-toad/services/google-ai/) (Google AI Pro (2TB 포함)) | 29,000원 | 14,500원 | 연 174,000원 | [공식/안내](https://gemini.google/students/) |\n| [Microsoft 365](https://hounga13.github.io/sub-toad/services/microsoft-365/) (Personal (1인 · 월간)) | 8,900원 | 0원 | 연 106,800원 | [공식/안내](https://www.microsoft.com/ko-kr/education/products/office) |\n\n## 적용 전 확인해야 할 조건 및 유의사항\n- **Perplexity Pro**: 대학생 SheerID 교육 할인 프로모션 (최대 75%↓) — 국가·시즌별 학생 할인 금액 변동 가능\n- **Notion Plus**: 학생·교직원 무료 Education Plus (100% 할인) — 팀원 추가 시 유료 전환\n- **Google AI**: 대학생 Google AI Pro 학기·시즌 프로모션 혜택 — 상시 혜택이 아니며 시즌별 대상·기간 확인 필요\n- **Microsoft 365**: 대학생 · 교직원 Office 365 Education 무료 (100%↓) — 학교 계약 범위에 따라 웹 전용 또는 설치형 지원 상이\n\n## 한눈에 비교하기\n전체 구독 서비스 요금과 유독·T우주·공동구독 결합 할인 비교는 👉 **[구독 두꺼비에서 바로 확인하기](https://hounga13.github.io/sub-toad/)**\n\n모든 가격과 할인 조건은 **2026-12-10 공식 페이지 확인 기준**으로 정리되었으며, 통신사/카드사 이벤트 정책에 따라 변경될 수 있습니다. 실제 결제 전 연결된 공식 안내 링크에서 세부 조건을 한 번 더 확인해 주세요.",
+    "bodyHtml": "<h1>[12월 10일 구독 체크] 오늘 확인된 구독 가격 변동과 실속 할인 정리</h1>\n<blockquote><p>12월 10일 오전 공식 페이지 확인 기준으로 <a href=\"https://hounga13.github.io/sub-toad/\" target=\"_blank\" rel=\"noopener noreferrer\">구독 두꺼비</a>가 주요 구독 서비스 요금제와 묶음·이벤트 할인 꿀팁을 다시 점검했습니다.</p></blockquote>\n<p>매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 <strong>연간 결제 전환, 통신사·멤버십 묶음(유독·T우주·KT 구독), 학생·가족 요금제</strong>를 챙기면 지출을 차분하게 줄일 수 있습니다.</p>\n<h2>오늘의 가격·혜택 변동 요약</h2>\n<ul>\n<li><strong>넷플릭스</strong>: 넷플릭스 &#39;네이버 멤버십 × 넷플릭스 광고형 결합&#39; 안내 링크가 변경되었습니다. (<a href=\"https://nid.naver.com/membership/join\" target=\"_blank\" rel=\"noopener noreferrer\">출처 확인</a>)</li>\n<li><strong>넷플릭스</strong>: 넷플릭스 &#39;통신사 5G OTT 초이스 결합 할인&#39; 안내 링크가 변경되었습니다. (<a href=\"https://product.kt.com/wDic/simple/ottMain.do\" target=\"_blank\" rel=\"noopener noreferrer\">출처 확인</a>)</li>\n<li><strong>넷플릭스</strong>: 넷플릭스 &#39;OTT 특화 카드 최대 30% 청구할인&#39; 안내 링크가 변경되었습니다. (<a href=\"https://help.netflix.com/ko/node/116380\" target=\"_blank\" rel=\"noopener noreferrer\">출처 확인</a>)</li>\n<li><strong>유튜브 프리미엄</strong>: 유튜브 프리미엄 &#39;SKT T 우주패스 유튜브 결합 할인&#39; 안내 링크가 변경되었습니다. (<a href=\"https://m.sktuniverse.co.kr/\" target=\"_blank\" rel=\"noopener noreferrer\">출처 확인</a>)</li>\n</ul>\n<h2>주요 구독 서비스 체감가 비교 표</h2>\n<table><thead><tr>\n<th>서비스 (기준 요금제)</th>\n<th>기본 월 요금</th>\n<th>할인 적용 체감가</th>\n<th>연간 절감 가능액</th>\n<th>출처</th>\n</tr></thead><tbody>\n<tr>\n<td><a href=\"https://hounga13.github.io/sub-toad/services/perplexity-pro/\" target=\"_blank\" rel=\"noopener noreferrer\">Perplexity Pro</a> (Pro (월간))</td>\n<td>26,380원</td>\n<td>6,600원</td>\n<td>연 237,360원</td>\n<td><a href=\"https://www.perplexity.ai/help-center/en\" target=\"_blank\" rel=\"noopener noreferrer\">공식/안내</a></td>\n</tr>\n<tr>\n<td><a href=\"https://hounga13.github.io/sub-toad/services/notion-plus/\" target=\"_blank\" rel=\"noopener noreferrer\">Notion Plus</a> (Plus (월간))</td>\n<td>15,830원</td>\n<td>0원</td>\n<td>연 189,960원</td>\n<td><a href=\"https://www.notion.so/product/notion-for-education\" target=\"_blank\" rel=\"noopener noreferrer\">공식/안내</a></td>\n</tr>\n<tr>\n<td><a href=\"https://hounga13.github.io/sub-toad/services/google-ai/\" target=\"_blank\" rel=\"noopener noreferrer\">Google AI</a> (Google AI Pro (2TB 포함))</td>\n<td>29,000원</td>\n<td>14,500원</td>\n<td>연 174,000원</td>\n<td><a href=\"https://gemini.google/students/\" target=\"_blank\" rel=\"noopener noreferrer\">공식/안내</a></td>\n</tr>\n<tr>\n<td><a href=\"https://hounga13.github.io/sub-toad/services/microsoft-365/\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft 365</a> (Personal (1인 · 월간))</td>\n<td>8,900원</td>\n<td>0원</td>\n<td>연 106,800원</td>\n<td><a href=\"https://www.microsoft.com/ko-kr/education/products/office\" target=\"_blank\" rel=\"noopener noreferrer\">공식/안내</a></td>\n</tr>\n</tbody></table>\n<h2>적용 전 확인해야 할 조건 및 유의사항</h2>\n<ul>\n<li><strong>Perplexity Pro</strong>: 대학생 SheerID 교육 할인 프로모션 (최대 75%↓) — 국가·시즌별 학생 할인 금액 변동 가능</li>\n<li><strong>Notion Plus</strong>: 학생·교직원 무료 Education Plus (100% 할인) — 팀원 추가 시 유료 전환</li>\n<li><strong>Google AI</strong>: 대학생 Google AI Pro 학기·시즌 프로모션 혜택 — 상시 혜택이 아니며 시즌별 대상·기간 확인 필요</li>\n<li><strong>Microsoft 365</strong>: 대학생 · 교직원 Office 365 Education 무료 (100%↓) — 학교 계약 범위에 따라 웹 전용 또는 설치형 지원 상이</li>\n</ul>\n<h2>한눈에 비교하기</h2>\n<p>전체 구독 서비스 요금과 유독·T우주·공동구독 결합 할인 비교는 👉 <strong><a href=\"https://hounga13.github.io/sub-toad/\" target=\"_blank\" rel=\"noopener noreferrer\">구독 두꺼비에서 바로 확인하기</a></strong></p>\n<p>모든 가격과 할인 조건은 <strong>2026-12-10 공식 페이지 확인 기준</strong>으로 정리되었으며, 통신사/카드사 이벤트 정책에 따라 변경될 수 있습니다. 실제 결제 전 연결된 공식 안내 링크에서 세부 조건을 한 번 더 확인해 주세요.</p>",
+    "plainText": " [12월 10일 구독 체크] 오늘 확인된 구독 가격 변동과 실속 할인 정리\n\n 12월 10일 오전 공식 페이지 확인 기준으로 구독 두꺼비 (https://hounga13.github.io/sub-toad/)가 주요 구독 서비스 요금제와 묶음·이벤트 할인 꿀팁을 다시 점검했습니다.\n\n매달 자동 결제되는 구독 서비스는 한두 개씩 늘어나면 고정비 부담이 생각보다 커지곤 합니다. 요금제를 해지하지 않더라도 연간 결제 전환, 통신사·멤버십 묶음(유독·T우주·KT 구독), 학생·가족 요금제를 챙기면 지출을 차분하게 줄일 수 있습니다.\n\n 오늘의 가격·혜택 변동 요약\n- 넷플릭스: 넷플릭스 '네이버 멤버십 × 넷플릭스 광고형 결합' 안내 링크가 변경되었습니다. (출처 확인 (https://nid.naver.com/membership/join))\n- 넷플릭스: 넷플릭스 '통신사 5G OTT 초이스 결합 할인' 안내 링크가 변경되었습니다. (출처 확인 (https://product.kt.com/wDic/simple/ottMain.do))\n- 넷플릭스: 넷플릭스 'OTT 특화 카드 최대 30% 청구할인' 안내 링크가 변경되었습니다. (출처 확인 (https://help.netflix.com/ko/node/116380))\n- 유튜브 프리미엄: 유튜브 프리미엄 'SKT T 우주패스 유튜브 결합 할인' 안내 링크가 변경되었습니다. (출처 확인 (https://m.sktuniverse.co.kr/))\n\n 주요 구독 서비스 체감가 비교 표\n 서비스 (기준 요금제)  기본 월 요금  할인 적용 체감가  연간 절감 가능액  출처 \n :---  ---:  ---:  ---:  :---: \n Perplexity Pro (https://hounga13.github.io/sub-toad/services/perplexity-pro/) (Pro (월간))  26,380원  6,600원  연 237,360원  공식/안내 (https://www.perplexity.ai/help-center/en) \n Notion Plus (https://hounga13.github.io/sub-toad/services/notion-plus/) (Plus (월간))  15,830원  0원  연 189,960원  공식/안내 (https://www.notion.so/product/notion-for-education) \n Google AI (https://hounga13.github.io/sub-toad/services/google-ai/) (Google AI Pro (2TB 포함))  29,000원  14,500원  연 174,000원  공식/안내 (https://gemini.google/students/) \n Microsoft 365 (https://hounga13.github.io/sub-toad/services/microsoft-365/) (Personal (1인 · 월간))  8,900원  0원  연 106,800원  공식/안내 (https://www.microsoft.com/ko-kr/education/products/office) \n\n 적용 전 확인해야 할 조건 및 유의사항\n- Perplexity Pro: 대학생 SheerID 교육 할인 프로모션 (최대 75%↓) — 국가·시즌별 학생 할인 금액 변동 가능\n- Notion Plus: 학생·교직원 무료 Education Plus (100% 할인) — 팀원 추가 시 유료 전환\n- Google AI: 대학생 Google AI Pro 학기·시즌 프로모션 혜택 — 상시 혜택이 아니며 시즌별 대상·기간 확인 필요\n- Microsoft 365: 대학생 · 교직원 Office 365 Education 무료 (100%↓) — 학교 계약 범위에 따라 웹 전용 또는 설치형 지원 상이\n\n 한눈에 비교하기\n전체 구독 서비스 요금과 유독·T우주·공동구독 결합 할인 비교는 👉 구독 두꺼비에서 바로 확인하기 (https://hounga13.github.io/sub-toad/)\n\n모든 가격과 할인 조건은 2026-12-10 공식 페이지 확인 기준으로 정리되었으며, 통신사/카드사 이벤트 정책에 따라 변경될 수 있습니다. 실제 결제 전 연결된 공식 안내 링크에서 세부 조건을 한 번 더 확인해 주세요.",
+    "hashtags": [
+      "#구독관리",
+      "#고정비절약",
+      "#구독할인",
+      "#구독두꺼비"
+    ],
+    "facts": [
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "Pro (월간) 기본 월 요금",
+        "numericValue": 26380,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "대학생 SheerID 교육 할인 프로모션 (최대 75%↓) 적용 체감가",
+        "numericValue": 6600,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "연간 예상 절감액",
+        "numericValue": 237360,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "할인/절감률",
+        "numericValue": 75,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "Plus (월간) 기본 월 요금",
+        "numericValue": 15830,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "학생·교직원 무료 Education Plus (100% 할인) 적용 체감가",
+        "numericValue": 0,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "연간 예상 절감액",
+        "numericValue": 189960,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "할인/절감률",
+        "numericValue": 100,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "Google AI Pro (2TB 포함) 기본 월 요금",
+        "numericValue": 29000,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "대학생 Google AI Pro 학기·시즌 프로모션 혜택 적용 체감가",
+        "numericValue": 14500,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "연간 예상 절감액",
+        "numericValue": 174000,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "할인/절감률",
+        "numericValue": 50,
+        "unit": "PERCENT",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "Personal (1인 · 월간) 기본 월 요금",
+        "numericValue": 8900,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "대학생 · 교직원 Office 365 Education 무료 (100%↓) 적용 체감가",
+        "numericValue": 0,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "연간 예상 절감액",
+        "numericValue": 106800,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "할인/절감률",
+        "numericValue": 100,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "네이버 멤버십 × 넷플릭스 광고형 결합",
+        "unit": "TEXT",
+        "sourceUrl": "https://nid.naver.com/membership/join",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "통신사 5G OTT 초이스 결합 할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "OTT 특화 카드 최대 30% 청구할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://help.netflix.com/ko/node/116380",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "유튜브 프리미엄",
+        "label": "SKT T 우주패스 유튜브 결합 할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://m.sktuniverse.co.kr/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      }
+    ],
+    "guardrailReport": {
+      "passed": true,
+      "violations": [],
+      "warnings": [
+        "본문의 할인/비율 수치(30%)가 facts 목록과 정확히 일치하지 않습니다.",
+        "본문의 할인/비율 수치(30%)가 facts 목록과 정확히 일치하지 않습니다."
+      ],
+      "checkedFactsCount": 20
+    },
+    "publishMode": "DRAFT",
+    "status": "DRAFT"
+  },
+  {
+    "id": "batch-2026-12-10-5334-x",
+    "batchId": "batch-2026-12-10-5334",
+    "createdAt": "2026-12-10T07:54:15+09:00",
+    "channel": "X",
+    "title": "12월 10일 구독 고정비 점검 메모",
+    "bodyMarkdown": "12월 10일 구독 두꺼비 확인 기준, 고정비 줄이기 좋은 공식 혜택 정리\n• Perplexity Pro: 월 26,380원 → 6,600원 (대학생 SheerID 교육 할인 프로모션 (최대 75%↓))\n• Notion Plus: 연간 최대 189,960원 절감 가능\n• 오늘 변동: 넷플릭스 '네이버 멤버십 × 넷플릭스 광고형 결합' 안내 링크가 변경되었습니다.\n구독료·할인 비교 👉 https://hounga13.github.io/sub-toad/\n\n#구독절약 #구독두꺼비 #고정비관리",
+    "plainText": "12월 10일 구독 두꺼비 확인 기준, 고정비 줄이기 좋은 공식 혜택 정리\n• Perplexity Pro: 월 26,380원 → 6,600원 (대학생 SheerID 교육 할인 프로모션 (최대 75%↓))\n• Notion Plus: 연간 최대 189,960원 절감 가능\n• 오늘 변동: 넷플릭스 '네이버 멤버십 × 넷플릭스 광고형 결합' 안내 링크가 변경되었습니다.\n구독료·할인 비교 👉 https://hounga13.github.io/sub-toad/\n\n#구독절약 #구독두꺼비 #고정비관리",
+    "hashtags": [
+      "#구독절약",
+      "#구독두꺼비",
+      "#고정비관리"
+    ],
+    "facts": [
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "Pro (월간) 기본 월 요금",
+        "numericValue": 26380,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "대학생 SheerID 교육 할인 프로모션 (최대 75%↓) 적용 체감가",
+        "numericValue": 6600,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "연간 예상 절감액",
+        "numericValue": 237360,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "할인/절감률",
+        "numericValue": 75,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "Plus (월간) 기본 월 요금",
+        "numericValue": 15830,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "학생·교직원 무료 Education Plus (100% 할인) 적용 체감가",
+        "numericValue": 0,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "연간 예상 절감액",
+        "numericValue": 189960,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "할인/절감률",
+        "numericValue": 100,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "Google AI Pro (2TB 포함) 기본 월 요금",
+        "numericValue": 29000,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "대학생 Google AI Pro 학기·시즌 프로모션 혜택 적용 체감가",
+        "numericValue": 14500,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "연간 예상 절감액",
+        "numericValue": 174000,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "할인/절감률",
+        "numericValue": 50,
+        "unit": "PERCENT",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "Personal (1인 · 월간) 기본 월 요금",
+        "numericValue": 8900,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "대학생 · 교직원 Office 365 Education 무료 (100%↓) 적용 체감가",
+        "numericValue": 0,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "연간 예상 절감액",
+        "numericValue": 106800,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "할인/절감률",
+        "numericValue": 100,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "네이버 멤버십 × 넷플릭스 광고형 결합",
+        "unit": "TEXT",
+        "sourceUrl": "https://nid.naver.com/membership/join",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "통신사 5G OTT 초이스 결합 할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "OTT 특화 카드 최대 30% 청구할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://help.netflix.com/ko/node/116380",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "유튜브 프리미엄",
+        "label": "SKT T 우주패스 유튜브 결합 할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://m.sktuniverse.co.kr/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      }
+    ],
+    "guardrailReport": {
+      "passed": true,
+      "violations": [],
+      "warnings": [],
+      "checkedFactsCount": 20
+    },
+    "publishMode": "DRAFT",
+    "status": "DRAFT"
+  },
+  {
+    "id": "batch-2026-12-10-5334-threads",
+    "batchId": "batch-2026-12-10-5334",
+    "createdAt": "2026-12-10T07:54:15+09:00",
+    "channel": "THREADS",
+    "title": "12월 10일 오늘의 구독 점검",
+    "bodyMarkdown": "이번 달 카드 명세서에서 구독료가 유독 크게 느껴진다면, 해지 전에 공식 할인부터 확인해 보세요 (12월 10일 확인 기준).\n\n- Perplexity Pro: 기본 26,380원 → 대학생 SheerID 교육 할인 프로모션 (최대 75%↓) 적용 시 6,600원\n- Notion Plus: 기본 15,830원 → 학생·교직원 무료 Education Plus (100% 할인) 적용 시 0원\n- Google AI: 기본 29,000원 → 대학생 Google AI Pro 학기·시즌 프로모션 혜택 적용 시 14,500원\n\n오늘 새로 확인된 변동: 넷플릭스 '네이버 멤버십 × 넷플릭스 광고형 결합' 안내 링크가 변경되었습니다.\n전체 구독료 & 유독·T우주 결합 할인 비교 👇\nhttps://hounga13.github.io/sub-toad/\n\n#구독관리 #생활비절약 #OTT할인 #구독두꺼비",
+    "plainText": "이번 달 카드 명세서에서 구독료가 유독 크게 느껴진다면, 해지 전에 공식 할인부터 확인해 보세요 (12월 10일 확인 기준).\n\n- Perplexity Pro: 기본 26,380원 → 대학생 SheerID 교육 할인 프로모션 (최대 75%↓) 적용 시 6,600원\n- Notion Plus: 기본 15,830원 → 학생·교직원 무료 Education Plus (100% 할인) 적용 시 0원\n- Google AI: 기본 29,000원 → 대학생 Google AI Pro 학기·시즌 프로모션 혜택 적용 시 14,500원\n\n오늘 새로 확인된 변동: 넷플릭스 '네이버 멤버십 × 넷플릭스 광고형 결합' 안내 링크가 변경되었습니다.\n전체 구독료 & 유독·T우주 결합 할인 비교 👇\nhttps://hounga13.github.io/sub-toad/\n\n#구독관리 #생활비절약 #OTT할인 #구독두꺼비",
+    "hashtags": [
+      "#구독관리",
+      "#생활비절약",
+      "#OTT할인",
+      "#구독두꺼비"
+    ],
+    "facts": [
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "Pro (월간) 기본 월 요금",
+        "numericValue": 26380,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "대학생 SheerID 교육 할인 프로모션 (최대 75%↓) 적용 체감가",
+        "numericValue": 6600,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "연간 예상 절감액",
+        "numericValue": 237360,
+        "unit": "KRW",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Perplexity Pro",
+        "label": "할인/절감률",
+        "numericValue": 75,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "Plus (월간) 기본 월 요금",
+        "numericValue": 15830,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "학생·교직원 무료 Education Plus (100% 할인) 적용 체감가",
+        "numericValue": 0,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "연간 예상 절감액",
+        "numericValue": 189960,
+        "unit": "KRW",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Notion Plus",
+        "label": "할인/절감률",
+        "numericValue": 100,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.notion.so/product/notion-for-education",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "Google AI Pro (2TB 포함) 기본 월 요금",
+        "numericValue": 29000,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "대학생 Google AI Pro 학기·시즌 프로모션 혜택 적용 체감가",
+        "numericValue": 14500,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "연간 예상 절감액",
+        "numericValue": 174000,
+        "unit": "KRW",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Google AI",
+        "label": "할인/절감률",
+        "numericValue": 50,
+        "unit": "PERCENT",
+        "sourceUrl": "https://gemini.google/students/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "Personal (1인 · 월간) 기본 월 요금",
+        "numericValue": 8900,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "대학생 · 교직원 Office 365 Education 무료 (100%↓) 적용 체감가",
+        "numericValue": 0,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "연간 예상 절감액",
+        "numericValue": 106800,
+        "unit": "KRW",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "Microsoft 365",
+        "label": "할인/절감률",
+        "numericValue": 100,
+        "unit": "PERCENT",
+        "sourceUrl": "https://www.microsoft.com/ko-kr/education/products/office",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "네이버 멤버십 × 넷플릭스 광고형 결합",
+        "unit": "TEXT",
+        "sourceUrl": "https://nid.naver.com/membership/join",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "통신사 5G OTT 초이스 결합 할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "넷플릭스",
+        "label": "OTT 특화 카드 최대 30% 청구할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://help.netflix.com/ko/node/116380",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      },
+      {
+        "serviceName": "유튜브 프리미엄",
+        "label": "SKT T 우주패스 유튜브 결합 할인",
+        "unit": "TEXT",
+        "sourceUrl": "https://m.sktuniverse.co.kr/",
+        "lastVerifiedAt": "2026-12-10T07:54:15+09:00"
+      }
+    ],
+    "guardrailReport": {
+      "passed": true,
+      "violations": [],
+      "warnings": [],
+      "checkedFactsCount": 20
+    },
+    "publishMode": "DRAFT",
+    "status": "DRAFT"
+  },
+  {
     "id": "batch-2026-12-10-8998-blog",
     "batchId": "batch-2026-12-10-8998",
     "createdAt": "2026-12-10T07:36:28+09:00",
