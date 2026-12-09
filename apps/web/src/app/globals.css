@@ -259,3 +259,43 @@ table.toad-table tbody tr:hover td {
   color: var(--brand);
   text-decoration: underline;
 }
+
+/* Horizontal Swipe / Scroll Track — Modern Web Guidance (carousel, scrollbar) 준수 */
+.toad-hscroll {
+  --scrollbar-thumb: var(--text-muted);
+  --scrollbar-track: transparent;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toad-hscroll {
+    scroll-behavior: smooth;
+  }
+}
+
+.toad-hscroll:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@supports not (scrollbar-color: auto) {
+  .toad-hscroll {
+    scrollbar-width: auto;
+  }
+
+  .toad-hscroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .toad-hscroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  .toad-hscroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}

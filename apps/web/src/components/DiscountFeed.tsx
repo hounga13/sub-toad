@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Clock } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock } from 'lucide-react';
 import {
   DISCOUNT_CATEGORY_LABELS,
   getDaysUntilExpiry,
@@ -21,6 +21,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
     'ALL',
   );
   const [expanded, setExpanded] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   const allOffers = useMemo(() => {
     return catalog.services.flatMap((service) =>
@@ -51,22 +52,52 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
     ),
   ];
 
+  const handleSelectType = (typeId: DiscountCategory | 'ALL') => {
+    setSelectedType(typeId);
+    trackRef.current?.scrollTo({ left: 0 });
+  };
+
+  const handleSlide = (direction: -1 | 1) => {
+    trackRef.current?.scrollBy({ left: direction * 292 });
+  };
+
   return (
     <section aria-labelledby="discount-feed-heading" className="space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2
-          id="discount-feed-heading"
-          className="text-lg font-bold text-[var(--text-primary)]"
-        >
-          할인 · 묶음 꿀팁
-        </h2>
+        <div className="flex items-center gap-2">
+          <h2
+            id="discount-feed-heading"
+            className="text-lg font-bold text-[var(--text-primary)]"
+          >
+            할인 · 묶음 꿀팁
+          </h2>
+
+          <div className="flex items-center gap-1 md:hidden">
+            <button
+              type="button"
+              onClick={() => handleSlide(-1)}
+              aria-label="이전 할인 꿀팁"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)] focus-visible:outline-2 focus-visible:outline-[var(--brand)] cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSlide(1)}
+              aria-label="다음 할인 꿀팁"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)] focus-visible:outline-2 focus-visible:outline-[var(--brand)] cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
 
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="할인 유형 필터">
           {discountTypes.map((dt) => (
             <button
               key={dt.id}
               type="button"
-              onClick={() => setSelectedType(dt.id)}
+              onClick={() => handleSelectType(dt.id)}
               className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                 selectedType === dt.id
                   ? 'bg-[var(--brand)] text-[var(--brand-text)]'
@@ -79,7 +110,13 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
         </div>
       </div>
 
-      <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        ref={trackRef}
+        tabIndex={0}
+        role="region"
+        aria-label="할인 및 묶음 꿀팁 목록"
+        className="toad-hscroll flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-3.5 md:overflow-visible md:snap-none"
+      >
         {visibleOffers.map(({ service, offer, daysLeft }) => {
           const showAlertBadge =
             offer.linkStatus === 'EXPIRING' || offer.linkStatus === 'BROKEN';
@@ -87,7 +124,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
           return (
             <article
               key={offer.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-4"
+              className="flex w-[280px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 md:w-auto"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

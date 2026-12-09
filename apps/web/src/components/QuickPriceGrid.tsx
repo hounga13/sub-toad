@@ -70,8 +70,8 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
     [catalog.services, filter],
   );
 
-  const isCollapsedAll = filter === 'ALL' && !expanded && services.length > 8;
-  const visibleServices = isCollapsedAll ? services.slice(0, 8) : services;
+  const isCollapsedAll = filter === 'ALL' && !expanded && services.length > 10;
+  const visibleServices = isCollapsedAll ? services.slice(0, 10) : services;
 
   return (
     <section aria-labelledby="quick-prices-heading" className="space-y-3.5">
@@ -105,7 +105,7 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
         {visibleServices.map((service) => {
           const plan = pickPrimaryPlan(service);
           const isUsd = plan.currency === 'USD';
@@ -116,25 +116,15 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
             <Link
               key={service.id}
               href={`/services/${service.slug}/`}
-              className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 transition hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-sm"
+              className="group flex min-h-[144px] flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 transition hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-sm"
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <ServiceLogo
-                    serviceId={service.id}
-                    name={service.name}
-                    brandColor={service.brandColor}
-                    size="md"
-                  />
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--brand)]">
-                      {service.name}
-                    </div>
-                    <div className="truncate text-[11px] text-[var(--text-muted)]">
-                      {plan.name}
-                    </div>
-                  </div>
-                </div>
+              <div className="flex items-start justify-between gap-2">
+                <ServiceLogo
+                  serviceId={service.id}
+                  name={service.name}
+                  brandColor={service.brandColor}
+                  size="md"
+                />
 
                 {isUsd && (
                   <span className="shrink-0 rounded-md bg-[var(--warning-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--warning)]">
@@ -143,24 +133,31 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
                 )}
               </div>
 
-              <div className="mt-3.5 flex items-end justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-                <div>
-                  <div className="text-lg font-bold tabular-nums text-[var(--text-primary)]">
-                    {formatNativePrice(plan.price, plan.currency)}
-                    <span className="text-xs font-medium text-[var(--text-muted)]">
-                      /{plan.billingCycle === 'YEARLY' ? '년' : '월'}
-                    </span>
-                  </div>
-                  {isUsd && (
-                    <div className="text-[11px] tabular-nums text-[var(--text-muted)]">
-                      약 {formatKrw(approxKrw)}
-                    </div>
-                  )}
+              <div className="mt-2.5 min-w-0">
+                <div className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--brand)]">
+                  {service.name}
                 </div>
+                <div className="mt-0.5 text-base font-bold leading-tight tabular-nums text-[var(--text-primary)] sm:text-lg">
+                  {formatNativePrice(plan.price, plan.currency)}
+                  <span className="text-xs font-medium text-[var(--text-muted)]">
+                    /{plan.billingCycle === 'YEARLY' ? '년' : '월'}
+                  </span>
+                </div>
+                {isUsd && (
+                  <div className="mt-0.5 text-[11px] tabular-nums text-[var(--text-muted)]">
+                    약 {formatKrw(approxKrw)}
+                  </div>
+                )}
+              </div>
 
-                {tip && (
-                  <span className="rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--positive)]">
+              <div className="mt-2.5 flex items-center justify-between gap-1">
+                {tip ? (
+                  <span className="max-w-full truncate rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--positive)]">
                     {tip}
+                  </span>
+                ) : (
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    요금제 {service.plans.length}종
                   </span>
                 )}
               </div>
@@ -169,7 +166,7 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
         })}
       </div>
 
-      {filter === 'ALL' && services.length > 8 && (
+      {filter === 'ALL' && services.length > 10 && (
         <div className="flex justify-center">
           <button
             type="button"

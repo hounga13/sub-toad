@@ -8,12 +8,12 @@ interface BundlePlatformsSectionProps {
 }
 
 const PLATFORM_BADGES: Record<string, { label: string; tone: 'brand' | 'positive' }> = {
-  'uplus-udok': { label: '타 통신사 가능', tone: 'positive' },
-  'skt-t-universe': { label: '타 통신사 가능', tone: 'positive' },
-  'kt-subscribe': { label: 'KT 결합 할인', tone: 'brand' },
-  'apple-one': { label: '공식 4종 묶음', tone: 'brand' },
-  'pickle-plus': { label: '자동 공동구독', tone: 'positive' },
-  linkid: { label: '보증금 공동구독', tone: 'brand' },
+  'uplus-udok': { label: '타통신사 OK', tone: 'positive' },
+  'skt-t-universe': { label: '타통신사 OK', tone: 'positive' },
+  'kt-subscribe': { label: 'KT 결합', tone: 'brand' },
+  'apple-one': { label: '공식 묶음', tone: 'brand' },
+  'pickle-plus': { label: '공동구독', tone: 'positive' },
+  linkid: { label: '공동구독', tone: 'brand' },
 };
 
 function pickLowestMonthlyPlan(service: SubscriptionService) {
@@ -44,7 +44,7 @@ export function BundlePlatformsSection({ catalog }: BundlePlatformsSectionProps)
         </span>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
         {bundles.map((service) => {
           const plan = pickLowestMonthlyPlan(service);
           const badge = PLATFORM_BADGES[service.id];
@@ -54,64 +54,55 @@ export function BundlePlatformsSection({ catalog }: BundlePlatformsSectionProps)
             <Link
               key={service.id}
               href={`/services/${service.slug}/`}
-              className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 transition hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-sm"
+              className="group flex min-h-[148px] flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 transition hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-sm"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <ServiceLogo
-                      serviceId={service.id}
-                      name={service.name}
-                      brandColor={service.brandColor}
-                      size="md"
-                    />
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--brand)]">
-                        {service.name}
-                      </div>
-                      <div className="truncate text-[11px] text-[var(--text-muted)]">
-                        {plan.name}
-                      </div>
-                    </div>
-                  </div>
+              <div className="flex items-start justify-between gap-2">
+                <ServiceLogo
+                  serviceId={service.id}
+                  name={service.name}
+                  brandColor={service.brandColor}
+                  size="md"
+                />
 
-                  {badge && (
-                    <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        badge.tone === 'positive'
-                          ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
-                          : 'bg-[var(--brand-soft)] text-[var(--brand)]'
-                      }`}
-                    >
-                      {badge.label}
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-2.5 line-clamp-1 text-xs text-[var(--text-secondary)]">
-                  {service.tagline}
-                </p>
+                {badge && (
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      badge.tone === 'positive'
+                        ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
+                        : 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                    }`}
+                  >
+                    {badge.label}
+                  </span>
+                )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-                <div className="text-base font-bold tabular-nums text-[var(--text-primary)]">
+              <div className="mt-2.5 min-w-0">
+                <div className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--brand)]">
+                  {service.name}
+                </div>
+                <div className="mt-0.5 text-base font-bold leading-tight tabular-nums text-[var(--text-primary)]">
                   {formatKrw(plan.price)}
                   <span className="text-xs font-medium text-[var(--text-muted)]">
                     ~/월
                   </span>
                 </div>
+              </div>
 
-                <div className="flex items-center gap-1">
-                  {offer?.badgeText && (
-                    <span className="rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--positive)]">
-                      {offer.badgeText}
-                    </span>
-                  )}
-                  <ChevronRight
-                    className="h-4 w-4 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand)]"
-                    aria-hidden="true"
-                  />
-                </div>
+              <div className="mt-2.5 flex items-center justify-between gap-1">
+                {offer?.badgeText ? (
+                  <span className="max-w-full truncate rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--positive)]">
+                    {offer.badgeText}
+                  </span>
+                ) : (
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    상품 {service.plans.length}종
+                  </span>
+                )}
+                <ChevronRight
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand)]"
+                  aria-hidden="true"
+                />
               </div>
             </Link>
           );

@@ -233,7 +233,7 @@ export function ServiceInclusionFinder({
 
       {/* 클릭 필터 칩 */}
       <div
-        className="flex flex-wrap gap-1.5"
+        className="toad-hscroll flex flex-nowrap gap-1.5 overflow-x-auto pb-1.5 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:overflow-visible"
         role="group"
         aria-label="원하는 구독 서비스 선택"
       >
@@ -245,7 +245,7 @@ export function ServiceInclusionFinder({
               type="button"
               aria-pressed={selected}
               onClick={() => toggleChip(s.id)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
                 selected
                   ? 'border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-text)]'
                   : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--text-primary)]'
