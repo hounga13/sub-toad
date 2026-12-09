@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { findRelatedBundlesForService } from '@sub-toad/shared';
 import { Header } from '@/components/Header';
 import { ServiceDetailClient } from '@/components/ServiceDetailClient';
 import { loadDashboardDataset } from '@/lib/dataLoader';
@@ -28,6 +29,14 @@ export default async function ServiceDetailPage({
   const serviceNames = Object.fromEntries(
     catalog.services.map((s) => [s.id, s.name]),
   );
+  const serviceSlugs = Object.fromEntries(
+    catalog.services.map((s) => [s.id, s.slug]),
+  );
+  const relatedBundles = findRelatedBundlesForService(
+    catalog,
+    service.id,
+    fxRates.rates.KRW,
+  );
 
   return (
     <div className="min-h-screen">
@@ -41,6 +50,8 @@ export default async function ServiceDetailPage({
           usdToKrw={fxRates.rates.KRW}
           serviceChanges={serviceChanges}
           serviceNames={serviceNames}
+          serviceSlugs={serviceSlugs}
+          relatedBundles={relatedBundles}
         />
       </main>
     </div>

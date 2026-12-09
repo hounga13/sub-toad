@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-09",
-  "capturedAt": "2026-12-09T15:16:56+09:00",
+  "date": "2026-12-10",
+  "capturedAt": "2026-12-10T06:51:20+09:00",
   "usdToKrw": 1318.9,
   "plans": [
     {
@@ -857,17 +857,24 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "netflix-card-ott",
+      "serviceId": "netflix",
+      "title": "OTT 특화 카드 최대 30% 청구할인",
+      "url": "https://www.netflix.com/kr/",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "yt-skt-udok",
       "serviceId": "youtube-premium",
       "title": "SKT T 우주패스 유튜브 결합 할인",
       "url": "https://www.sktuniverse.co.kr/",
       "expiresAt": "2026-12-20T23:59:59+09:00",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "yt-card-kb",
       "serviceId": "youtube-premium",
-      "title": "디지털 구독 특화 카드 20% 청구할인",
+      "title": "OTT 특화 카드 30% 청구할인 (월 최대 5,000원)",
       "url": "https://www.youtube.com/premium",
       "linkStatus": "OK"
     },
@@ -879,6 +886,13 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "yt-lite-card",
+      "serviceId": "youtube-lite",
+      "title": "디지털 구독 특화 카드 20% 청구할인",
+      "url": "https://www.youtube.com/premium",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "disney-annual-17",
       "serviceId": "disney-plus",
       "title": "디즈니+ 연간 결제 시 2개월분(17%) 절감",
@@ -886,17 +900,48 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "disney-season-bf",
+      "serviceId": "disney-plus",
+      "title": "블랙프라이데이 · 연말 연간권 시즌 특가 (최대 40%↓)",
+      "url": "https://www.disneyplus.com/ko-kr",
+      "expiresAt": "2026-12-31T23:59:59+09:00",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "tving-annual-26",
       "serviceId": "tving",
       "title": "티빙 연간 이용권 정가 대비 27% 절감",
       "url": "https://www.tving.com/pass",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "tving-season-promo",
+      "serviceId": "tving",
+      "title": "블랙프라이데이 · 연말 연간 이용권 시즌 특가 (최대 45%↓)",
+      "url": "https://www.tving.com/pass",
+      "expiresAt": "2026-12-31T23:59:59+09:00",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "tving-naver-plus",
+      "serviceId": "tving",
+      "title": "네이버플러스 멤버십 선택 혜택 (월 4,900원)",
+      "url": "https://nid.naver.com/membership/my",
+      "linkStatus": "OK"
     },
     {
       "discountId": "wavve-annual-17",
       "serviceId": "wavve",
       "title": "웨이브 연간 이용권 17% 할인 + SKT 결합",
       "url": "https://www.wavve.com/voucher/index.html",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "wavve-season-bf",
+      "serviceId": "wavve",
+      "title": "블랙프라이데이 · 연말 12개월 이용권 특가 (최대 40%↓)",
+      "url": "https://www.wavve.com/voucher/index.html",
+      "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
     {
@@ -935,11 +980,19 @@
       "linkStatus": "OK"
     },
     {
+      "discountId": "google-ai-student",
+      "serviceId": "google-ai",
+      "title": "대학생 Google AI Pro 학기·시즌 프로모션 혜택",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "expiresAt": "2026-12-31T23:59:59+09:00",
+      "linkStatus": "OK"
+    },
+    {
       "discountId": "chatgpt-card-fx",
       "serviceId": "chatgpt-plus",
       "title": "해외결제 수수료 면제 카드 3% 절감 팁",
       "url": "https://openai.com/chatgpt/pricing/",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "claude-annual-10",
@@ -952,6 +1005,13 @@
       "discountId": "perplexity-carrier-promo",
       "serviceId": "perplexity-pro",
       "title": "연간 17% 할인 및 통신사 제휴 프로모션",
+      "url": "https://www.perplexity.ai/pro",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "perplexity-student",
+      "serviceId": "perplexity-pro",
+      "title": "대학생 SheerID 교육 할인 프로모션 (최대 75%↓)",
       "url": "https://www.perplexity.ai/pro",
       "linkStatus": "OK"
     },
@@ -981,6 +1041,13 @@
       "serviceId": "microsoft-365",
       "title": "Family 6인 공유 시 1인당 월 1,980원 (78% 절감)",
       "url": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products",
+      "linkStatus": "OK"
+    },
+    {
+      "discountId": "m365-student-edu",
+      "serviceId": "microsoft-365",
+      "title": "대학생 · 교직원 Office 365 Education 무료 (100%↓)",
+      "url": "https://www.microsoft.com/ko-kr/education/products/office",
       "linkStatus": "OK"
     },
     {
@@ -1024,28 +1091,28 @@
       "serviceId": "skt-t-universe",
       "title": "타 통신사 가능 · 유튜브 13,900원 + 제휴 쿠폰",
       "url": "https://www.sktuniverse.co.kr/",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "t-universe-google-ai-discount",
       "serviceId": "skt-t-universe",
       "title": "T 우주 Google AI 플랜 전 등급 상시 할인 (6,900원~)",
       "url": "https://www.sktuniverse.co.kr/",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "kt-longterm-coupon",
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/benefit/membership/web/ott_subscribe.html",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "apple-one-family-split",

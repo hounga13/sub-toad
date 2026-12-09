@@ -49,14 +49,14 @@ export const BUNDLE_SCRAPER_ADAPTERS: BundleScraperAdapter[] = [
     serviceId: 'uplus-udok',
     platformName: 'LG U+ 유독',
     targetUrl: 'https://www.lguplus.com/pogg/',
-    watchKeywords: ['유독', '유튜브', '넷플릭스', '구글 AI', '우수AI'],
+    watchKeywords: ['유독', '유튜브', '넷플릭스', '구글 AI', '우수AI', '프로모션', '특가'],
   }),
   createHtmlProbeAdapter({
     adapterId: 'skt-t-universe-scraper',
     serviceId: 'skt-t-universe',
     platformName: 'SKT T 우주',
     targetUrl: 'https://www.sktuniverse.co.kr/',
-    watchKeywords: ['우주패스', '유튜브', '구글 AI', '웨이브', '넷플릭스'],
+    watchKeywords: ['우주패스', '유튜브', '구글 AI', '웨이브', '넷플릭스', '프로모션', '특가'],
   }),
   createHtmlProbeAdapter({
     adapterId: 'kt-subscribe-scraper',
@@ -64,7 +64,7 @@ export const BUNDLE_SCRAPER_ADAPTERS: BundleScraperAdapter[] = [
     platformName: 'KT 구독',
     targetUrl:
       'https://product.kt.com/benefit/membership/web/ott_subscribe.html',
-    watchKeywords: ['티빙', '디즈니', '밀리', '초이스', 'AI'],
+    watchKeywords: ['티빙', '디즈니', '밀리', '초이스', 'AI', '프로모션', '특가'],
   }),
   createHtmlProbeAdapter({
     adapterId: 'apple-one-scraper',

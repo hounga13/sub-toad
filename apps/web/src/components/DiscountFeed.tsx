@@ -16,10 +16,10 @@ interface DiscountFeedProps {
   catalog: Catalog;
 }
 
+type FeedFilterType = DiscountCategory | 'ALL' | 'LIMITED';
+
 export function DiscountFeed({ catalog }: DiscountFeedProps) {
-  const [selectedType, setSelectedType] = useState<DiscountCategory | 'ALL'>(
-    'ALL',
-  );
+  const [selectedType, setSelectedType] = useState<FeedFilterType>('ALL');
   const [expanded, setExpanded] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -35,6 +35,9 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
 
   const filtered = useMemo(() => {
     if (selectedType === 'ALL') return allOffers;
+    if (selectedType === 'LIMITED') {
+      return allOffers.filter((item) => Boolean(item.offer.expiresAt));
+    }
     return allOffers.filter((item) => item.offer.type === selectedType);
   }, [allOffers, selectedType]);
 
@@ -42,8 +45,9 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
     selectedType === 'ALL' && !expanded && filtered.length > 6;
   const visibleOffers = isCollapsedAll ? filtered.slice(0, 6) : filtered;
 
-  const discountTypes: Array<{ id: DiscountCategory | 'ALL'; label: string }> = [
+  const discountTypes: Array<{ id: FeedFilterType; label: string }> = [
     { id: 'ALL', label: '전체' },
+    { id: 'LIMITED', label: '기간한정·시즌' },
     ...(Object.keys(DISCOUNT_CATEGORY_LABELS) as DiscountCategory[]).map(
       (k) => ({
         id: k,
@@ -52,7 +56,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
     ),
   ];
 
-  const handleSelectType = (typeId: DiscountCategory | 'ALL') => {
+  const handleSelectType = (typeId: FeedFilterType) => {
     setSelectedType(typeId);
     trackRef.current?.scrollTo({ left: 0 });
   };
@@ -144,10 +148,14 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1">
-                    {daysLeft !== null && daysLeft <= 14 && (
+                    {daysLeft !== null && (
                       <span className="inline-flex items-center gap-0.5 rounded-full bg-[var(--warning-soft)] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--warning)]">
                         <Clock className="h-2.5 w-2.5" aria-hidden="true" />
-                        {daysLeft >= 0 ? `D-${daysLeft}` : '종료'}
+                        {daysLeft < 0
+                          ? '종료'
+                          : daysLeft <= 31
+                            ? `D-${daysLeft}`
+                            : `~${offer.expiresAt!.slice(5, 10).replace('-', '.')}`}
                       </span>
                     )}
                     {showAlertBadge && (

@@ -7,6 +7,7 @@ import {
   formatKrw,
   formatNativePrice,
   getMonthlyEquivalentKrw,
+  pickBestDiscountForService,
   type Catalog,
   type ServiceCategory,
   type SubscriptionService,
@@ -42,16 +43,20 @@ function pickPrimaryPlan(service: SubscriptionService) {
   );
 }
 
-function formatShortTip(service: SubscriptionService): string | null {
-  const offer = service.discounts[0];
-  if (!offer) return null;
+function formatShortTip(
+  service: SubscriptionService,
+  usdToKrw: number,
+): string | null {
+  const best = pickBestDiscountForService(service, usdToKrw);
+  if (!best) return null;
+  const { offer, effectiveDiscountPercent } = best;
   if (offer.badgeText) return offer.badgeText;
 
   switch (offer.discountType) {
     case 'PERCENT':
       return offer.discountValue === 100
         ? '학생 무료'
-        : `최대 ${Math.round(offer.discountValue)}%↓`;
+        : `최대 ${Math.round(effectiveDiscountPercent || offer.discountValue)}%↓`;
     case 'FIXED_KRW':
       return `-${formatKrw(offer.discountValue)}`;
     case 'FREE_MONTHS':
@@ -110,7 +115,7 @@ export function QuickPriceGrid({ catalog, usdToKrw }: QuickPriceGridProps) {
           const plan = pickPrimaryPlan(service);
           const isUsd = plan.currency === 'USD';
           const approxKrw = getMonthlyEquivalentKrw(plan, usdToKrw);
-          const tip = formatShortTip(service);
+          const tip = formatShortTip(service, usdToKrw);
 
           return (
             <Link

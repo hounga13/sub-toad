@@ -1,4 +1,8 @@
-import type { DiscountOffer, SubscriptionPlan } from './schema.ts';
+import type {
+  DiscountOffer,
+  SubscriptionPlan,
+  SubscriptionService,
+} from './schema.ts';
 
 /**
  * 금액을 원화(KRW)로 환산하고 10원 단위로 반올림합니다.
@@ -219,6 +223,161 @@ export function calculateDiscountedMonthlyKrw(
     applied: true,
     isBundleBenefit: false,
   };
+}
+
+export interface RankedDiscount {
+  offer: DiscountOffer;
+  targetPlan: SubscriptionPlan;
+  effectiveDiscountPercent: number;
+  monthlySavingsKrw: number;
+  estimatedValueKrw: number;
+  isBundleBenefit: boolean;
+}
+
+/**
+ * 만료 시각(expiresAt)이 현재 시점보다 지났는지 확인합니다.
+ */
+export function isOfferExpired(
+  offer: Pick<DiscountOffer, 'expiresAt'>,
+  now: Date = new Date(),
+): boolean {
+  if (!offer.expiresAt) return false;
+  const expiryTime = Date.parse(offer.expiresAt);
+  if (Number.isNaN(expiryTime)) return false;
+  return expiryTime < now.getTime();
+}
+
+/**
+ * 서비스 내 모든 유효한 할인을 실제 할인율·절감액 기준 내림차순으로 정렬합니다.
+ * - 만료된 할인은 제외합니다.
+ * - 직접 청구액 절감 할인(PERCENT / FIXED_KRW / FREE_MONTHS)을 부가 결합 가치(BUNDLE)보다 우선합니다.
+ */
+export function rankServiceDiscounts(
+  service: SubscriptionService,
+  usdToKrw: number,
+  now: Date = new Date(),
+): RankedDiscount[] {
+  if (service.plans.length === 0 || service.discounts.length === 0) {
+    return [];
+  }
+
+  const defaultPlan =
+    service.plans.find((p) => p.billingCycle === 'MONTHLY') ??
+    service.plans[0]!;
+
+  const ranked: RankedDiscount[] = [];
+
+  for (const offer of service.discounts) {
+    if (isOfferExpired(offer, now)) continue;
+
+    const matchedByIds =
+      offer.applicablePlanIds && offer.applicablePlanIds.length > 0
+        ? service.plans.filter(
+            (p) =>
+              offer.applicablePlanIds!.includes(p.id) &&
+              isOfferApplicableToPlan(p, offer),
+          )
+        : service.plans.filter((p) => isOfferApplicableToPlan(p, offer));
+
+    const candidates = matchedByIds.length > 0 ? matchedByIds : [defaultPlan];
+
+    let bestForOffer: RankedDiscount | null = null;
+    for (const candidate of candidates) {
+      const baseMonthlyKrw = getMonthlyEquivalentKrw(candidate, usdToKrw);
+      const calc = calculateDiscountedMonthlyKrw(
+        baseMonthlyKrw,
+        offer,
+        candidate,
+      );
+      const estimatedValueKrw =
+        calc.isBundleBenefit || calc.monthlySavingsKrw === 0
+          ? offer.discountValue
+          : calc.monthlySavingsKrw;
+
+      const entry: RankedDiscount = {
+        offer,
+        targetPlan: candidate,
+        effectiveDiscountPercent: calc.effectiveDiscountPercent,
+        monthlySavingsKrw: calc.monthlySavingsKrw,
+        estimatedValueKrw,
+        isBundleBenefit: calc.isBundleBenefit,
+      };
+
+      if (
+        !bestForOffer ||
+        entry.effectiveDiscountPercent > bestForOffer.effectiveDiscountPercent ||
+        (entry.effectiveDiscountPercent ===
+          bestForOffer.effectiveDiscountPercent &&
+          entry.monthlySavingsKrw > bestForOffer.monthlySavingsKrw)
+      ) {
+        bestForOffer = entry;
+      }
+    }
+
+    if (bestForOffer) {
+      ranked.push(bestForOffer);
+    }
+  }
+
+  return ranked.sort((a, b) => {
+    const aDirect = !a.isBundleBenefit && a.monthlySavingsKrw > 0 ? 1 : 0;
+    const bDirect = !b.isBundleBenefit && b.monthlySavingsKrw > 0 ? 1 : 0;
+    if (aDirect !== bDirect) return bDirect - aDirect;
+
+    if (aDirect === 1) {
+      if (b.effectiveDiscountPercent !== a.effectiveDiscountPercent) {
+        return b.effectiveDiscountPercent - a.effectiveDiscountPercent;
+      }
+      if (b.monthlySavingsKrw !== a.monthlySavingsKrw) {
+        return b.monthlySavingsKrw - a.monthlySavingsKrw;
+      }
+    }
+
+    return b.estimatedValueKrw - a.estimatedValueKrw;
+  });
+}
+
+/**
+ * 서비스 대표 카드(메인 대시보드 등)에 표시할 최대 할인 혜택 1건을 반환합니다.
+ */
+export function pickBestDiscountForService(
+  service: SubscriptionService,
+  usdToKrw: number,
+  now: Date = new Date(),
+): RankedDiscount | null {
+  return rankServiceDiscounts(service, usdToKrw, now)[0] ?? null;
+}
+
+/**
+ * 특정 요금제에 적용 가능한 유효 할인 중 월 절감액이 가장 큰 혜택을 반환합니다.
+ */
+export function pickBestDiscountForPlan(
+  plan: SubscriptionPlan,
+  discounts: DiscountOffer[],
+  usdToKrw: number,
+  now: Date = new Date(),
+): DiscountOffer | null {
+  const baseMonthlyKrw = getMonthlyEquivalentKrw(plan, usdToKrw);
+  const candidates = discounts
+    .filter((d) => !isOfferExpired(d, now) && isOfferApplicableToPlan(plan, d))
+    .map((offer) => {
+      const calc = calculateDiscountedMonthlyKrw(baseMonthlyKrw, offer, plan);
+      return {
+        offer,
+        isDirect: !calc.isBundleBenefit && calc.monthlySavingsKrw > 0 ? 1 : 0,
+        monthlySavingsKrw: calc.monthlySavingsKrw,
+        discountValue: offer.discountValue,
+      };
+    })
+    .sort((a, b) => {
+      if (b.isDirect !== a.isDirect) return b.isDirect - a.isDirect;
+      if (b.monthlySavingsKrw !== a.monthlySavingsKrw) {
+        return b.monthlySavingsKrw - a.monthlySavingsKrw;
+      }
+      return b.discountValue - a.discountValue;
+    });
+
+  return candidates[0]?.offer ?? null;
 }
 
 /**

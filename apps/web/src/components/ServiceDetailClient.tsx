@@ -6,8 +6,11 @@ import {
   ArrowLeft,
   Calculator,
   Check,
+  Clock,
   ExternalLink,
   History,
+  Layers,
+  Sparkles,
   Tag,
   Users,
 } from 'lucide-react';
@@ -17,12 +20,16 @@ import {
   formatKrw,
   formatNativePrice,
   getAnnualSavings,
+  getDaysUntilExpiry,
   getMonthlyEquivalentKrw,
   getPerPersonMonthlyKrw,
   getPlanIncludedServiceIds,
   isOfferApplicableToPlan,
+  pickBestDiscountForPlan,
+  rankServiceDiscounts,
   SERVICE_CATEGORY_LABELS,
   type ChangeEvent,
+  type RelatedBundlesResult,
   type SubscriptionService,
 } from '@sub-toad/shared';
 import { SafeExternalLinkButton } from './SafeExternalLinkModal';
@@ -34,21 +41,69 @@ interface ServiceDetailClientProps {
   usdToKrw: number;
   serviceChanges: ChangeEvent[];
   serviceNames?: Record<string, string>;
+  serviceSlugs?: Record<string, string>;
+  relatedBundles?: RelatedBundlesResult;
 }
+
+const BUNDLE_KIND_LABELS: Record<'CARRIER' | 'OFFICIAL' | 'SHARED', string> = {
+  CARRIER: '통신사 결합',
+  OFFICIAL: '공식·멤버십 묶음',
+  SHARED: '타 계정 공동구독',
+};
 
 export function ServiceDetailClient({
   service,
   usdToKrw,
   serviceChanges,
   serviceNames = {},
+  serviceSlugs = {},
+  relatedBundles = { plans: [], offers: [] },
 }: ServiceDetailClientProps) {
   const initialPlan = service.plans[0]!;
   const [selectedPlanId, setSelectedPlanId] = useState<string>(initialPlan.id);
   const [planFilterId, setPlanFilterId] = useState<string>('ALL');
+  const [bundleFilter, setBundleFilter] = useState<'ALL' | 'BUNDLE' | 'SHARED'>(
+    'ALL',
+  );
   const [selectedDiscountId, setSelectedDiscountId] = useState<string>(
-    service.discounts.find((d) => isOfferApplicableToPlan(initialPlan, d))?.id ??
+    pickBestDiscountForPlan(initialPlan, service.discounts, usdToKrw)?.id ??
       'NONE',
   );
+
+  const rankedDiscounts = useMemo(
+    () => rankServiceDiscounts(service, usdToKrw),
+    [service, usdToKrw],
+  );
+
+  const primaryBaseKrw = useMemo(() => {
+    const basePlan =
+      service.plans.find((p) => p.billingCycle === 'MONTHLY') ??
+      service.plans[0]!;
+    return getMonthlyEquivalentKrw(basePlan, usdToKrw);
+  }, [service.plans, usdToKrw]);
+
+  const hasCarrierOrOfficial = useMemo(
+    () =>
+      relatedBundles.plans.some(
+        (p) => p.bundleKind === 'CARRIER' || p.bundleKind === 'OFFICIAL',
+      ),
+    [relatedBundles.plans],
+  );
+
+  const hasShared = useMemo(
+    () => relatedBundles.plans.some((p) => p.bundleKind === 'SHARED'),
+    [relatedBundles.plans],
+  );
+
+  const filteredBundlePlans = useMemo(() => {
+    if (bundleFilter === 'ALL') return relatedBundles.plans;
+    if (bundleFilter === 'SHARED') {
+      return relatedBundles.plans.filter((p) => p.bundleKind === 'SHARED');
+    }
+    return relatedBundles.plans.filter(
+      (p) => p.bundleKind === 'CARRIER' || p.bundleKind === 'OFFICIAL',
+    );
+  }, [relatedBundles.plans, bundleFilter]);
 
   const includedChipIds = useMemo(() => {
     const set = new Set<string>();
@@ -89,10 +144,12 @@ export function ServiceDetailClient({
       (d) => d.id === selectedDiscountId && isOfferApplicableToPlan(nextPlan, d),
     );
     if (!stillValid) {
-      const firstMatch = service.discounts.find((d) =>
-        isOfferApplicableToPlan(nextPlan, d),
+      const bestMatch = pickBestDiscountForPlan(
+        nextPlan,
+        service.discounts,
+        usdToKrw,
       );
-      setSelectedDiscountId(firstMatch?.id ?? 'NONE');
+      setSelectedDiscountId(bestMatch?.id ?? 'NONE');
     }
   };
 
@@ -173,62 +230,239 @@ export function ServiceDetailClient({
         </a>
       </section>
 
-      {/* 최상단 핵심 할인 · 결합 꿀팁 하이라이트 (스크롤 없이 즉시 확인) */}
-      {service.discounts.length > 0 && (
+      {/* 최상단 핵심 할인 · 결합 꿀팁 하이라이트 (최대 할인 순 정렬) */}
+      {rankedDiscounts.length > 0 && (
         <section
           aria-labelledby="top-tips-heading"
           className="rounded-2xl border border-[var(--positive)]/35 bg-[var(--positive-soft)]/50 p-4 sm:p-5 space-y-3"
         >
-          <div className="flex items-center gap-2">
-            <Tag className="h-4 w-4 text-[var(--positive)]" aria-hidden="true" />
-            <h2
-              id="top-tips-heading"
-              className="text-sm font-bold text-[var(--text-primary)]"
-            >
-              핵심 할인 · 결합 꿀팁 ({service.discounts.length}건)
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Tag className="h-4 w-4 text-[var(--positive)]" aria-hidden="true" />
+              <h2
+                id="top-tips-heading"
+                className="text-sm font-bold text-[var(--text-primary)]"
+              >
+                핵심 할인 · 이벤트 꿀팁 ({rankedDiscounts.length}건 · 최대 할인 순)
+              </h2>
+            </div>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
-            {service.discounts.map((offer) => (
-              <div
-                key={offer.id}
-                className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-3.5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
-                      {DISCOUNT_CATEGORY_LABELS[offer.type]}
-                    </span>
-                    {offer.badgeText && (
-                      <span className="rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--positive)]">
-                        {offer.badgeText}
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-2 text-sm font-bold text-[var(--text-primary)]">
-                    {offer.title}
-                  </div>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                    {offer.summary}
-                  </p>
-                </div>
+            {rankedDiscounts.map((item, idx) => {
+              const { offer } = item;
+              const isTopDirect =
+                idx === 0 && !item.isBundleBenefit && item.monthlySavingsKrw > 0;
+              const daysLeft = getDaysUntilExpiry(offer.expiresAt);
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[11px]">
-                  <span className="text-[var(--text-muted)]">
-                    {offer.conditions[0]}
-                  </span>
-                  <SafeExternalLinkButton
-                    url={offer.url}
-                    title={offer.title}
-                    serviceName={service.name}
-                    status={offer.linkStatus}
-                    isAffiliate={offer.isAffiliate}
-                    label="안내 보기"
-                  />
+              return (
+                <div
+                  key={offer.id}
+                  className={`flex flex-col justify-between rounded-xl border bg-[var(--bg-surface)] p-3.5 ${
+                    isTopDirect
+                      ? 'border-[var(--positive)] ring-1 ring-[var(--positive)]/25'
+                      : 'border-[var(--border)]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {isTopDirect && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--positive)] px-2 py-0.5 text-[10px] font-bold text-white">
+                            <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                            최대 할인
+                          </span>
+                        )}
+                        <span className="rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
+                          {DISCOUNT_CATEGORY_LABELS[offer.type]}
+                        </span>
+                        {daysLeft !== null && (
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[var(--warning-soft)] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--warning)]">
+                            <Clock className="h-2.5 w-2.5" aria-hidden="true" />
+                            {daysLeft <= 31
+                              ? `기간한정 D-${daysLeft}`
+                              : `~${offer.expiresAt!.slice(5, 10).replace('-', '.')}`}
+                          </span>
+                        )}
+                      </div>
+
+                      {offer.badgeText && (
+                        <span className="rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--positive)]">
+                          {offer.badgeText}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2 text-sm font-bold text-[var(--text-primary)]">
+                      {offer.title}
+                    </div>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                      {offer.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[11px]">
+                    <span className="text-[var(--text-muted)]">
+                      {offer.conditions[0]}
+                    </span>
+                    <SafeExternalLinkButton
+                      url={offer.url}
+                      title={offer.title}
+                      serviceName={service.name}
+                      status={offer.linkStatus}
+                      isAffiliate={offer.isAffiliate}
+                      label="안내 보기"
+                    />
+                  </div>
                 </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 타 상품 결합 · 타 계정 공동구독 역참조 안내 */}
+      {relatedBundles.plans.length > 0 && (
+        <section
+          aria-labelledby="related-bundles-heading"
+          className="rounded-2xl border border-[var(--brand)]/30 bg-[var(--brand-soft)]/30 p-4 sm:p-5 space-y-3.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+              <h2
+                id="related-bundles-heading"
+                className="text-sm font-bold text-[var(--text-primary)]"
+              >
+                타 상품 결합 · 타 계정 공동구독으로 더 싸게 쓰기 ({relatedBundles.plans.length}종)
+              </h2>
+            </div>
+
+            {hasCarrierOrOfficial && hasShared && (
+              <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="결합 방식 필터"
+              >
+                {[
+                  { id: 'ALL' as const, label: '전체' },
+                  { id: 'BUNDLE' as const, label: '통신사·공식 결합' },
+                  { id: 'SHARED' as const, label: '타 계정 공동구독' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setBundleFilter(tab.id)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                      bundleFilter === tab.id
+                        ? 'bg-[var(--brand)] text-[var(--brand-text)]'
+                        : 'border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
               </div>
-            ))}
+            )}
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {filteredBundlePlans.map((item) => {
+              const diff = primaryBaseKrw - item.monthlyKrw;
+              const pct =
+                primaryBaseKrw > 0 && diff > 0
+                  ? Math.round((diff / primaryBaseKrw) * 100)
+                  : 0;
+
+              let compareBadge: string | null = null;
+              if (item.plan.price === 0) {
+                compareBadge = '초이스 요금제 포함';
+              } else if (item.coIncludedServiceIds.length === 0 && diff > 0) {
+                compareBadge = `단독 대비 -${formatKrw(diff)} (${pct}%↓)`;
+              } else if (item.coIncludedServiceIds.length > 0 && diff > 0) {
+                compareBadge = `단독보다 -${formatKrw(diff)} · +${item.coIncludedServiceIds.length}종 포함`;
+              } else if (item.coIncludedServiceIds.length > 0) {
+                compareBadge = `+${item.coIncludedServiceIds.length}종 함께 이용`;
+              }
+
+              return (
+                <div
+                  key={`${item.platformId}-${item.plan.id}`}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-3.5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <ServiceLogo
+                          serviceId={item.platformId}
+                          name={item.platformName}
+                          brandColor={item.platformBrandColor}
+                          size="sm"
+                        />
+                        <span className="truncate text-xs font-bold text-[var(--text-primary)]">
+                          {item.platformName}
+                        </span>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          item.bundleKind === 'SHARED'
+                            ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
+                            : 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                        }`}
+                      >
+                        {BUNDLE_KIND_LABELS[item.bundleKind]}
+                      </span>
+                    </div>
+
+                    <div className="mt-2 text-xs font-semibold text-[var(--text-primary)]">
+                      {item.plan.name}
+                    </div>
+
+                    {item.coIncludedServiceIds.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {item.coIncludedServiceIds.slice(0, 4).map((id) => (
+                          <span
+                            key={id}
+                            className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]"
+                          >
+                            +{serviceNames[id] ?? id}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="text-base font-bold tabular-nums text-[var(--text-primary)]">
+                        {item.plan.price === 0
+                          ? '요금제 포함'
+                          : `${formatKrw(item.monthlyKrw)}/월`}
+                      </span>
+                      {compareBadge && (
+                        <span className="rounded-full bg-[var(--positive-soft)] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--positive)]">
+                          {compareBadge}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2 text-[11px]">
+                    <Link
+                      href={`/services/${item.platformSlug}/`}
+                      className="font-semibold text-[var(--brand)] hover:underline"
+                    >
+                      결합 상세 보기 →
+                    </Link>
+                    <SafeExternalLinkButton
+                      url={item.plan.sourceUrl}
+                      title={`${item.platformName} ${item.plan.name}`}
+                      serviceName={item.platformName}
+                      status="OK"
+                      isAffiliate={false}
+                      label="공식 이동"
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}
@@ -348,14 +582,25 @@ export function ServiceDetailClient({
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {(plan.includedServiceIds ?? [])
                       .filter((id) => id !== service.id)
-                      .map((id) => (
-                        <span
-                          key={id}
-                          className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand)]"
-                        >
-                          +{serviceNames[id] ?? id}
-                        </span>
-                      ))}
+                      .map((id) =>
+                        serviceSlugs[id] ? (
+                          <Link
+                            key={id}
+                            href={`/services/${serviceSlugs[id]}/`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand)] hover:underline"
+                          >
+                            +{serviceNames[id] ?? id}
+                          </Link>
+                        ) : (
+                          <span
+                            key={id}
+                            className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand)]"
+                          >
+                            +{serviceNames[id] ?? id}
+                          </span>
+                        ),
+                      )}
                     {plan.features.map((feat, i) => (
                       <span
                         key={i}
