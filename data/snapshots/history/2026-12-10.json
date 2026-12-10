@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
-  "capturedAt": "2026-12-10T07:54:15+09:00",
-  "usdToKrw": 1318.9,
+  "capturedAt": "2026-12-10T19:05:02+09:00",
+  "usdToKrw": 1319.26,
   "plans": [
     {
       "serviceId": "netflix",
@@ -286,7 +286,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26380,
+      "monthlyEquivalentKrw": 26390,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 32970,
+      "monthlyEquivalentKrw": 32980,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -308,7 +308,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26380,
+      "monthlyEquivalentKrw": 26390,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -319,7 +319,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 23740,
+      "monthlyEquivalentKrw": 23750,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -330,7 +330,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26380,
+      "monthlyEquivalentKrw": 26390,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -341,7 +341,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 200,
-      "monthlyEquivalentKrw": 21980,
+      "monthlyEquivalentKrw": 21990,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -854,7 +854,7 @@
       "serviceId": "netflix",
       "title": "통신사 5G OTT 초이스 결합 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "netflix-card-ott",
@@ -876,21 +876,21 @@
       "serviceId": "youtube-premium",
       "title": "OTT 특화 카드 30% 청구할인 (월 최대 5,000원)",
       "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "yt-lite-web-tip",
       "serviceId": "youtube-lite",
       "title": "iOS 대신 웹 브라우저 결제 시 월 2,400원 절감",
       "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "yt-lite-card",
       "serviceId": "youtube-lite",
       "title": "디지털 구독 특화 카드 20% 청구할인",
       "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "disney-annual-17",
@@ -1112,14 +1112,14 @@
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "apple-one-family-split",
@@ -1140,7 +1140,7 @@
       "serviceId": "linkid",
       "title": "보증금 안전 정산 · 조건별 파티 선택",
       "url": "https://linkid.pw/",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     }
   ]
 }
