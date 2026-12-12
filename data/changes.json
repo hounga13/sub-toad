@@ -1,5 +1,58 @@
 [
   {
+    "id": "batch-2026-12-12-5625-link-broken-yt-card-kb",
+    "batchId": "batch-2026-12-12-5625",
+    "detectedAt": "2026-12-12T20:36:45+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "youtube-premium",
+    "serviceName": "유튜브 프리미엄",
+    "targetId": "yt-card-kb",
+    "targetName": "OTT 특화 카드 30% 청구할인 (월 최대 5,000원)",
+    "summary": "유튜브 프리미엄 'OTT 특화 카드 30% 청구할인 (월 최대 5,000원)' 링크 접속 이상(HTTP 404)이 감지되었습니다.",
+    "sourceUrl": "https://support.google.com/youtube/answer/6305537?hl=ko",
+    "severity": "CRITICAL"
+  },
+  {
+    "id": "batch-2026-12-12-5625-link-broken-yt-lite-web-tip",
+    "batchId": "batch-2026-12-12-5625",
+    "detectedAt": "2026-12-12T20:36:45+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "youtube-lite",
+    "serviceName": "유튜브 라이트",
+    "targetId": "yt-lite-web-tip",
+    "targetName": "iOS 대신 웹 브라우저 결제 시 월 2,400원 절감",
+    "summary": "유튜브 라이트 'iOS 대신 웹 브라우저 결제 시 월 2,400원 절감' 링크 접속 이상(HTTP 404)이 감지되었습니다.",
+    "sourceUrl": "https://support.google.com/youtube/answer/6305537?hl=ko",
+    "severity": "CRITICAL"
+  },
+  {
+    "id": "batch-2026-12-12-5625-link-broken-yt-lite-card",
+    "batchId": "batch-2026-12-12-5625",
+    "detectedAt": "2026-12-12T20:36:45+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "youtube-lite",
+    "serviceName": "유튜브 라이트",
+    "targetId": "yt-lite-card",
+    "targetName": "디지털 구독 특화 카드 20% 청구할인",
+    "summary": "유튜브 라이트 '디지털 구독 특화 카드 20% 청구할인' 링크 접속 이상(HTTP 404)이 감지되었습니다.",
+    "sourceUrl": "https://support.google.com/youtube/answer/6305537?hl=ko",
+    "severity": "CRITICAL"
+  },
+  {
+    "id": "batch-2026-12-12-5625-expiring-millie-mvno-bundle",
+    "batchId": "batch-2026-12-12-5625",
+    "detectedAt": "2026-12-12T20:36:45+09:00",
+    "type": "DISCOUNT_EXPIRING",
+    "serviceId": "millie",
+    "serviceName": "밀리의 서재",
+    "targetId": "millie-mvno-bundle",
+    "targetName": "알뜰폰 결합 무료 및 연간 2개월 무료",
+    "summary": "밀리의 서재 '알뜰폰 결합 무료 및 연간 2개월 무료' 혜택 종료가 D-3일 남았습니다.",
+    "currentValue": "D-3",
+    "sourceUrl": "https://www.millie.co.kr/v3/customer/faq",
+    "severity": "WARNING"
+  },
+  {
     "id": "batch-2026-12-11-9310-link-broken-yt-card-kb",
     "batchId": "batch-2026-12-11-9310",
     "detectedAt": "2026-12-11T20:15:59+09:00",

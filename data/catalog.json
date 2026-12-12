@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T20:15:59+09:00",
+  "updatedAt": "2026-12-12T20:36:46+09:00",
   "services": [
     {
       "id": "netflix",
@@ -27,7 +27,7 @@
             "일부 광고 포함"
           ],
           "sourceUrl": "https://help.netflix.com/ko/node/24926",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "netflix-standard",
@@ -43,7 +43,7 @@
             "저장 지원"
           ],
           "sourceUrl": "https://help.netflix.com/ko/node/24926",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "netflix-premium",
@@ -59,7 +59,7 @@
             "공간 음향"
           ],
           "sourceUrl": "https://help.netflix.com/ko/node/24926",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "가구 외 공유 시 추가 요금 발생"
         }
       ],
@@ -88,7 +88,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "netflix-carrier-kt",
@@ -114,7 +114,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "netflix-card-ott",
@@ -141,7 +141,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -170,7 +170,7 @@
             "YouTube Music 포함"
           ],
           "sourceUrl": "https://www.youtube.com/premium",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "iOS 인앱 결제 대신 웹 브라우저 결제 권장"
         }
       ],
@@ -199,7 +199,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "yt-card-kb",
@@ -224,7 +224,7 @@
           "isAffiliate": false,
           "linkStatus": "BROKEN",
           "httpStatus": 404,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -253,7 +253,7 @@
             "YouTube Music 미포함"
           ],
           "sourceUrl": "https://www.youtube.com/premium/lite",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "쇼츠·음악 영상은 광고 표시 가능"
         },
         {
@@ -269,7 +269,7 @@
             "일반 영상 무광고"
           ],
           "sourceUrl": "https://www.youtube.com/premium/lite",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -295,7 +295,7 @@
           "isAffiliate": false,
           "linkStatus": "BROKEN",
           "httpStatus": 404,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "yt-lite-card",
@@ -320,7 +320,7 @@
           "isAffiliate": false,
           "linkStatus": "BROKEN",
           "httpStatus": 404,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -349,7 +349,7 @@
             "무광고"
           ],
           "sourceUrl": "https://help.disneyplus.com/ko/article/disneyplus-price",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "disney-standard-yearly",
@@ -364,7 +364,7 @@
             "12개월 중 2개월 무료 효과"
           ],
           "sourceUrl": "https://help.disneyplus.com/ko/article/disneyplus-price",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "disney-premium-monthly",
@@ -380,7 +380,7 @@
             "동시 접속 4대"
           ],
           "sourceUrl": "https://help.disneyplus.com/ko/article/disneyplus-price",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -407,7 +407,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "disney-season-bf",
@@ -434,7 +434,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -463,7 +463,7 @@
             "일부 광고 포함"
           ],
           "sourceUrl": "https://www.tving.com/help/faq",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "tving-standard-monthly",
@@ -479,7 +479,7 @@
             "스마트TV 지원"
           ],
           "sourceUrl": "https://www.tving.com/help/faq",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "tving-standard-yearly",
@@ -494,7 +494,7 @@
             "동시 시청 2대"
           ],
           "sourceUrl": "https://www.tving.com/help/faq",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -520,7 +520,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "tving-season-promo",
@@ -546,7 +546,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "tving-naver-plus",
@@ -571,7 +571,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -599,7 +599,7 @@
             "모바일·PC 1회선"
           ],
           "sourceUrl": "https://www.wavve.com/voucher/index.html",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "wavve-standard-monthly",
@@ -615,7 +615,7 @@
             "스마트TV 지원"
           ],
           "sourceUrl": "https://www.wavve.com/voucher/index.html",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "wavve-standard-yearly",
@@ -630,7 +630,7 @@
             "2개월 무료 효과"
           ],
           "sourceUrl": "https://www.wavve.com/voucher/index.html",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -658,7 +658,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "wavve-season-bf",
@@ -685,7 +685,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -713,7 +713,7 @@
             "오프라인 저장 미포함"
           ],
           "sourceUrl": "https://www.spotify.com/kr-ko/premium/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "spotify-individual",
@@ -729,7 +729,7 @@
             "고음질·무손실 지원"
           ],
           "sourceUrl": "https://www.spotify.com/kr-ko/premium/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "spotify-duo",
@@ -744,7 +744,7 @@
             "1인당 약 8,990원"
           ],
           "sourceUrl": "https://www.spotify.com/kr-ko/duo/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -771,7 +771,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "spotify-duo-share",
@@ -795,7 +795,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -824,7 +824,7 @@
             "Apple 기기 연동"
           ],
           "sourceUrl": "https://www.apple.com/kr/apple-music/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "apple-music-family",
@@ -839,7 +839,7 @@
             "계정별 라이브러리 분리"
           ],
           "sourceUrl": "https://www.apple.com/kr/apple-music/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -866,7 +866,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 429,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -894,7 +894,7 @@
             "모바일·PC 스트리밍"
           ],
           "sourceUrl": "https://www.melon.com/buy/pamphlet/all.htm",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "melon-streaming-plus",
@@ -909,7 +909,7 @@
             "오프라인 재생 저장"
           ],
           "sourceUrl": "https://www.melon.com/buy/pamphlet/all.htm",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -936,7 +936,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -967,7 +967,7 @@
             "클라우드 저장공간 가족 공유"
           ],
           "sourceUrl": "https://one.google.com/about/google-ai-plans/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "google-ai-pro",
@@ -986,7 +986,7 @@
             "Google One 2TB 가족 공유"
           ],
           "sourceUrl": "https://one.google.com/about/google-ai-plans/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "Google One 2TB(월 11,900원 상당) 포함"
         },
         {
@@ -1005,7 +1005,7 @@
             "대용량 20TB+ 스토리지"
           ],
           "sourceUrl": "https://one.google.com/about/google-ai-plans/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1032,7 +1032,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "google-ai-student",
@@ -1057,7 +1057,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1086,7 +1086,7 @@
             "이미지·음성"
           ],
           "sourceUrl": "https://chatgpt.com/ko-KR/pricing/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "chatgpt-team-yearly",
@@ -1102,7 +1102,7 @@
             "학습 데이터 제외"
           ],
           "sourceUrl": "https://chatgpt.com/ko-KR/pricing/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1129,7 +1129,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1158,7 +1158,7 @@
             "최신 모델 우선"
           ],
           "sourceUrl": "https://claude.com/ko/pricing",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "claude-pro-yearly",
@@ -1173,7 +1173,7 @@
             "연간 10% 할인"
           ],
           "sourceUrl": "https://claude.com/ko/pricing",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1199,7 +1199,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1228,7 +1228,7 @@
             "파일 업로드 분석"
           ],
           "sourceUrl": "https://www.perplexity.ai/pro",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "perplexity-pro-yearly",
@@ -1243,7 +1243,7 @@
             "연간 17% 할인"
           ],
           "sourceUrl": "https://www.perplexity.ai/pro",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1269,7 +1269,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "perplexity-student",
@@ -1293,7 +1293,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1322,7 +1322,7 @@
             "커스텀 사이트"
           ],
           "sourceUrl": "https://www.notion.com/pricing",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "notion-plus-yearly",
@@ -1337,7 +1337,7 @@
             "17% 연간 절감"
           ],
           "sourceUrl": "https://www.notion.com/pricing",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1365,7 +1365,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1393,7 +1393,7 @@
             "최대 6인 가족 공유"
           ],
           "sourceUrl": "https://one.google.com/about/plans",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "google-one-2tb-monthly",
@@ -1408,7 +1408,7 @@
             "가족 6인 공유"
           ],
           "sourceUrl": "https://one.google.com/about/plans",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "google-one-2tb-yearly",
@@ -1424,7 +1424,7 @@
             "월 환산 9,920원"
           ],
           "sourceUrl": "https://one.google.com/about/plans",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1450,7 +1450,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1479,7 +1479,7 @@
             "비공개 릴레이"
           ],
           "sourceUrl": "https://support.apple.com/ko-kr/108047",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "icloud-2tb",
@@ -1495,7 +1495,7 @@
             "HomeKit 비디오"
           ],
           "sourceUrl": "https://support.apple.com/ko-kr/108047",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1522,7 +1522,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1551,7 +1551,7 @@
             "Copilot 포함"
           ],
           "sourceUrl": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "m365-family-monthly",
@@ -1567,7 +1567,7 @@
             "1인 월 1,980원꼴"
           ],
           "sourceUrl": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "m365-family-yearly",
@@ -1582,7 +1582,7 @@
             "6인 공유 시 1인 월 1,650원꼴"
           ],
           "sourceUrl": "https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1608,7 +1608,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "m365-student-edu",
@@ -1632,7 +1632,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1665,7 +1665,7 @@
             "패밀리 3인 무료 초대"
           ],
           "sourceUrl": "https://nid.naver.com/membership/join",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "naver-plus-yearly",
@@ -1685,7 +1685,7 @@
             "구독료 동결 유지"
           ],
           "sourceUrl": "https://nid.naver.com/membership/join",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1711,7 +1711,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "naver-membership-20s-club",
@@ -1736,7 +1736,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1765,7 +1765,7 @@
             "쿠팡이츠 무료배달"
           ],
           "sourceUrl": "https://mc.coupang.com/ssr/desktop/contact/faq",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1791,7 +1791,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 403,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1819,7 +1819,7 @@
             "기기 최대 5대 등록"
           ],
           "sourceUrl": "https://www.millie.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "millie-yearly",
@@ -1834,7 +1834,7 @@
             "월 환산 8,250원"
           ],
           "sourceUrl": "https://www.millie.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -1861,7 +1861,7 @@
           "isAffiliate": false,
           "linkStatus": "EXPIRING",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -1894,7 +1894,7 @@
             "타 통신사 가입 가능"
           ],
           "sourceUrl": "https://www.lguplus.com/pogg/main",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "1년 약정 기준, 중도 해지 시 할인반환금 발생"
         },
         {
@@ -1914,7 +1914,7 @@
             "유튜브 프리미엄 + 넷플릭스 광고형"
           ],
           "sourceUrl": "https://www.lguplus.com/pogg/main",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "udok-google-ai-pro",
@@ -1934,7 +1934,7 @@
             "라이프 쿠폰 결합"
           ],
           "sourceUrl": "https://www.lguplus.com/pogg/main",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "udok-usoo-ai",
@@ -1955,7 +1955,7 @@
             "타 통신사 가능"
           ],
           "sourceUrl": "https://www.lguplus.com/pogg/main",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "udok-pick-ai",
@@ -1976,7 +1976,7 @@
             "Canva·영상·학습 AI 조합"
           ],
           "sourceUrl": "https://www.lguplus.com/pogg/main",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "udok-pick-combo",
@@ -1996,7 +1996,7 @@
             "매월 추가 쿠폰·AI 혜택 변경 가능"
           ],
           "sourceUrl": "https://www.lguplus.com/pogg/main",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -2027,7 +2027,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 403,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "udok-google-ai-deal",
@@ -2055,7 +2055,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 403,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -2088,7 +2088,7 @@
             "타 통신사 가능"
           ],
           "sourceUrl": "https://m.sktuniverse.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "t-universe-google-ai-2tb",
@@ -2107,7 +2107,7 @@
             "Gemini + 2TB 가족 공유"
           ],
           "sourceUrl": "https://m.sktuniverse.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "t-universe-google-ai-pro",
@@ -2126,7 +2126,7 @@
             "Gemini Pro + NotebookLM + 5TB"
           ],
           "sourceUrl": "https://m.sktuniverse.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "t-universe-yt",
@@ -2145,7 +2145,7 @@
             "타 통신사 가능"
           ],
           "sourceUrl": "https://m.sktuniverse.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "t-universe-yt-wavve",
@@ -2164,7 +2164,7 @@
             "웨이브 콘텐츠 팩 동시 이용"
           ],
           "sourceUrl": "https://m.sktuniverse.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "t-universe-best-ai-ott",
@@ -2188,7 +2188,7 @@
             "베스트 Pro/Max 요금제 차액 1,000원~"
           ],
           "sourceUrl": "https://m.sktuniverse.co.kr/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "SKT 베스트 Pro/Max 고가 5G 요금제 가입자 기준 추가 과금"
         }
       ],
@@ -2223,7 +2223,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "t-universe-google-ai-discount",
@@ -2253,7 +2253,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -2283,7 +2283,7 @@
             "티빙 광고형 5,500원 + 메가커피 쿠폰 결합"
           ],
           "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "kt-tving-standard",
@@ -2301,7 +2301,7 @@
             "동시 시청 2대"
           ],
           "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "kt-disney-coffee",
@@ -2319,7 +2319,7 @@
             "스타벅스 아메리카노 쿠폰 결합"
           ],
           "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "kt-choice-google-ai",
@@ -2338,7 +2338,7 @@
             "추가 과금 0원"
           ],
           "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "KT 5G 초이스 구글 AI 플러스 요금제 이용 시 기본 제공"
         },
         {
@@ -2358,7 +2358,7 @@
             "추가 과금 0원"
           ],
           "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00",
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00",
           "notes": "KT 초이스 요금제(9만~13만원대) 내 선택 혜택"
         }
       ],
@@ -2390,7 +2390,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         },
         {
           "id": "kt-contentpay-ai",
@@ -2421,7 +2421,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -2454,7 +2454,7 @@
             "개별 대비 약 8,100원 절감"
           ],
           "sourceUrl": "https://www.apple.com/kr/apple-one/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "apple-one-family",
@@ -2474,7 +2474,7 @@
             "개별 대비 약 10,000원+ 절감"
           ],
           "sourceUrl": "https://www.apple.com/kr/apple-one/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -2505,7 +2505,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -2537,7 +2537,7 @@
             "자동 매칭·정산"
           ],
           "sourceUrl": "https://pickle.plus/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "pickle-google-ai-pro",
@@ -2556,7 +2556,7 @@
             "정가 29,000원 대비 80%↓"
           ],
           "sourceUrl": "https://pickle.plus/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "pickle-apple-one",
@@ -2575,7 +2575,7 @@
             "Apple Music·TV+·Arcade·iCloud+ 공유"
           ],
           "sourceUrl": "https://pickle.plus/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "pickle-tving",
@@ -2593,7 +2593,7 @@
             "자동 정산 보장"
           ],
           "sourceUrl": "https://pickle.plus/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "pickle-netflix",
@@ -2611,7 +2611,7 @@
             "자동 정산 보장"
           ],
           "sourceUrl": "https://pickle.plus/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "pickle-youtube",
@@ -2628,7 +2628,7 @@
             "피클플러스 전용 유튜브 매칭 지원"
           ],
           "sourceUrl": "https://pickle.plus/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -2667,7 +2667,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     },
@@ -2698,7 +2698,7 @@
             "보증금 안전 정산"
           ],
           "sourceUrl": "https://linkid.pw/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "linkid-wavve",
@@ -2716,7 +2716,7 @@
             "보증금 안전 정산"
           ],
           "sourceUrl": "https://linkid.pw/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "linkid-google-ai",
@@ -2735,7 +2735,7 @@
             "보증금 보호"
           ],
           "sourceUrl": "https://linkid.pw/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "linkid-tving",
@@ -2753,7 +2753,7 @@
             "보증금·위약금 보호"
           ],
           "sourceUrl": "https://linkid.pw/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         },
         {
           "id": "linkid-netflix",
@@ -2771,7 +2771,7 @@
             "유튜브 프리미엄은 미지원/제한"
           ],
           "sourceUrl": "https://linkid.pw/",
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:46+09:00"
         }
       ],
       "discounts": [
@@ -2808,7 +2808,7 @@
           "isAffiliate": false,
           "linkStatus": "OK",
           "httpStatus": 200,
-          "lastVerifiedAt": "2026-12-11T20:15:59+09:00"
+          "lastVerifiedAt": "2026-12-12T20:36:45+09:00"
         }
       ]
     }
