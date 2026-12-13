@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-12",
-  "capturedAt": "2026-12-12T20:36:45+09:00",
-  "usdToKrw": 1325.49,
+  "date": "2026-12-13",
+  "capturedAt": "2026-12-13T18:22:17+09:00",
+  "usdToKrw": 1325.55,
   "plans": [
     {
       "serviceId": "netflix",
@@ -854,7 +854,7 @@
       "serviceId": "netflix",
       "title": "통신사 5G OTT 초이스 결합 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "netflix-card-ott",
@@ -1112,14 +1112,14 @@
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "apple-one-family-split",
