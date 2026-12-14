@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-13",
-  "capturedAt": "2026-12-13T18:22:17+09:00",
-  "usdToKrw": 1325.55,
+  "date": "2026-12-14",
+  "capturedAt": "2026-12-14T18:46:17+09:00",
+  "usdToKrw": 1325.31,
   "plans": [
     {
       "serviceId": "netflix",
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 33140,
+      "monthlyEquivalentKrw": 33130,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -352,7 +352,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 12,
-      "monthlyEquivalentKrw": 15910,
+      "monthlyEquivalentKrw": 15900,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -363,7 +363,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 120,
-      "monthlyEquivalentKrw": 13260,
+      "monthlyEquivalentKrw": 13250,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -854,7 +854,7 @@
       "serviceId": "netflix",
       "title": "통신사 5G OTT 초이스 결합 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "netflix-card-ott",
@@ -869,7 +869,7 @@
       "title": "SKT T 우주패스 유튜브 결합 할인",
       "url": "https://m.sktuniverse.co.kr/",
       "expiresAt": "2026-12-20T23:59:59+09:00",
-      "linkStatus": "OK"
+      "linkStatus": "EXPIRING"
     },
     {
       "discountId": "yt-card-kb",
@@ -1112,14 +1112,14 @@
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "apple-one-family-split",
