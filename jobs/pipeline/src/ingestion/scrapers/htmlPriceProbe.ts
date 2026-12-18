@@ -78,7 +78,7 @@ export async function probePlatformHtml(
       signal: controller.signal,
       headers: {
         'User-Agent':
-          'Mozilla/5.0 (compatible; GudokDukkeobiBot/1.0; +https://hounga13.github.io/sub-toad/)',
+          'Mozilla/5.0 (compatible; GudokDukkeobiBot/1.0; +https://gudoktip.com/)',
         Accept: 'text/html,application/xhtml+xml,application/json',
         'Accept-Language': 'ko-KR,ko;q=0.9',
       },

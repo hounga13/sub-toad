@@ -38,8 +38,6 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static Next.js export
-        env:
-          GITHUB_PAGES_BASE_PATH: /${{ github.event.repository.name }}
         run: npm run build
 
       - name: Upload Pages artifact

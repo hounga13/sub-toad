@@ -171,7 +171,7 @@ export class RuleBasedTemplateGenerator implements ContentGenerator {
     const facts = buildFacts(highlights, input.changes);
 
     const siteUrl = (
-      process.env.SITE_URL || 'https://hounga13.github.io/sub-toad/'
+      process.env.SITE_URL || 'https://gudoktip.com/'
     ).replace(/\/?$/, '/');
 
     const activeChanges = input.changes.filter((c) => c.type !== 'LINK_BROKEN');

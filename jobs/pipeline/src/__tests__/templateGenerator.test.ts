@@ -40,7 +40,7 @@ describe('RuleBasedTemplateGenerator', () => {
       assert.equal(item.status, 'DRAFT');
       assert.ok(item.facts.length > 0);
       assert.ok(
-        item.bodyMarkdown.includes('https://hounga13.github.io/sub-toad/'),
+        item.bodyMarkdown.includes('https://gudoktip.com/'),
         `${item.channel} 초안에 사이트 URL이 포함되어야 합니다.`,
       );
     }
