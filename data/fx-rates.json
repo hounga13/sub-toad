@@ -1,9 +1,9 @@
 {
   "base": "USD",
   "rates": {
-    "KRW": 1353.95
+    "KRW": 1342.95
   },
   "source": "https://open.er-api.com/v6/latest/USD",
-  "fetchedAt": "2026-12-17T10:58:35+09:00",
+  "fetchedAt": "2026-12-18T10:05:51+09:00",
   "isFallback": false
 }
