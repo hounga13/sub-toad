@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-18",
-  "capturedAt": "2026-12-18T10:05:50+09:00",
-  "usdToKrw": 1342.95,
+  "date": "2026-12-19",
+  "capturedAt": "2026-12-19T09:57:47+09:00",
+  "usdToKrw": 1343.96,
   "plans": [
     {
       "serviceId": "netflix",
@@ -286,7 +286,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26860,
+      "monthlyEquivalentKrw": 26880,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 33570,
+      "monthlyEquivalentKrw": 33600,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -308,7 +308,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26860,
+      "monthlyEquivalentKrw": 26880,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -319,7 +319,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 24170,
+      "monthlyEquivalentKrw": 24190,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -330,7 +330,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26860,
+      "monthlyEquivalentKrw": 26880,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -341,7 +341,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 200,
-      "monthlyEquivalentKrw": 22380,
+      "monthlyEquivalentKrw": 22400,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -352,7 +352,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 12,
-      "monthlyEquivalentKrw": 16120,
+      "monthlyEquivalentKrw": 16130,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -363,7 +363,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 120,
-      "monthlyEquivalentKrw": 13430,
+      "monthlyEquivalentKrw": 13440,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -854,7 +854,7 @@
       "serviceId": "netflix",
       "title": "통신사 5G OTT 초이스 결합 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "netflix-card-ott",
@@ -1112,14 +1112,14 @@
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "OK"
+      "linkStatus": "BROKEN"
     },
     {
       "discountId": "apple-one-family-split",
