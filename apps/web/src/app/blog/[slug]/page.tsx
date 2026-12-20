@@ -10,6 +10,7 @@ import {
 } from '@sub-toad/shared';
 import { Header } from '@/components/Header';
 import { ServiceLogo } from '@/components/ServiceLogo';
+import { VisitorCounterBanner } from '@/components/VisitorCounterBanner';
 import { loadDashboardDataset } from '@/lib/dataLoader';
 
 export function generateStaticParams() {
@@ -139,6 +140,8 @@ export default async function BlogDetailPage({
           <span>/</span>
           <span>{BLOG_CATEGORY_LABELS[post.category]}</span>
         </div>
+
+        <VisitorCounterBanner variant="compact" />
 
         <article className="rounded-3xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 sm:p-8">
           <header className="space-y-3 border-b border-[var(--border)] pb-5">

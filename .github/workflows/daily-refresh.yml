@@ -71,6 +71,8 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static dashboard for GitHub Pages
+        env:
+          NEXT_PUBLIC_VISITOR_API_URL: ${{ vars.NEXT_PUBLIC_VISITOR_API_URL || '' }}
         run: npm run build
 
       - name: Upload Pages artifact

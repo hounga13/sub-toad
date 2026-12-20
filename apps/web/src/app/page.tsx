@@ -7,6 +7,7 @@ import { HeroSummary } from '@/components/HeroSummary';
 import { QuickPriceGrid } from '@/components/QuickPriceGrid';
 import { ServiceInclusionFinder } from '@/components/ServiceInclusionFinder';
 import { SubscriptionExplorer } from '@/components/SubscriptionExplorer';
+import { VisitorCounterBanner } from '@/components/VisitorCounterBanner';
 import { loadDashboardDataset } from '@/lib/dataLoader';
 
 export default function HomePage() {
@@ -22,6 +23,8 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
         <HeroSummary catalog={catalog} changes={changes} />
+
+        <VisitorCounterBanner variant="banner" />
 
         <ServiceInclusionFinder
           catalog={catalog}

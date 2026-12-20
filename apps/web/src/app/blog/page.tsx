@@ -4,6 +4,7 @@ import { BookOpen, Lock, Rss } from 'lucide-react';
 import { BlogListClient } from '@/components/BlogListClient';
 import { Header } from '@/components/Header';
 import { ToadMascot } from '@/components/ToadMascot';
+import { VisitorCounterBanner } from '@/components/VisitorCounterBanner';
 import { loadDashboardDataset } from '@/lib/dataLoader';
 
 export const metadata: Metadata = {
@@ -68,6 +69,8 @@ export default function BlogIndexPage() {
             <span>RSS 피드</span>
           </a>
         </section>
+
+        <VisitorCounterBanner variant="banner" />
 
         <BlogListClient posts={blogPosts} servicesBySlug={servicesBySlug} />
       </main>

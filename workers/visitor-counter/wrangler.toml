@@ -1,0 +1,8 @@
+name = "gudoktip-visitor-counter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Cloudflare 대시보드 또는 `npx wrangler kv namespace create VISITOR_KV` 후 ID를 교체하세요.
+[[kv_namespaces]]
+binding = "VISITOR_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
