@@ -30,6 +30,7 @@ jobs:
 
       - name: Publish approved promo items
         env:
+          SITE_URL: https://gudoktip.com/
           BLOG_WEBHOOK_URL: ${{ secrets.BLOG_WEBHOOK_URL }}
           BLOG_WEBHOOK_TOKEN: ${{ secrets.BLOG_WEBHOOK_TOKEN }}
           X_API_ACCESS_TOKEN: ${{ secrets.X_API_ACCESS_TOKEN }}
@@ -41,7 +42,7 @@ jobs:
         run: |
           git config user.name "gudok-dukkeobi-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/promo-queue.json
+          git add data/promo-queue.json data/blog-posts.json apps/web/public/sitemap.xml apps/web/public/rss.xml apps/web/public/robots.txt
           if git diff --staged --quiet; then
             echo "No promo-queue changes to commit."
           else

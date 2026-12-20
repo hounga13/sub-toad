@@ -239,7 +239,9 @@ table.toad-table tbody tr:hover td {
 }
 
 .toad-prose table {
+  display: block;
   width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   margin: 0.85rem 0;
   font-size: 0.875rem;
@@ -249,6 +251,7 @@ table.toad-table tbody tr:hover td {
 .toad-prose td {
   border: 1px solid var(--border);
   padding: 0.5rem 0.65rem;
+  white-space: nowrap;
 }
 
 .toad-prose th {

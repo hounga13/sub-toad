@@ -2,11 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import {
+  BlogPostSchema,
   CatalogSchema,
   ChangeEventSchema,
   DailyUpdateBatchSchema,
   FxRatesSchema,
   PromoContentSchema,
+  type BlogPost,
   type Catalog,
   type ChangeEvent,
   type DailyUpdateBatch,
@@ -47,6 +49,7 @@ export interface DashboardDataset {
   changes: ChangeEvent[];
   batches: DailyUpdateBatch[];
   promoQueue: PromoContent[];
+  blogPosts: BlogPost[];
 }
 
 export function loadDashboardDataset(): DashboardDataset {
@@ -90,11 +93,18 @@ export function loadDashboardDataset(): DashboardDataset {
     [],
   );
 
+  const blogPosts = readDataFile(
+    'blog-posts.json',
+    z.array(BlogPostSchema),
+    [],
+  );
+
   return {
     catalog,
     fxRates,
     changes,
     batches,
     promoQueue,
+    blogPosts,
   };
 }

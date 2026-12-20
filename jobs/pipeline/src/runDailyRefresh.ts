@@ -1,11 +1,13 @@
 import { z } from 'zod';
 import {
+  BlogPostSchema,
   CatalogSchema,
   ChangeEventSchema,
   DailyUpdateBatchSchema,
   FxRatesSchema,
   PriceSnapshotSchema,
   PromoContentSchema,
+  type BlogPost,
   type Catalog,
   type ChangeEvent,
   type DailyUpdateBatch,
@@ -14,6 +16,13 @@ import {
   type PromoContent,
   type PublishMode,
 } from '@sub-toad/shared';
+import {
+  buildEvergreenBlogPosts,
+  convertPromoToBlogPost,
+  shouldAutoArchiveDailyBlog,
+  upsertBlogPosts,
+} from './content/blogArchive.ts';
+import { writeSeoPublicFiles } from './content/seoFiles.ts';
 import { RuleBasedTemplateGenerator } from './content/templateGenerator.ts';
 import type { ContentGenerator } from './content/types.ts';
 import { buildPriceSnapshot, computeCatalogDiff } from './diff/diffEngine.ts';
@@ -37,6 +46,7 @@ import {
 const ChangeListSchema = z.array(ChangeEventSchema);
 const BatchListSchema = z.array(DailyUpdateBatchSchema);
 const PromoQueueSchema = z.array(PromoContentSchema);
+const BlogPostListSchema = z.array(BlogPostSchema);
 
 export interface RunDailyOptions {
   skipLinkCheck?: boolean;
@@ -95,6 +105,11 @@ export async function runDailyRefresh(
   const prevPromoQueue = readJsonValidated<PromoContent[]>(
     dataPath('promo-queue.json'),
     PromoQueueSchema,
+    [],
+  );
+  const prevBlogPosts = readJsonValidated<BlogPost[]>(
+    dataPath('blog-posts.json'),
+    BlogPostListSchema,
     [],
   );
 
@@ -185,6 +200,53 @@ export async function runDailyRefresh(
     }
   }
 
+  // 5-1. 자체 SEO 블로그(/blog/) 에버그린 동기화 및 조건부 일일 자동 발행
+  const siteUrl = (
+    process.env.SITE_URL || 'https://gudoktip.com/'
+  ).replace(/\/?$/, '/');
+  const incomingBlogPosts: BlogPost[] = buildEvergreenBlogPosts(
+    linkChecked.catalog,
+    fxRes.data,
+    now,
+    siteUrl,
+  );
+
+  const allowSelfBlogAuto = process.env.SELF_BLOG_AUTO_PUBLISH !== 'false';
+  if (
+    allowSelfBlogAuto &&
+    shouldAutoArchiveDailyBlog(prevBlogPosts.data, changes.length, now)
+  ) {
+    const blogIdx = processedGenerated.findIndex(
+      (item) => item.channel === 'BLOG' && item.guardrailReport.passed,
+    );
+    if (blogIdx >= 0) {
+      const blogItem = processedGenerated[blogIdx]!;
+      const archivedPost = convertPromoToBlogPost(
+        blogItem,
+        linkChecked.catalog,
+        now,
+      );
+      incomingBlogPosts.push(archivedPost);
+      const selfUrl = `${siteUrl}blog/${archivedPost.slug}/`;
+      const wasAlreadyPublished = blogItem.status === 'PUBLISHED';
+      processedGenerated[blogIdx] = {
+        ...blogItem,
+        externalUrl: blogItem.externalUrl ?? selfUrl,
+        ...(wasAlreadyPublished
+          ? {}
+          : {
+              status: 'PUBLISHED' as const,
+              publishedAt: formatKstIso(now),
+              errorMessage: undefined,
+            }),
+      };
+      if (!wasAlreadyPublished) publishedCount += 1;
+      notes.push(`자체 블로그(/blog/${archivedPost.slug}/) 자동 발행 완료.`);
+    }
+  }
+
+  const mergedBlogPosts = upsertBlogPosts(prevBlogPosts.data, incomingBlogPosts);
+
   // 6. 배치 관측 로그 생성 및 JSON 저장소 원자적 반영
   const finishedAt = formatKstIso(new Date());
   const plansChecked = linkChecked.catalog.services.reduce(
@@ -244,6 +306,15 @@ export async function runDailyRefresh(
     mergedQueue,
     PromoQueueSchema,
   );
+  writeJsonAtomic(
+    dataPath('blog-posts.json'),
+    mergedBlogPosts,
+    BlogPostListSchema,
+  );
+  writeSeoPublicFiles(linkChecked.catalog, mergedBlogPosts, {
+    siteUrl,
+    now,
+  });
 
   return { batch, changes, generated: processedGenerated };
 }

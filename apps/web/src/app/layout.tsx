@@ -8,6 +8,9 @@ export const metadata: Metadata = {
     '밑 빠진 독을 막는 구독 두꺼비와 함께 매일 07:00 KST 최신 구독 요금제, 통신사·카드·연간 할인, 공식 링크를 한눈에 확인하세요.',
   alternates: {
     canonical: '/',
+    types: {
+      'application/rss+xml': 'https://gudoktip.com/rss.xml',
+    },
   },
   openGraph: {
     title: '구독 두꺼비 (Gudok Dukkeobi) — 구독 가격·결합·할인 꿀팁 비교',

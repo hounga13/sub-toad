@@ -331,3 +331,36 @@ export const PromoContentSchema = z.object({
   errorMessage: z.string().optional(),
 });
 export type PromoContent = z.infer<typeof PromoContentSchema>;
+
+/**
+ * 자체 SEO 블로그(/blog/) 카테고리 및 포스트 스키마
+ */
+export const BlogCategorySchema = z.enum([
+  'DAILY_CHECK',
+  'GUIDE',
+  'BUNDLE_TIP',
+  'EVENT',
+]);
+export type BlogCategory = z.infer<typeof BlogCategorySchema>;
+
+export const BLOG_CATEGORY_LABELS: Record<BlogCategory, string> = {
+  DAILY_CHECK: '오늘의 구독 체크',
+  GUIDE: '절약 가이드',
+  BUNDLE_TIP: '결합·공유 꿀팁',
+  EVENT: '시즌·학생 혜택',
+};
+
+export const BlogPostSchema = z.object({
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  category: BlogCategorySchema,
+  tags: z.array(z.string()),
+  bodyMarkdown: z.string(),
+  bodyHtml: z.string(),
+  publishedAt: z.string(),
+  updatedAt: z.string(),
+  sourcePromoId: z.string().optional(),
+  relatedServiceSlugs: z.array(z.string()).default([]),
+});
+export type BlogPost = z.infer<typeof BlogPostSchema>;

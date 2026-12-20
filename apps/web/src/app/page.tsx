@@ -41,8 +41,22 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-[var(--border)] bg-[var(--bg-surface)] py-5 text-xs text-[var(--text-muted)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <span>구독 두꺼비 · 공식 요금표 확인 기준</span>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <span>구독 두꺼비 · 공식 요금표 확인 기준</span>
+            <Link
+              href="/blog/"
+              className="hover:text-[var(--brand)] hover:underline"
+            >
+              블로그
+            </Link>
+            <a
+              href="/rss.xml"
+              className="hover:text-[var(--brand)] hover:underline"
+            >
+              RSS
+            </a>
+          </div>
           <Link
             href="/admin/"
             rel="nofollow"

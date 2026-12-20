@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "gudok-dukkeobi-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/
+          git add data/ apps/web/public/sitemap.xml apps/web/public/rss.xml apps/web/public/robots.txt
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else

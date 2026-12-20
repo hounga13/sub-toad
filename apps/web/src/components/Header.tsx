@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CheckCircle2 } from 'lucide-react';
+import { BookOpen, CheckCircle2 } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { ToadMascot } from './ToadMascot';
 
@@ -39,8 +39,15 @@ export function Header({
         </Link>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/blog/"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
+          >
+            <BookOpen className="h-3 w-3" aria-hidden="true" />
+            <span>블로그</span>
+          </Link>
           <span
-            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium tabular-nums text-[var(--text-secondary)]"
+            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium tabular-nums text-[var(--text-secondary)]"
             title={`최근 확인: ${lastUpdatedAt}`}
           >
             <CheckCircle2
