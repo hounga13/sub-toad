@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     type: 'website',
   },
+  verification: {
+    other: {
+      'naver-site-verification': '85f1fe75c4871bcec49c273814d9f02a15ebc111',
+    },
+  },
 };
 
 export default function RootLayout({
