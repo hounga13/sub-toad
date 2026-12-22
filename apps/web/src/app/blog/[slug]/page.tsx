@@ -8,6 +8,7 @@ import {
   getMonthlyEquivalentKrw,
   formatKrw,
 } from '@sub-toad/shared';
+import { BlogEngagementBar } from '@/components/BlogEngagementBar';
 import { Header } from '@/components/Header';
 import { ServiceLogo } from '@/components/ServiceLogo';
 import { VisitorCounterBanner } from '@/components/VisitorCounterBanner';
@@ -182,6 +183,8 @@ export default async function BlogDetailPage({
                 ))}
               </div>
             )}
+
+            <BlogEngagementBar post={post} variant="top" />
           </header>
 
           <div
@@ -189,6 +192,8 @@ export default async function BlogDetailPage({
             dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
           />
         </article>
+
+        <BlogEngagementBar post={post} variant="bottom" />
 
         {/* 관련 구독 서비스 바로가기 */}
         {relatedServices.length > 0 && (

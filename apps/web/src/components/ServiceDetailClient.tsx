@@ -15,8 +15,11 @@ import {
   Users,
 } from 'lucide-react';
 import {
+  buildDiscountSharePayload,
+  buildServiceSharePayload,
   calculateDiscountedMonthlyKrw,
   DISCOUNT_CATEGORY_LABELS,
+  discountItemId,
   formatKrw,
   formatNativePrice,
   getAnnualSavings,
@@ -28,12 +31,15 @@ import {
   pickBestDiscountForPlan,
   rankServiceDiscounts,
   SERVICE_CATEGORY_LABELS,
+  serviceItemId,
   type ChangeEvent,
   type RelatedBundlesResult,
   type SubscriptionService,
 } from '@sub-toad/shared';
+import { LikeButton } from './LikeButton';
 import { SafeExternalLinkButton } from './SafeExternalLinkModal';
 import { ServiceLogo } from './ServiceLogo';
+import { ShareButton } from './ShareButton';
 import { ToadMascot } from './ToadMascot';
 
 interface ServiceDetailClientProps {
@@ -219,15 +225,29 @@ export function ServiceDetailClient({
           </div>
         </div>
 
-        <a
-          href={service.pricingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--brand-text)] hover:bg-[var(--brand-hover)]"
-        >
-          <span>공식 요금표</span>
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <LikeButton
+            itemId={serviceItemId(service.id)}
+            label="유용해요"
+            size="md"
+            showLabel
+          />
+          <ShareButton
+            payload={buildServiceSharePayload(service, usdToKrw)}
+            size="md"
+            showCount
+            label="공유"
+          />
+          <a
+            href={service.pricingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--brand-text)] hover:bg-[var(--brand-hover)]"
+          >
+            <span>공식 요금표</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
       {/* 최상단 핵심 할인 · 결합 꿀팁 하이라이트 (최대 할인 순 정렬) */}
@@ -301,9 +321,23 @@ export function ServiceDetailClient({
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[11px]">
-                    <span className="text-[var(--text-muted)]">
-                      {offer.conditions[0]}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <LikeButton
+                        itemId={discountItemId(offer.id)}
+                        label={offer.title}
+                        size="xs"
+                      />
+                      <ShareButton
+                        payload={buildDiscountSharePayload(service, offer)}
+                        size="xs"
+                        showCount
+                      />
+                      {offer.conditions[0] && (
+                        <span className="text-[var(--text-muted)]">
+                          · {offer.conditions[0]}
+                        </span>
+                      )}
+                    </div>
                     <SafeExternalLinkButton
                       url={offer.url}
                       title={offer.title}

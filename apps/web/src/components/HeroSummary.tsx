@@ -1,5 +1,12 @@
-import { Layers, Table2, Tag, TrendingDown, TrendingUp } from 'lucide-react';
-import type { Catalog, ChangeEvent } from '@sub-toad/shared';
+'use client';
+
+import { Layers, Table2, Tag, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
+import {
+  buildHomeSharePayload,
+  type Catalog,
+  type ChangeEvent,
+} from '@sub-toad/shared';
+import { ShareButton } from './ShareButton';
 import { ToadMascot } from './ToadMascot';
 
 interface HeroSummaryProps {
@@ -20,6 +27,8 @@ export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
     .filter((ev) => ev.type !== 'LINK_BROKEN' && ev.type !== 'LINK_CHANGED')
     .slice(0, 3);
   const mascotVariant = recentChanges.length > 0 ? 'deal' : 'default';
+
+  const homeSharePayload = buildHomeSharePayload(totalServices, totalDiscounts);
 
   return (
     <section
@@ -52,6 +61,13 @@ export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
             구독료
           </a>
           <a
+            href="#popular-ranking-heading"
+            className="inline-flex items-center gap-1 rounded-full bg-rose-500/12 px-3 py-1.5 font-semibold text-rose-600 dark:text-rose-400 transition hover:opacity-90"
+          >
+            <Trophy className="h-3 w-3" aria-hidden="true" />
+            <span>인기 랭킹</span>
+          </a>
+          <a
             href="#bundle-platforms-heading"
             className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-3 py-1.5 font-semibold text-[var(--brand)] transition hover:opacity-90"
           >
@@ -72,6 +88,12 @@ export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
             <Table2 className="h-3 w-3" aria-hidden="true" />
             <span>비교표</span>
           </a>
+          <ShareButton
+            payload={homeSharePayload}
+            size="sm"
+            label="공유"
+            showCount
+          />
         </nav>
       </div>
 

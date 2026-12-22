@@ -1,16 +1,21 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Heart } from 'lucide-react';
 import {
+  buildDiscountSharePayload,
   DISCOUNT_CATEGORY_LABELS,
+  discountItemId,
   getDaysUntilExpiry,
   LINK_STATUS_LABELS,
   type Catalog,
   type DiscountCategory,
 } from '@sub-toad/shared';
+import { useEngagement } from './EngagementProvider';
+import { LikeButton } from './LikeButton';
 import { SafeExternalLinkButton } from './SafeExternalLinkModal';
 import { ServiceLogo } from './ServiceLogo';
+import { ShareButton } from './ShareButton';
 
 interface DiscountFeedProps {
   catalog: Catalog;
@@ -19,7 +24,9 @@ interface DiscountFeedProps {
 type FeedFilterType = DiscountCategory | 'ALL' | 'LIMITED';
 
 export function DiscountFeed({ catalog }: DiscountFeedProps) {
+  const { getStats } = useEngagement();
   const [selectedType, setSelectedType] = useState<FeedFilterType>('ALL');
+  const [sortBy, setSortBy] = useState<'DEFAULT' | 'POPULAR'>('DEFAULT');
   const [expanded, setExpanded] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -34,15 +41,26 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
   }, [catalog.services]);
 
   const filtered = useMemo(() => {
-    if (selectedType === 'LIMITED') {
-      return allOffers.filter((item) => Boolean(item.offer.expiresAt));
+    let list =
+      selectedType === 'LIMITED'
+        ? allOffers.filter((item) => Boolean(item.offer.expiresAt))
+        : allOffers.filter((item) => item.daysLeft === null || item.daysLeft >= 0);
+
+    if (selectedType !== 'ALL' && selectedType !== 'LIMITED') {
+      list = list.filter((item) => item.offer.type === selectedType);
     }
-    const activeOffers = allOffers.filter(
-      (item) => item.daysLeft === null || item.daysLeft >= 0,
-    );
-    if (selectedType === 'ALL') return activeOffers;
-    return activeOffers.filter((item) => item.offer.type === selectedType);
-  }, [allOffers, selectedType]);
+
+    if (sortBy === 'POPULAR') {
+      list = [...list].sort((a, b) => {
+        const sa = getStats(discountItemId(a.offer.id));
+        const sb = getStats(discountItemId(b.offer.id));
+        if (sb.likes !== sa.likes) return sb.likes - sa.likes;
+        if (sb.shares !== sa.shares) return sb.shares - sa.shares;
+        return 0;
+      });
+    }
+    return list;
+  }, [allOffers, selectedType, sortBy, getStats]);
 
   const isCollapsedAll =
     selectedType === 'ALL' && !expanded && filtered.length > 6;
@@ -99,7 +117,38 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="할인 유형 필터">
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-[11px]"
+            role="group"
+            aria-label="할인 꿀팁 정렬"
+          >
+            <button
+              type="button"
+              onClick={() => setSortBy('DEFAULT')}
+              className={`rounded-full px-2.5 py-0.5 font-semibold transition cursor-pointer ${
+                sortBy === 'DEFAULT'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              기본순
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortBy('POPULAR')}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-semibold transition cursor-pointer ${
+                sortBy === 'POPULAR'
+                  ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              <Heart className="h-3 w-3" aria-hidden="true" />
+              <span>인기순</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="할인 유형 필터">
           {discountTypes.map((dt) => (
             <button
               key={dt.id}
@@ -114,6 +163,7 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
               {dt.label}
             </button>
           ))}
+          </div>
         </div>
       </div>
 
@@ -198,18 +248,32 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-                <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
-                  {offer.lastVerifiedAt.slice(5, 10).replace('-', '.')} 확인
-                </span>
-                <SafeExternalLinkButton
-                  url={offer.url}
-                  title={offer.title}
-                  serviceName={service.name}
-                  status={offer.linkStatus}
-                  isAffiliate={offer.isAffiliate}
-                  label="바로가기"
-                />
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
+                <div className="flex items-center gap-1">
+                  <LikeButton
+                    itemId={discountItemId(offer.id)}
+                    label={offer.title}
+                    size="xs"
+                  />
+                  <ShareButton
+                    payload={buildDiscountSharePayload(service, offer)}
+                    size="xs"
+                    showCount
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="hidden text-[11px] tabular-nums text-[var(--text-muted)] sm:inline">
+                    {offer.lastVerifiedAt.slice(5, 10).replace('-', '.')} 확인
+                  </span>
+                  <SafeExternalLinkButton
+                    url={offer.url}
+                    title={offer.title}
+                    serviceName={service.name}
+                    status={offer.linkStatus}
+                    isAffiliate={offer.isAffiliate}
+                    label="바로가기"
+                  />
+                </div>
               </div>
             </article>
           );

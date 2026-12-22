@@ -4,6 +4,7 @@ import { BundlePlatformsSection } from '@/components/BundlePlatformsSection';
 import { DiscountFeed } from '@/components/DiscountFeed';
 import { Header } from '@/components/Header';
 import { HeroSummary } from '@/components/HeroSummary';
+import { PopularRankingSection } from '@/components/PopularRankingSection';
 import { QuickPriceGrid } from '@/components/QuickPriceGrid';
 import { ServiceInclusionFinder } from '@/components/ServiceInclusionFinder';
 import { SubscriptionExplorer } from '@/components/SubscriptionExplorer';
@@ -32,6 +33,11 @@ export default function HomePage() {
         />
 
         <QuickPriceGrid catalog={catalog} usdToKrw={fxRates.rates.KRW} />
+
+        <PopularRankingSection
+          catalog={catalog}
+          usdToKrw={fxRates.rates.KRW}
+        />
 
         <BundlePlatformsSection catalog={catalog} />
 

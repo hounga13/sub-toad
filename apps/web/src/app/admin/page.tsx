@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  const { catalog, batches, changes, promoQueue } = loadDashboardDataset();
+  const { catalog, batches, changes, promoQueue, blogPosts } =
+    loadDashboardDataset();
   const latestBatch = batches[0];
 
   return (
@@ -27,6 +28,7 @@ export default function AdminPage() {
           batches={batches}
           changes={changes}
           initialQueue={promoQueue}
+          blogPosts={blogPosts}
         />
       </main>
     </div>

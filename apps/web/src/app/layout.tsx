@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { EngagementProvider } from '@/components/EngagementProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased selection:bg-[var(--brand-soft)] selection:text-[var(--brand)]">
-        {children}
+        <EngagementProvider>{children}</EngagementProvider>
       </body>
     </html>
   );

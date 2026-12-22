@@ -29,6 +29,7 @@ import {
   LINK_STATUS_LABELS,
   PROMO_CHANNEL_LABELS,
   validatePromoContent,
+  type BlogPost,
   type Catalog,
   type ChangeEvent,
   type DailyUpdateBatch,
@@ -36,6 +37,7 @@ import {
   type PromoContent,
   type PromoStatus,
 } from '@sub-toad/shared';
+import { AdminEngagementTab } from './AdminEngagementTab';
 import { ToadMascot } from './ToadMascot';
 
 interface AdminConsoleClientProps {
@@ -43,6 +45,7 @@ interface AdminConsoleClientProps {
   batches: DailyUpdateBatch[];
   changes: ChangeEvent[];
   initialQueue: PromoContent[];
+  blogPosts?: BlogPost[];
 }
 
 // 기본 패스코드("toad-admin")의 SHA-256 hex 해시 (NEXT_PUBLIC_ADMIN_PASSCODE_HASH로 재정의 가능)
@@ -61,7 +64,7 @@ const STATUS_LABELS: Record<PromoStatus, string> = {
   FAILED: '실패',
 };
 
-type AdminMainTab = 'PROMO' | 'OPERATIONS';
+type AdminMainTab = 'PROMO' | 'OPERATIONS' | 'ENGAGEMENT';
 
 async function sha256Hex(text: string): Promise<string> {
   const bytes = new TextEncoder().encode(text);
@@ -85,6 +88,7 @@ export function AdminConsoleClient({
   batches,
   changes,
   initialQueue,
+  blogPosts = [],
 }: AdminConsoleClientProps) {
   const expectedHash =
     process.env.NEXT_PUBLIC_ADMIN_PASSCODE_HASH?.trim().toLowerCase() ||
@@ -487,8 +491,9 @@ export function AdminConsoleClient({
   ) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    const tabs: AdminMainTab[] = ['PROMO', 'OPERATIONS'];
-    const nextIdx = (idx + 1) % tabs.length;
+    const tabs: AdminMainTab[] = ['PROMO', 'OPERATIONS', 'ENGAGEMENT'];
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const nextIdx = (idx + step + tabs.length) % tabs.length;
     setMainTab(tabs[nextIdx]!);
     mainTabRefs.current[nextIdx]?.focus();
   };
@@ -724,6 +729,22 @@ export function AdminConsoleClient({
           className="toad-tab text-sm"
         >
           일일 갱신 · 링크 점검 · 변동 로그
+        </button>
+
+        <button
+          ref={(el) => {
+            mainTabRefs.current[2] = el;
+          }}
+          type="button"
+          role="tab"
+          id="admin-tab-engagement"
+          aria-selected={mainTab === 'ENGAGEMENT'}
+          tabIndex={mainTab === 'ENGAGEMENT' ? 0 : -1}
+          onClick={() => setMainTab('ENGAGEMENT')}
+          onKeyDown={(e) => handleMainTabKeyDown(e, 2)}
+          className="toad-tab text-sm"
+        >
+          좋아요 · 공유 · 유입 통계
         </button>
       </div>
 
@@ -1099,6 +1120,8 @@ export function AdminConsoleClient({
             )}
           </div>
         </div>
+      ) : mainTab === 'ENGAGEMENT' ? (
+        <AdminEngagementTab catalog={catalog} blogPosts={blogPosts} />
       ) : (
         /* 탭 2: 일일 갱신 · 링크 점검 · 변동 로그 */
         <div
