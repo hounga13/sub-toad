@@ -24,6 +24,29 @@ describe('bundle scrapers', () => {
     assert.deepEqual(parsed.keywords, ['유독', '구글 AI']);
   });
 
+  it('타이틀 및 메타 태그에만 노출되는 CSR/SPA 플랫폼 키워드도 추출한다', () => {
+    const spaHtml = `
+      <!DOCTYPE html>
+      <html lang="ko">
+        <head>
+          <title>T 우주 | 홈</title>
+          <meta name="Description" content="KT OTT 구독 서비스! 티빙/밀리/유튜브 할인받고 구독해 보세요." />
+        </head>
+        <body><div id="__next"></div></body>
+      </html>
+    `;
+    const parsed = extractPricesAndKeywordsFromHtml(spaHtml, [
+      'T 우주',
+      '티빙',
+      '밀리',
+      '유튜브',
+      '없는키워드',
+    ]);
+
+    assert.deepEqual(parsed.prices, []);
+    assert.deepEqual(parsed.keywords, ['T 우주', '티빙', '밀리', '유튜브']);
+  });
+
   it('오프라인 모드에서는 6개 결합 플랫폼 어댑터가 모두 SKIPPED 상태로 안전하게 종료된다', async () => {
     const reports = await runAllBundleScrapers({ offline: true });
     assert.equal(reports.length, 6);

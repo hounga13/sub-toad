@@ -1264,7 +1264,9 @@ export function AdminConsoleClient({
                           ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
                           : offer.linkStatus === 'EXPIRING'
                             ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
-                            : 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                            : offer.linkStatus === 'UNVERIFIED'
+                              ? 'bg-[var(--bg-muted)] text-[var(--text-secondary)]'
+                              : 'bg-[var(--danger-soft)] text-[var(--danger)]'
                       }`}
                     >
                       {LINK_STATUS_LABELS[offer.linkStatus]}

@@ -51,6 +51,16 @@ export function extractPricesAndKeywordsFromHtml(
  * - WAF/봇차단(403) 또는 클라이언트 렌더링 SPA(텍스트/가격 미노출)인 경우 BLOCKED_OR_SPA로 보고하고
  *   기존 정상 데이터를 보존할 수 있도록 안전하게 실패를 격리합니다.
  */
+const CHROME_USER_AGENT =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+const PROBE_TIMEOUT_MS = 12_000;
+const RETRY_DELAY_MS = 800;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function probePlatformHtml(
   options: HtmlProbeOptions,
 ): Promise<ScraperStatusEntry> {
@@ -69,22 +79,54 @@ export async function probePlatformHtml(
     };
   }
 
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    const res = await fetch(options.targetUrl, {
-      method: 'GET',
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (compatible; GudokDukkeobiBot/1.0; +https://gudoktip.com/)',
-        Accept: 'text/html,application/xhtml+xml,application/json',
-        'Accept-Language': 'ko-KR,ko;q=0.9',
-      },
-    });
-    clearTimeout(timer);
+  let lastError: unknown;
+  let res: Response | null = null;
 
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (attempt > 0) {
+      await sleep(RETRY_DELAY_MS);
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+    try {
+      res = await fetch(options.targetUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        signal: controller.signal,
+        headers: {
+          'User-Agent': CHROME_USER_AGENT,
+          Accept:
+            'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8',
+          'Sec-Fetch-Mode': 'navigate',
+          'Sec-Fetch-Dest': 'document',
+        },
+      });
+      break;
+    } catch (err) {
+      lastError = err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  if (!res) {
+    const reason =
+      lastError instanceof Error ? lastError.message : String(lastError);
+    return {
+      adapterId: options.adapterId,
+      platformName: options.platformName,
+      targetUrl: options.targetUrl,
+      status: 'ERROR',
+      detectedPriceCount: 0,
+      detectedKeywords: [],
+      checkedAt,
+      note: `네트워크 예외(${reason})로 기존 정상 데이터를 보존했습니다.`,
+    };
+  }
+
+  try {
     if (res.status === 403 || res.status === 429) {
       return {
         adapterId: options.adapterId,

@@ -16,7 +16,9 @@ export function HeroSummary({ catalog, changes }: HeroSummaryProps) {
     (sum, s) => sum + s.discounts.length,
     0,
   );
-  const recentChanges = changes.slice(0, 3);
+  const recentChanges = changes
+    .filter((ev) => ev.type !== 'LINK_BROKEN' && ev.type !== 'LINK_CHANGED')
+    .slice(0, 3);
   const mascotVariant = recentChanges.length > 0 ? 'deal' : 'default';
 
   return (

@@ -1,5 +1,130 @@
 [
   {
+    "id": "batch-2026-12-22-8758",
+    "startedAt": "2026-12-22T22:54:58+09:00",
+    "finishedAt": "2026-12-22T22:55:03+09:00",
+    "status": "SUCCESS",
+    "usdToKrw": 1333.08,
+    "fxFallbackUsed": false,
+    "catalogFallbackUsed": false,
+    "servicesChecked": 26,
+    "plansChecked": 76,
+    "discountsChecked": 42,
+    "linksOk": 42,
+    "linksExpiring": 0,
+    "linksBroken": 0,
+    "changesDetected": 0,
+    "generatedContents": 3,
+    "publishedContents": 0,
+    "notes": [
+      "실시간 USD/KRW 환율(1333.08)을 갱신했습니다.",
+      "주요 구독 서비스 26종 카탈로그를 정규화했습니다.",
+      "결합 플랫폼 크롤러 6개 실행 (정적 추출 성공 6건, 나머지 기존 정상 데이터 보존).",
+      "링크 42건 점검 완료 (정상 42, 만료임박 0, 점검필요 0)."
+    ],
+    "scraperReports": [
+      {
+        "adapterId": "uplus-udok-scraper",
+        "platformName": "LG U+ 유독",
+        "targetUrl": "https://www.lguplus.com/pogg/main",
+        "status": "OK",
+        "httpStatus": 200,
+        "detectedPriceCount": 0,
+        "detectedKeywords": [
+          "유독",
+          "유튜브",
+          "넷플릭스",
+          "디즈니",
+          "티빙"
+        ],
+        "checkedAt": "2026-12-22T22:54:58+09:00",
+        "note": "가격 토큰 0건, 키워드 5건 확인 완료"
+      },
+      {
+        "adapterId": "skt-t-universe-scraper",
+        "platformName": "SKT T 우주",
+        "targetUrl": "https://m.sktuniverse.co.kr/",
+        "status": "OK",
+        "httpStatus": 200,
+        "detectedPriceCount": 0,
+        "detectedKeywords": [
+          "T 우주",
+          "SKT"
+        ],
+        "checkedAt": "2026-12-22T22:54:58+09:00",
+        "note": "가격 토큰 0건, 키워드 2건 확인 완료"
+      },
+      {
+        "adapterId": "kt-subscribe-scraper",
+        "platformName": "KT 구독",
+        "targetUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+        "status": "OK",
+        "httpStatus": 200,
+        "detectedPriceCount": 0,
+        "detectedKeywords": [
+          "KT 구독",
+          "티빙",
+          "밀리",
+          "유튜브",
+          "초이스",
+          "AI"
+        ],
+        "checkedAt": "2026-12-22T22:54:58+09:00",
+        "note": "가격 토큰 0건, 키워드 6건 확인 완료"
+      },
+      {
+        "adapterId": "apple-one-scraper",
+        "platformName": "Apple One",
+        "targetUrl": "https://www.apple.com/kr/apple-one/",
+        "status": "OK",
+        "httpStatus": 200,
+        "detectedPriceCount": 2,
+        "detectedKeywords": [
+          "Apple One",
+          "Apple Music",
+          "iCloud",
+          "14,900",
+          "20,900"
+        ],
+        "checkedAt": "2026-12-22T22:54:58+09:00",
+        "note": "가격 토큰 2건, 키워드 5건 확인 완료"
+      },
+      {
+        "adapterId": "pickle-plus-scraper",
+        "platformName": "피클플러스",
+        "targetUrl": "https://pickle.plus/",
+        "status": "OK",
+        "httpStatus": 200,
+        "detectedPriceCount": 30,
+        "detectedKeywords": [
+          "피클플러스",
+          "넷플릭스",
+          "티빙",
+          "디즈니",
+          "웨이브"
+        ],
+        "checkedAt": "2026-12-22T22:54:58+09:00",
+        "note": "가격 토큰 30건, 키워드 5건 확인 완료"
+      },
+      {
+        "adapterId": "linkid-scraper",
+        "platformName": "링키드",
+        "targetUrl": "https://linkid.pw/",
+        "status": "OK",
+        "httpStatus": 200,
+        "detectedPriceCount": 4,
+        "detectedKeywords": [
+          "링키드",
+          "넷플릭스",
+          "티빙",
+          "디즈니"
+        ],
+        "checkedAt": "2026-12-22T22:54:58+09:00",
+        "note": "가격 토큰 4건, 키워드 4건 확인 완료"
+      }
+    ]
+  },
+  {
     "id": "batch-2026-12-22-5722",
     "startedAt": "2026-12-22T11:56:55+09:00",
     "finishedAt": "2026-12-22T11:57:37+09:00",

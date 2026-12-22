@@ -34,11 +34,14 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
   }, [catalog.services]);
 
   const filtered = useMemo(() => {
-    if (selectedType === 'ALL') return allOffers;
     if (selectedType === 'LIMITED') {
       return allOffers.filter((item) => Boolean(item.offer.expiresAt));
     }
-    return allOffers.filter((item) => item.offer.type === selectedType);
+    const activeOffers = allOffers.filter(
+      (item) => item.daysLeft === null || item.daysLeft >= 0,
+    );
+    if (selectedType === 'ALL') return activeOffers;
+    return activeOffers.filter((item) => item.offer.type === selectedType);
   }, [allOffers, selectedType]);
 
   const isCollapsedAll =
@@ -123,7 +126,9 @@ export function DiscountFeed({ catalog }: DiscountFeedProps) {
       >
         {visibleOffers.map(({ service, offer, daysLeft }) => {
           const showAlertBadge =
-            offer.linkStatus === 'EXPIRING' || offer.linkStatus === 'BROKEN';
+            offer.linkStatus === 'BROKEN' ||
+            (offer.linkStatus === 'EXPIRING' &&
+              (daysLeft === null || daysLeft >= 0));
 
           return (
             <article

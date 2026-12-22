@@ -150,11 +150,12 @@ export async function runDailyRefresh(
   const linkChecked = await checkCatalogLinks(overridden.catalog, {
     skipNetwork: skipLinks,
     now,
+    prevCatalog: prevCatalog.data,
   });
   notes.push(
     skipLinks
       ? `링크 네트워크 검사를 생략하고 만료일 기준 ${linkChecked.summary.totalChecked}개 링크 상태를 점검했습니다.`
-      : `링크 ${linkChecked.summary.totalChecked}건 점검 완료 (정상 ${linkChecked.summary.okCount}, 만료임박 ${linkChecked.summary.expiringCount}, 점검필요 ${linkChecked.summary.brokenCount}).`,
+      : `링크 ${linkChecked.summary.totalChecked}건 점검 완료 (정상 ${linkChecked.summary.okCount}, 만료임박 ${linkChecked.summary.expiringCount}, 점검필요 ${linkChecked.summary.brokenCount}${linkChecked.summary.unverifiedCount > 0 ? `, 확인대기 ${linkChecked.summary.unverifiedCount}` : ''}).`,
   );
 
   // 4. 이전 스냅샷 대비 Diff 추출
@@ -182,12 +183,17 @@ export async function runDailyRefresh(
     now,
   });
 
+  // 운영성 링크 장애/URL 변경만으로 홍보글이나 블로그가 중복 자동 발행되지 않도록 의미 있는 변동만 집계
+  const meaningfulChanges = changes.filter(
+    (c) => c.type !== 'LINK_BROKEN' && c.type !== 'LINK_CHANGED',
+  );
+
   const registry = createPublisherRegistry();
   let publishedCount = 0;
   const processedGenerated: PromoContent[] = [];
 
   for (const item of generated) {
-    const decision = shouldAutoPublish(item, changes.length, {
+    const decision = shouldAutoPublish(item, meaningfulChanges.length, {
       publishMode,
       minEventsForAutoPublish,
     });
@@ -214,7 +220,7 @@ export async function runDailyRefresh(
   const allowSelfBlogAuto = process.env.SELF_BLOG_AUTO_PUBLISH !== 'false';
   if (
     allowSelfBlogAuto &&
-    shouldAutoArchiveDailyBlog(prevBlogPosts.data, changes.length, now)
+    shouldAutoArchiveDailyBlog(prevBlogPosts.data, meaningfulChanges.length, now)
   ) {
     const blogIdx = processedGenerated.findIndex(
       (item) => item.channel === 'BLOG' && item.guardrailReport.passed,

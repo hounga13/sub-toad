@@ -20,7 +20,22 @@ describe('diffEngine', () => {
   };
 
   it('가격 인상과 신규 할인, 만료 임박 이벤트를 정확히 감지한다', () => {
-    const snap = buildPriceSnapshot(catalog, fx, now);
+    const targetCatalog: Catalog = {
+      ...catalog,
+      services: catalog.services.map((svc, sIdx) =>
+        sIdx === 0
+          ? {
+              ...svc,
+              discounts: svc.discounts.map((d, dIdx) =>
+                dIdx === 0
+                  ? { ...d, expiresAt: '2026-12-12T23:59:59+09:00' }
+                  : d,
+              ),
+            }
+          : svc,
+      ),
+    };
+    const snap = buildPriceSnapshot(targetCatalog, fx, now);
     const prev: PriceSnapshot = {
       ...snap,
       date: '2026-12-07',
@@ -34,7 +49,7 @@ describe('diffEngine', () => {
       ),
     };
 
-    const events = computeCatalogDiff(prev, catalog, fx, 'batch-test', now);
+    const events = computeCatalogDiff(prev, targetCatalog, fx, 'batch-test', now);
     const types = new Set(events.map((e) => e.type));
 
     assert.ok(types.has('PRICE_INCREASE'));

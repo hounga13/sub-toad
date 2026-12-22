@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "capturedAt": "2026-12-22T11:56:55+09:00",
+  "capturedAt": "2026-12-22T22:54:58+09:00",
   "usdToKrw": 1333.08,
   "plans": [
     {
@@ -846,7 +846,6 @@
       "serviceId": "netflix",
       "title": "네이버 멤버십 × 넷플릭스 광고형 결합",
       "url": "https://nid.naver.com/membership/join",
-      "expiresAt": "2026-12-31T23:59:59+09:00",
       "linkStatus": "OK"
     },
     {
@@ -854,7 +853,7 @@
       "serviceId": "netflix",
       "title": "통신사 5G OTT 초이스 결합 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "netflix-card-ott",
@@ -868,29 +867,28 @@
       "serviceId": "youtube-premium",
       "title": "SKT T 우주패스 유튜브 결합 할인",
       "url": "https://m.sktuniverse.co.kr/",
-      "expiresAt": "2026-12-20T23:59:59+09:00",
-      "linkStatus": "EXPIRING"
+      "linkStatus": "OK"
     },
     {
       "discountId": "yt-card-kb",
       "serviceId": "youtube-premium",
       "title": "OTT 특화 카드 30% 청구할인 (월 최대 5,000원)",
       "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "yt-lite-web-tip",
       "serviceId": "youtube-lite",
       "title": "iOS 대신 웹 브라우저 결제 시 월 2,400원 절감",
       "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "yt-lite-card",
       "serviceId": "youtube-lite",
       "title": "디지털 구독 특화 카드 20% 청구할인",
       "url": "https://support.google.com/youtube/answer/6305537?hl=ko",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "disney-annual-17",
@@ -970,7 +968,7 @@
       "serviceId": "melon",
       "title": "통신사 멤버십 · 카카오페이 첫 결제 할인",
       "url": "https://www.melon.com/event/list.htm",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "google-ai-storage-bundle",
@@ -1076,8 +1074,7 @@
       "serviceId": "millie",
       "title": "알뜰폰 결합 무료 및 연간 2개월 무료",
       "url": "https://www.millie.co.kr/v3/customer/faq",
-      "expiresAt": "2026-12-14T23:59:59+09:00",
-      "linkStatus": "EXPIRING"
+      "linkStatus": "OK"
     },
     {
       "discountId": "udok-vip-4000",
@@ -1112,14 +1109,14 @@
       "serviceId": "kt-subscribe",
       "title": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "kt-contentpay-ai",
       "serviceId": "kt-subscribe",
       "title": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
       "url": "https://product.kt.com/wDic/simple/ottMain.do",
-      "linkStatus": "BROKEN"
+      "linkStatus": "OK"
     },
     {
       "discountId": "apple-one-family-split",
