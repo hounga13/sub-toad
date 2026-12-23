@@ -39,7 +39,7 @@ jobs:
 
       - name: Build static Next.js export
         env:
-          NEXT_PUBLIC_VISITOR_API_URL: ${{ vars.NEXT_PUBLIC_VISITOR_API_URL || '' }}
+          NEXT_PUBLIC_VISITOR_API_URL: ${{ vars.NEXT_PUBLIC_VISITOR_API_URL || 'https://gudoktip-visitor-counter.hounga13.workers.dev' }}
         run: npm run build
 
       - name: Upload Pages artifact
