@@ -243,7 +243,308 @@ export function buildEvergreenBlogPosts(
     relatedServiceSlugs: studentSlugs,
   };
 
-  return [ottPost, aiPost, studentPost];
+  // 4. 유튜브 프리미엄 · 라이트 싸게 보는 법 총정리
+  const ytPremium = byId.get('youtube-premium');
+  const ytLite = byId.get('youtube-lite');
+  const ytRows: string[] = [];
+  if (ytPremium) {
+    for (const p of ytPremium.plans) {
+      ytRows.push(
+        `| [유튜브 프리미엄](${siteUrl}services/${ytPremium.slug}/) | ${p.name} | ${formatKrw(getMonthlyEquivalentKrw(p, usdToKrw))} | YouTube Music 포함 · 무광고 | [공식](${p.sourceUrl}) |`,
+      );
+    }
+    for (const d of ytPremium.discounts) {
+      ytRows.push(
+        `| [유튜브 프리미엄 할인](${siteUrl}services/${ytPremium.slug}/) | ${d.title} | ${d.badgeText ?? '-'} | ${d.conditions[0] ?? '공식 조건 확인'} | [안내](${d.url}) |`,
+      );
+    }
+  }
+  if (ytLite) {
+    for (const p of ytLite.plans) {
+      ytRows.push(
+        `| [유튜브 라이트](${siteUrl}services/${ytLite.slug}/) | ${p.name} | ${formatKrw(getMonthlyEquivalentKrw(p, usdToKrw))} | 일반 영상 무광고 · 음악 미포함 | [공식](${p.sourceUrl}) |`,
+      );
+    }
+    for (const d of ytLite.discounts) {
+      ytRows.push(
+        `| [유튜브 라이트 할인](${siteUrl}services/${ytLite.slug}/) | ${d.title} | ${d.badgeText ?? '-'} | ${d.conditions[0] ?? '공식 조건 확인'} | [안내](${d.url}) |`,
+      );
+    }
+  }
+
+  const ytMarkdown = [
+    `> **${dateStr} 공식 요금표 확인 기준** 유튜브 프리미엄과 유튜브 라이트의 결제 경로별 가격 차이와 통신사·카드 할인 조합을 한눈에 정리했습니다.`,
+    '',
+    '## 유튜브 프리미엄 · 라이트 가격 및 공식 할인 비교',
+    '| 구분 | 상품 · 할인명 | 요금 / 혜택 | 핵심 특징 · 조건 | 링크 |',
+    '| :--- | :--- | ---: | :--- | :---: |',
+    ...ytRows,
+    '',
+    '## 결제 전 꼭 챙겨야 할 3가지 절약 공식',
+    '- **아이폰(iOS) 인앱 결제 피하기**: 유튜브 라이트는 Safari·크롬 **웹 브라우저에서 결제**하면 앱스토어 수수료가 빠져 월 2,400원을 바로 아낄 수 있습니다.',
+    '- **유튜브 뮤직이 필요하다면 프리미엄 + 할인**: 별도 음악 앱을 쓰지 않는다면 유튜브 프리미엄에 **OTT 특화 카드(최대 30% 청구할인)** 또는 **SKT T 우주 · LG U+ 유독 결합**을 먼저 비교해 보세요.',
+    '- **음악 앱이 따로 있다면 라이트**: 쇼츠·음악 영상 일부 광고만 감수하면 일반 영상 무광고와 백그라운드 재생을 더 가벼운 가격에 이용할 수 있습니다.',
+    '',
+    `## 내 조건별 최저가 계산`,
+    `유튜브 프리미엄·라이트 상세 요금과 결합 상품 역참조는 **[구독 두꺼비](${siteUrl}services/youtube-premium/)**에서 바로 확인해 보세요.`,
+  ].join('\n');
+
+  const ytPost: BlogPost = {
+    slug: 'youtube-premium-cheapest-guide',
+    title: '유튜브 프리미엄 · 라이트 싸게 보는 법 총정리 (웹 결제 · T우주 · 카드 30%)',
+    summary:
+      '유튜브 프리미엄과 유튜브 라이트의 iOS 인앱 vs 웹 결제 차이, SKT T 우주 결합, OTT 특화 카드 30% 청구할인 조건을 한 표로 비교했습니다.',
+    category: 'GUIDE',
+    tags: ['#유튜브프리미엄', '#유튜브라이트', '#유튜브할인', '#T우주', '#구독두꺼비'],
+    bodyMarkdown: ytMarkdown,
+    bodyHtml: markdownToSafeHtml(ytMarkdown),
+    publishedAt: isoNow,
+    updatedAt: isoNow,
+    relatedServiceSlugs: [
+      'youtube-premium',
+      'youtube-lite',
+      'skt-t-universe',
+      'uplus-udok',
+    ],
+  };
+
+  // 5. LG U+ 유독 vs SKT T 우주 vs KT 구독 비교
+  const carrierIds = ['uplus-udok', 'skt-t-universe', 'kt-subscribe'];
+  const carrierRows: string[] = [];
+  for (const id of carrierIds) {
+    const svc = byId.get(id);
+    if (!svc) continue;
+    for (const plan of svc.plans) {
+      carrierRows.push(
+        `| [${svc.name}](${siteUrl}services/${svc.slug}/) | ${plan.name} | ${formatKrw(getMonthlyEquivalentKrw(plan, usdToKrw))} | ${plan.features.slice(0, 2).join(' · ')} | [공식](${plan.sourceUrl}) |`,
+      );
+    }
+  }
+
+  const carrierMarkdown = [
+    `> **${dateStr} 확인 기준** 국내 3대 통신사 구독 플랫폼 **LG U+ 유독 · SKT T 우주 · KT 구독**의 주요 결합 상품과 타 통신사·알뜰폰 가입 가능 여부를 비교했습니다.`,
+    '',
+    '## 유독 vs T 우주 vs KT 구독 핵심 상품 비교',
+    '| 플랫폼 | 대표 결합 상품 | 월 요금 | 주요 포함 혜택 | 출처 |',
+    '| :--- | :--- | ---: | :--- | :---: |',
+    ...carrierRows,
+    '',
+    '## 통신사별 선택 가이드',
+    '- **타 통신사·알뜰폰 이용자**: **LG U+ 유독**과 **SKT T 우주**는 자사 고객이 아니어도 가입할 수 있는 OTT·AI 결합 상품이 많아 선택지가 넓습니다.',
+    '- **유튜브 + 넷플릭스 / Google AI 조합**: 여러 서비스를 동시에 구독 중이라면 단독 결제 대신 유독·T 우주의 더블 스트리밍 및 AI 결합 상품 가격을 먼저 비교하세요.',
+    '- **KT 5G 요금제 · 장기고객**: KT 구독은 대상 초이스 요금제 혜택과 장기고객 쿠폰을 함께 적용할 때 체감가가 크게 내려갑니다.',
+    '',
+    `## 내가 쓰는 서비스가 포함된 결합 상품 찾기`,
+    `**[구독 두꺼비 포함 서비스 검색기](${siteUrl})**에서 OTT·AI 서비스를 클릭하면 해당 서비스가 묶인 결합 상품만 한 번에 필터링할 수 있습니다.`,
+  ].join('\n');
+
+  const carrierPost: BlogPost = {
+    slug: 'udok-vs-tuniverse-vs-kt',
+    title: 'LG U+ 유독 vs SKT T 우주 vs KT 구독 완벽 비교 — 타 통신사 가입 정리',
+    summary:
+      '통신 3사 구독 플랫폼 유독, T 우주, KT 구독의 대표 OTT·Google AI 결합 상품 가격과 타 통신사·알뜰폰 가입 가능 여부를 비교했습니다.',
+    category: 'BUNDLE_TIP',
+    tags: ['#LG유독', '#T우주', '#KT구독', '#통신사결합', '#구독두꺼비'],
+    bodyMarkdown: carrierMarkdown,
+    bodyHtml: markdownToSafeHtml(carrierMarkdown),
+    publishedAt: isoNow,
+    updatedAt: isoNow,
+    relatedServiceSlugs: [
+      'uplus-udok',
+      'skt-t-universe',
+      'kt-subscribe',
+      'netflix',
+      'youtube-premium',
+      'google-ai',
+    ],
+  };
+
+  // 6. 넷플릭스 싸게 보는 법 — 네이버 멤버십 연동 & 카드·공동구독 비교
+  const netflix = byId.get('netflix');
+  const naverMembership = byId.get('naver-plus');
+  const netflixRows: string[] = [];
+  if (netflix) {
+    for (const plan of netflix.plans) {
+      netflixRows.push(
+        `| 요금제 | ${plan.name} | ${formatKrw(getMonthlyEquivalentKrw(plan, usdToKrw))} | ${plan.features.slice(0, 2).join(' · ')} | [공식](${plan.sourceUrl}) |`,
+      );
+    }
+    for (const offer of netflix.discounts) {
+      netflixRows.push(
+        `| 할인 | ${offer.title} | ${offer.badgeText ?? '-'} | ${offer.conditions[0] ?? offer.summary} | [안내](${offer.url}) |`,
+      );
+    }
+  }
+  if (naverMembership) {
+    const nmPlan = getLowestMonthlyPlan(naverMembership, usdToKrw);
+    if (nmPlan) {
+      netflixRows.push(
+        `| 멤버십 | [네이버 멤버십](${siteUrl}services/${naverMembership.slug}/) (${nmPlan.name}) | ${formatKrw(getMonthlyEquivalentKrw(nmPlan, usdToKrw))} | 넷플릭스 광고형 연동 + 쇼핑 적립 | [공식](${nmPlan.sourceUrl}) |`,
+      );
+    }
+  }
+
+  const netflixMarkdown = [
+    `> **${dateStr} 공식 요금표 확인 기준** 넷플릭스 단독 요금제(광고형·스탠다드·프리미엄)와 네이버 멤버십 연동, 통신사 초이스, OTT 특화 카드, 공동구독까지 한 번에 정리했습니다.`,
+    '',
+    '## 넷플릭스 요금제 · 할인 혜택 전체 비교',
+    '| 구분 | 항목 | 월 요금 / 혜택 | 주요 조건 · 특징 | 링크 |',
+    '| :--- | :--- | ---: | :--- | :---: |',
+    ...netflixRows,
+    '',
+    '## 상황별 넷플릭스 가장 싸게 보는 법',
+    '- **1인·광고 OK 이용자**: 단독 광고형(7,000원) 대신 **네이버 멤버십(월 4,900원)** 디지털 콘텐츠로 연동하면 월 2,100원을 아끼면서 네이버 쇼핑 적립까지 챙길 수 있습니다.',
+    '- **스탠다드·프리미엄 단독 결제**: 공식 웹 정기결제에 **OTT 특화 카드(최대 30% 청구할인)**를 연결하거나, KT·LG U+ 5G OTT 초이스 결합 혜택을 확인하세요.',
+    '- **가구 외 공유 주의**: 넷플릭스는 가구 외 공유 시 추가 요금이 발생하므로, 여러 명과 나눌 때는 **피클플러스·링키드** 등 정산 구조와 약관 변경 사항을 먼저 확인하는 것이 안전합니다.',
+    '',
+    `## 넷플릭스 포함 결합 상품 모아보기`,
+    `상세 체감가 계산과 연동 가능한 모든 결합 플랫폼은 **[구독 두꺼비 넷플릭스 페이지](${siteUrl}services/netflix/)**에서 바로 비교하세요.`,
+  ].join('\n');
+
+  const netflixPost: BlogPost = {
+    slug: 'netflix-naver-membership-guide',
+    title: '넷플릭스 싸게 보는 법 — 네이버 멤버십 월 4,900원 연동부터 카드·공동구독 비교',
+    summary:
+      '넷플릭스 광고형·스탠다드·프리미엄 정가와 네이버 멤버십 4,900원 연동 혜택, 통신사 초이스, OTT 카드 최대 30% 할인을 비교했습니다.',
+    category: 'BUNDLE_TIP',
+    tags: ['#넷플릭스할인', '#네이버멤버십', '#넷플릭스요금제', '#공동구독', '#구독두꺼비'],
+    bodyMarkdown: netflixMarkdown,
+    bodyHtml: markdownToSafeHtml(netflixMarkdown),
+    publishedAt: isoNow,
+    updatedAt: isoNow,
+    relatedServiceSlugs: [
+      'netflix',
+      'naver-plus',
+      'uplus-udok',
+      'pickle-plus',
+      'linkid',
+    ],
+  };
+
+  // 7. 디즈니+ · 티빙 · 웨이브 연간 이용권 & 시즌 특가 비교
+  const annualOttIds = ['disney-plus', 'tving', 'wavve'];
+  const annualRows: string[] = [];
+  for (const id of annualOttIds) {
+    const svc = byId.get(id);
+    if (!svc) continue;
+    for (const plan of svc.plans) {
+      const monthlyEq = getMonthlyEquivalentKrw(plan, usdToKrw);
+      annualRows.push(
+        `| [${svc.name}](${siteUrl}services/${svc.slug}/) | ${plan.name} | ${formatNativePrice(plan.price, plan.currency)} | 월 약 ${formatKrw(monthlyEq)} | [공식](${plan.sourceUrl}) |`,
+      );
+    }
+    for (const offer of svc.discounts) {
+      if (offer.type === 'ANNUAL' || offer.expiresAt) {
+        annualRows.push(
+          `| [${svc.name} 혜택](${siteUrl}services/${svc.slug}/) | ${offer.title} | ${offer.badgeText ?? '-'} | ${offer.expiresAt ? `~${offer.expiresAt.slice(0, 10)}` : '상시'} | [안내](${offer.url}) |`,
+        );
+      }
+    }
+  }
+
+  const annualMarkdown = [
+    `> **${dateStr} 공식 요금표 확인 기준** 꾸준히 시청하는 OTT라면 월간 결제보다 연간 이용권이 평균 **17%~27%** 저렴하며, 연말·블프 시즌 특가에는 최대 **40%~45%** 할인 기회가 열립니다.`,
+    '',
+    '## 디즈니+ · 티빙 · 웨이브 월간 vs 연간 가격 & 특가 비교',
+    '| 서비스 | 요금제 · 이벤트 | 결제 금액 / 혜택 | 월 환산 / 기한 | 링크 |',
+    '| :--- | :--- | ---: | ---: | :---: |',
+    ...annualRows,
+    '',
+    '## 연간권 결제 전 반드시 확인할 체크리스트',
+    '- **웹 브라우저 결제 기준 확인**: 애플 앱스토어 등 인앱 연간 결제는 수수료로 인해 웹 공식 가격과 다를 수 있습니다.',
+    '- **중도 해지 환불 규정 점검**: 시즌 한정 특가나 연간 이용권은 중도 해지 시 정가 기준 차감 또는 환불 제한 조건이 있을 수 있으니 결제 화면 안내를 먼저 확인하세요.',
+    '- **시즌 이벤트 마감일 확인**: 기간 한정 프로모션은 종료 후 상시 연간권 가격으로 전환되므로 마감 전 공식 이벤트 페이지를 재확인하세요.',
+    '',
+    `## 실시간 마감 임박 이벤트 모아보기`,
+    `전체 기간 한정·연간 할인 필터는 **[구독 두꺼비 메인 대시보드](${siteUrl})**의 \`기간한정·시즌\` 탭에서 한눈에 볼 수 있습니다.`,
+  ].join('\n');
+
+  const annualPost: BlogPost = {
+    slug: 'ott-annual-discount-comparison',
+    title: '디즈니+ · 티빙 · 웨이브 연간 이용권 가격 비교 & 연말 시즌 특가 절약 팁',
+    summary:
+      '디즈니+, 티빙, 웨이브의 월간 대비 연간 결제 절감액과 연말·블프 시즌 한정 특가 조건, 결제 전 환불 주의사항을 정리했습니다.',
+    category: 'EVENT',
+    tags: ['#디즈니플러스', '#티빙할인', '#웨이브할인', '#연간이용권', '#구독두꺼비'],
+    bodyMarkdown: annualMarkdown,
+    bodyHtml: markdownToSafeHtml(annualMarkdown),
+    publishedAt: isoNow,
+    updatedAt: isoNow,
+    relatedServiceSlugs: ['disney-plus', 'tving', 'wavve'],
+  };
+
+  // 8. 스포티파이 · 애플 뮤직 · 멜론 · 유튜브 뮤직 요금제 비교
+  const musicIds = ['spotify', 'apple-music', 'melon'];
+  const musicRows: string[] = [];
+  for (const id of musicIds) {
+    const svc = byId.get(id);
+    if (!svc) continue;
+    for (const plan of svc.plans) {
+      musicRows.push(
+        `| [${svc.name}](${siteUrl}services/${svc.slug}/) | ${plan.name} | ${formatKrw(getMonthlyEquivalentKrw(plan, usdToKrw))} | ${plan.features.slice(0, 2).join(' · ')} | [공식](${plan.sourceUrl}) |`,
+      );
+    }
+    for (const offer of svc.discounts) {
+      musicRows.push(
+        `| [${svc.name} 할인](${siteUrl}services/${svc.slug}/) | ${offer.title} | ${offer.badgeText ?? '-'} | ${offer.conditions[0] ?? '공식 조건'} | [안내](${offer.url}) |`,
+      );
+    }
+  }
+  if (ytPremium) {
+    const ytPlan = getLowestMonthlyPlan(ytPremium, usdToKrw);
+    if (ytPlan) {
+      musicRows.push(
+        `| [유튜브 프리미엄](${siteUrl}services/${ytPremium.slug}/) | YouTube Music 포함 (${ytPlan.name}) | ${formatKrw(getMonthlyEquivalentKrw(ytPlan, usdToKrw))} | 영상 무광고 + 음악 동시 이용 | [공식](${ytPlan.sourceUrl}) |`,
+      );
+    }
+  }
+
+  const musicMarkdown = [
+    `> **${dateStr} 공식 요금표 확인 기준** 국내에서 많이 쓰는 음악 스트리밍 **스포티파이 · 애플 뮤직 · 멜론 · 유튜브 뮤직(프리미엄 포함)**의 요금제와 학생·가족·통신사 할인을 비교했습니다.`,
+    '',
+    '## 주요 음악 스트리밍 요금제 & 할인 비교',
+    '| 서비스 | 요금제 · 할인 | 월 요금 / 혜택 | 주요 특징 · 조건 | 출처 |',
+    '| :--- | :--- | ---: | :--- | :---: |',
+    ...musicRows,
+    '',
+    '## 나에게 맞는 음악 구독 선택 팁',
+    '- **대학생이라면**: **애플 뮤직 학생(5,500원)**과 **스포티파이 학생(6,600원)**이 정가 대비 할인 폭이 가장 큽니다(연 1회 재인증 필요).',
+    '- **가족·동거인 공유**: 2인 이상 함께 듣는다면 **스포티파이 듀오**나 **애플 뮤직 가족(최대 6인)**이 1인당 체감가를 크게 낮춰줍니다.',
+    '- **유튜브 영상까지 자주 본다면**: 음악 앱과 유튜브를 따로 결제하기보다 **유튜브 프리미엄 + T 우주/카드 할인**으로 묶는 편이 중복 지출을 막는 가장 확실한 방법입니다.',
+    '',
+    `## 카테고리별 최저가 한눈에 비교`,
+    `음악 카테고리 필터와 실시간 인기 랭킹은 **[구독 두꺼비](${siteUrl})**에서 바로 확인할 수 있습니다.`,
+  ].join('\n');
+
+  const musicPost: BlogPost = {
+    slug: 'music-streaming-price-comparison',
+    title: '스포티파이 · 애플 뮤직 · 멜론 · 유튜브 뮤직 요금제 비교와 학생·가족 할인',
+    summary:
+      '스포티파이, 애플 뮤직, 멜론, 유튜브 뮤직(프리미엄 포함)의 월 요금제와 대학생·듀오·가족·통신사 할인 조건을 한 표로 정리했습니다.',
+    category: 'GUIDE',
+    tags: ['#스포티파이', '#애플뮤직', '#멜론할인', '#유튜브뮤직', '#구독두꺼비'],
+    bodyMarkdown: musicMarkdown,
+    bodyHtml: markdownToSafeHtml(musicMarkdown),
+    publishedAt: isoNow,
+    updatedAt: isoNow,
+    relatedServiceSlugs: [
+      'spotify',
+      'apple-music',
+      'melon',
+      'youtube-premium',
+    ],
+  };
+
+  return [
+    ottPost,
+    aiPost,
+    studentPost,
+    ytPost,
+    carrierPost,
+    netflixPost,
+    annualPost,
+    musicPost,
+  ];
 }
 
 /**

@@ -475,6 +475,41 @@ export function AdminConsoleClient({
     }
   };
 
+  // 네이버 스마트에디터 ONE에 표·굵게·링크 서식을 그대로 붙여넣기 위한 리치 HTML 복사
+  const handleCopyRichHtmlForNaver = async (
+    key: string,
+    html: string,
+    plainFallback: string,
+  ) => {
+    const styledHtml = `<div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;color:#1f2937;">${html
+      .replaceAll('<h2>', '<h2 style="font-size:18px;font-weight:700;margin:20px 0 8px;color:#0f766e;">')
+      .replaceAll('<h3>', '<h3 style="font-size:16px;font-weight:700;margin:16px 0 6px;">')
+      .replaceAll('<blockquote>', '<blockquote style="border-left:3px solid #0f766e;background:#f0fdf4;padding:10px 14px;margin:12px 0;border-radius:6px;">')
+      .replaceAll('<table>', '<table style="border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;">')
+      .replaceAll('<th>', '<th style="border:1px solid #d1d5db;background:#f3f4f6;padding:6px 8px;text-align:left;">')
+      .replaceAll('<td>', '<td style="border:1px solid #d1d5db;padding:6px 8px;">')}</div>`;
+
+    try {
+      if (
+        typeof ClipboardItem !== 'undefined' &&
+        navigator.clipboard?.write
+      ) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            'text/html': new Blob([styledHtml], { type: 'text/html' }),
+            'text/plain': new Blob([plainFallback], { type: 'text/plain' }),
+          }),
+        ]);
+      } else {
+        await navigator.clipboard.writeText(plainFallback);
+      }
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1800);
+    } catch {
+      await handleCopy(key, plainFallback);
+    }
+  };
+
   const handleDownload = (filename: string, content: string, mime: string) => {
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
@@ -999,20 +1034,44 @@ export function AdminConsoleClient({
                             <span>MD 복사</span>
                           </button>
                           {currentItem.bodyHtml && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleCopy('html', currentItem.bodyHtml!)
-                              }
-                              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-1.5 text-xs font-semibold cursor-pointer"
-                            >
-                              {copiedKey === 'html' ? (
-                                <Check className="h-3.5 w-3.5 text-[var(--positive)]" />
-                              ) : (
-                                <Copy className="h-3.5 w-3.5" />
-                              )}
-                              <span>HTML 복사</span>
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleCopyRichHtmlForNaver(
+                                    'naver-promo',
+                                    currentItem.bodyHtml!,
+                                    currentItem.plainText,
+                                  )
+                                }
+                                className="inline-flex items-center gap-1 rounded-xl border border-[var(--positive)]/50 bg-[var(--positive-soft)] px-3 py-1.5 text-xs font-bold text-[var(--positive)] cursor-pointer"
+                              >
+                                {copiedKey === 'naver-promo' ? (
+                                  <Check className="h-3.5 w-3.5" />
+                                ) : (
+                                  <Copy className="h-3.5 w-3.5" />
+                                )}
+                                <span>
+                                  {copiedKey === 'naver-promo'
+                                    ? '복사됨!'
+                                    : '네이버 에디터용 복사'}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleCopy('html', currentItem.bodyHtml!)
+                                }
+                                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                              >
+                                {copiedKey === 'html' ? (
+                                  <Check className="h-3.5 w-3.5 text-[var(--positive)]" />
+                                ) : (
+                                  <Copy className="h-3.5 w-3.5" />
+                                )}
+                                <span>HTML 복사</span>
+                              </button>
+                            </>
                           )}
                         </div>
                       </div>
@@ -1119,6 +1178,110 @@ export function AdminConsoleClient({
               </div>
             )}
           </div>
+
+          {/* 자체 블로그 에버그린 가이드 → 네이버 블로그 30초 복사 */}
+          {blogPosts.length > 0 && (
+            <section className="rounded-3xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-[var(--text-primary)]">
+                    자체 블로그 글 → 네이버 블로그 빠른 복사 ({blogPosts.length}편)
+                  </h2>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    제목 · 서식 포함 본문(표·링크 유지) · 태그를 버튼 한 번으로 복사해 네이버 스마트에디터 ONE에 바로 붙여넣으세요.
+                  </p>
+                </div>
+                <a
+                  href="https://blog.naver.com/hounga12/postwrite"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[var(--positive)] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
+                >
+                  <span>네이버 글쓰기 열기</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="grid gap-2.5 md:grid-cols-2">
+                {blogPosts.map((post) => {
+                  const tagsLine = post.tags.join(' ');
+                  const titleKey = `naver-title-${post.slug}`;
+                  const bodyKey = `naver-body-${post.slug}`;
+                  const tagKey = `naver-tags-${post.slug}`;
+
+                  return (
+                    <div
+                      key={post.slug}
+                      className="flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-canvas)] p-3.5"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
+                          <span className="rounded-full bg-[var(--brand-soft)] px-2 py-0.5 font-semibold text-[var(--brand)]">
+                            {post.category}
+                          </span>
+                          <span className="tabular-nums">
+                            {post.updatedAt.slice(0, 10)}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 line-clamp-2 text-xs font-bold text-[var(--text-primary)]">
+                          {post.title}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(titleKey, post.title)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+                        >
+                          {copiedKey === titleKey ? (
+                            <Check className="h-3 w-3 text-[var(--positive)]" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                          <span>{copiedKey === titleKey ? '복사됨' : '제목'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyRichHtmlForNaver(
+                              bodyKey,
+                              post.bodyHtml,
+                              post.bodyMarkdown,
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--positive)]/45 bg-[var(--positive-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--positive)] cursor-pointer"
+                        >
+                          {copiedKey === bodyKey ? (
+                            <Check className="h-3 w-3" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                          <span>
+                            {copiedKey === bodyKey
+                              ? '서식 복사됨!'
+                              : '본문(서식 유지)'}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(tagKey, tagsLine)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+                        >
+                          {copiedKey === tagKey ? (
+                            <Check className="h-3 w-3 text-[var(--positive)]" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                          <span>{copiedKey === tagKey ? '복사됨' : '태그'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       ) : mainTab === 'ENGAGEMENT' ? (
         <AdminEngagementTab catalog={catalog} blogPosts={blogPosts} />

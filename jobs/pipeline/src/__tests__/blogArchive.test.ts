@@ -31,17 +31,22 @@ function createFixture() {
 }
 
 describe('blogArchive & seoFiles', () => {
-  it('buildEvergreenBlogPosts는 3편의 유효한 SEO 가이드를 생성하고 gudoktip.com 링크를 포함한다', () => {
+  it('buildEvergreenBlogPosts는 8편의 유효한 SEO 가이드를 생성하고 gudoktip.com 링크를 포함한다', () => {
     const { catalog, fx, now } = createFixture();
     const posts = buildEvergreenBlogPosts(catalog, fx, now, 'https://gudoktip.com/');
 
-    assert.equal(posts.length, 3);
+    assert.equal(posts.length, 8);
     assert.deepEqual(
       posts.map((p) => p.slug),
       [
         'ott-bundle-discount-guide',
         'ai-subscription-price-savings',
         'student-subscription-discounts',
+        'youtube-premium-cheapest-guide',
+        'udok-vs-tuniverse-vs-kt',
+        'netflix-naver-membership-guide',
+        'ott-annual-discount-comparison',
+        'music-streaming-price-comparison',
       ],
     );
     for (const post of posts) {
@@ -64,7 +69,7 @@ describe('blogArchive & seoFiles', () => {
     };
 
     const merged = upsertBlogPosts(initial, [updatedFirst]);
-    assert.equal(merged.length, 3);
+    assert.equal(merged.length, 8);
     const saved = merged.find((p) => p.slug === first.slug)!;
     assert.equal(saved.title, '수정된 제목');
     assert.equal(saved.publishedAt, first.publishedAt);
