@@ -92,27 +92,55 @@ export default async function BlogDetailPage({
     .filter((p) => p.slug !== post.slug)
     .slice(0, 3);
 
+  const pageUrl = `https://gudoktip.com/blog/${post.slug}/`;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.summary,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    author: {
-      '@type': 'Organization',
-      name: '구독 두꺼비',
-      url: 'https://gudoktip.com',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: '구독 두꺼비',
-      url: 'https://gudoktip.com',
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://gudoktip.com/blog/${post.slug}/`,
-    },
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: '구독 두꺼비',
+            item: 'https://gudoktip.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: '블로그',
+            item: 'https://gudoktip.com/blog/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.title,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'Article',
+        headline: post.title,
+        description: post.summary,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        author: {
+          '@type': 'Organization',
+          name: '구독 두꺼비',
+          url: 'https://gudoktip.com/',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: '구독 두꺼비',
+          url: 'https://gudoktip.com/',
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': pageUrl,
+        },
+      },
+    ],
   };
 
   return (

@@ -328,7 +328,7 @@ export function upsertBlogPosts(
 /**
  * 변동 없는 날 매일 중복 글이 쌓이지 않도록 자동 아카이브 발행 여부를 결정합니다.
  * - 가격/혜택 변경 이벤트가 1건 이상 감지됐거나
- * - 기존 DAILY_CHECK 글이 없거나 최근 글 발행 후 3일 이상 지난 경우 true
+ * - 기존 DAILY_CHECK 글이 없거나 최근 글 발행 후 7일 이상 지난 경우 true
  */
 export function shouldAutoArchiveDailyBlog(
   existing: BlogPost[],
@@ -345,6 +345,6 @@ export function shouldAutoArchiveDailyBlog(
   if (!latest) return true;
 
   const elapsedMs = now.getTime() - Date.parse(latest.publishedAt);
-  const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
-  return Number.isNaN(elapsedMs) || elapsedMs >= threeDaysMs;
+  const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+  return Number.isNaN(elapsedMs) || elapsedMs >= sevenDaysMs;
 }

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /*?sh_src=
 
 Sitemap: https://gudoktip.com/sitemap.xml

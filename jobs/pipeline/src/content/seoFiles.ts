@@ -49,6 +49,7 @@ export function buildRobotsTxt(rawSiteUrl?: string): string {
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin/',
+    'Disallow: /*?sh_src=',
     '',
     `Sitemap: ${siteUrl}sitemap.xml`,
     '',
