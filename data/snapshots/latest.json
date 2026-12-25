@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-24",
-  "capturedAt": "2026-12-24T11:03:15+09:00",
-  "usdToKrw": 1338.19,
+  "date": "2026-12-25",
+  "capturedAt": "2026-12-25T10:59:01+09:00",
+  "usdToKrw": 1334.69,
   "plans": [
     {
       "serviceId": "netflix",
@@ -286,7 +286,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26760,
+      "monthlyEquivalentKrw": 26690,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 33460,
+      "monthlyEquivalentKrw": 33370,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -308,7 +308,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26760,
+      "monthlyEquivalentKrw": 26690,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -319,7 +319,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 24090,
+      "monthlyEquivalentKrw": 24020,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -330,7 +330,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26760,
+      "monthlyEquivalentKrw": 26690,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -341,7 +341,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 200,
-      "monthlyEquivalentKrw": 22300,
+      "monthlyEquivalentKrw": 22250,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -352,7 +352,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 12,
-      "monthlyEquivalentKrw": 16060,
+      "monthlyEquivalentKrw": 16020,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -363,7 +363,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 120,
-      "monthlyEquivalentKrw": 13380,
+      "monthlyEquivalentKrw": 13350,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -903,7 +903,7 @@
       "title": "블랙프라이데이 · 연말 연간권 시즌 특가 (최대 40%↓)",
       "url": "https://help.disneyplus.com/ko/article/disneyplus-price",
       "expiresAt": "2026-12-31T23:59:59+09:00",
-      "linkStatus": "OK"
+      "linkStatus": "EXPIRING"
     },
     {
       "discountId": "tving-annual-26",
@@ -918,7 +918,7 @@
       "title": "블랙프라이데이 · 연말 연간 이용권 시즌 특가 (최대 45%↓)",
       "url": "https://www.tving.com/event/list",
       "expiresAt": "2026-12-31T23:59:59+09:00",
-      "linkStatus": "OK"
+      "linkStatus": "EXPIRING"
     },
     {
       "discountId": "tving-naver-plus",
@@ -940,7 +940,7 @@
       "title": "블랙프라이데이 · 연말 12개월 이용권 특가 (최대 40%↓)",
       "url": "https://www.wavve.com/event/index.html",
       "expiresAt": "2026-12-31T23:59:59+09:00",
-      "linkStatus": "OK"
+      "linkStatus": "EXPIRING"
     },
     {
       "discountId": "spotify-student",
@@ -983,7 +983,7 @@
       "title": "대학생 Google AI Pro 학기·시즌 프로모션 혜택",
       "url": "https://gemini.google/students/",
       "expiresAt": "2026-12-31T23:59:59+09:00",
-      "linkStatus": "OK"
+      "linkStatus": "EXPIRING"
     },
     {
       "discountId": "chatgpt-card-fx",
