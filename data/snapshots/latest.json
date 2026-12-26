@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-25",
-  "capturedAt": "2026-12-25T10:59:01+09:00",
-  "usdToKrw": 1334.69,
+  "date": "2026-12-26",
+  "capturedAt": "2026-12-26T10:55:00+09:00",
+  "usdToKrw": 1335.39,
   "plans": [
     {
       "serviceId": "netflix",
@@ -286,7 +286,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26690,
+      "monthlyEquivalentKrw": 26710,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 33370,
+      "monthlyEquivalentKrw": 33390,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -308,7 +308,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26690,
+      "monthlyEquivalentKrw": 26710,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -319,7 +319,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 24020,
+      "monthlyEquivalentKrw": 24040,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -330,7 +330,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26690,
+      "monthlyEquivalentKrw": 26710,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -341,7 +341,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 200,
-      "monthlyEquivalentKrw": 22250,
+      "monthlyEquivalentKrw": 22260,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
