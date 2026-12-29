@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-28",
-  "capturedAt": "2026-12-28T10:49:20+09:00",
-  "usdToKrw": 1333.8,
+  "date": "2026-12-29",
+  "capturedAt": "2026-12-29T13:04:06+09:00",
+  "usdToKrw": 1338.6,
   "plans": [
     {
       "serviceId": "netflix",
@@ -286,7 +286,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26680,
+      "monthlyEquivalentKrw": 26770,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -297,7 +297,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 300,
-      "monthlyEquivalentKrw": 33350,
+      "monthlyEquivalentKrw": 33470,
       "sourceUrl": "https://chatgpt.com/ko-KR/pricing/"
     },
     {
@@ -308,7 +308,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26680,
+      "monthlyEquivalentKrw": 26770,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -319,7 +319,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 216,
-      "monthlyEquivalentKrw": 24010,
+      "monthlyEquivalentKrw": 24100,
       "sourceUrl": "https://claude.com/ko/pricing"
     },
     {
@@ -330,7 +330,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 20,
-      "monthlyEquivalentKrw": 26680,
+      "monthlyEquivalentKrw": 26770,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -341,7 +341,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 200,
-      "monthlyEquivalentKrw": 22230,
+      "monthlyEquivalentKrw": 22310,
       "sourceUrl": "https://www.perplexity.ai/pro"
     },
     {
@@ -352,7 +352,7 @@
       "billingCycle": "MONTHLY",
       "currency": "USD",
       "price": 12,
-      "monthlyEquivalentKrw": 16010,
+      "monthlyEquivalentKrw": 16060,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
@@ -363,7 +363,7 @@
       "billingCycle": "YEARLY",
       "currency": "USD",
       "price": 120,
-      "monthlyEquivalentKrw": 13340,
+      "monthlyEquivalentKrw": 13390,
       "sourceUrl": "https://www.notion.com/pricing"
     },
     {
