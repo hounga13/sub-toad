@@ -1,5 +1,57 @@
 [
   {
+    "id": "batch-2027-01-02-9168-link-broken-netflix-carrier-kt",
+    "batchId": "batch-2027-01-02-9168",
+    "detectedAt": "2027-01-02T11:20:19+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "netflix",
+    "serviceName": "넷플릭스",
+    "targetId": "netflix-carrier-kt",
+    "targetName": "통신사 5G OTT 초이스 결합 할인",
+    "summary": "넷플릭스 '통신사 5G OTT 초이스 결합 할인' 링크 접속 이상(HTTP 연결 실패)이 감지되었습니다.",
+    "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+    "severity": "CRITICAL"
+  },
+  {
+    "id": "batch-2027-01-02-9168-link-broken-melon-carrier-promo",
+    "batchId": "batch-2027-01-02-9168",
+    "detectedAt": "2027-01-02T11:20:19+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "melon",
+    "serviceName": "멜론",
+    "targetId": "melon-carrier-promo",
+    "targetName": "통신사 멤버십 · 카카오페이 첫 결제 할인",
+    "summary": "멜론 '통신사 멤버십 · 카카오페이 첫 결제 할인' 링크 접속 이상(HTTP 연결 실패)이 감지되었습니다.",
+    "sourceUrl": "https://www.melon.com/event/list.htm",
+    "severity": "CRITICAL"
+  },
+  {
+    "id": "batch-2027-01-02-9168-link-broken-kt-longterm-coupon",
+    "batchId": "batch-2027-01-02-9168",
+    "detectedAt": "2027-01-02T11:20:19+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "kt-subscribe",
+    "serviceName": "KT 구독",
+    "targetId": "kt-longterm-coupon",
+    "targetName": "KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인",
+    "summary": "KT 구독 'KT 장기고객 쿠폰 적용 시 최대 3,000원 추가 할인' 링크 접속 이상(HTTP 연결 실패)이 감지되었습니다.",
+    "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+    "severity": "CRITICAL"
+  },
+  {
+    "id": "batch-2027-01-02-9168-link-broken-kt-contentpay-ai",
+    "batchId": "batch-2027-01-02-9168",
+    "detectedAt": "2027-01-02T11:20:19+09:00",
+    "type": "LINK_BROKEN",
+    "serviceId": "kt-subscribe",
+    "serviceName": "KT 구독",
+    "targetId": "kt-contentpay-ai",
+    "targetName": "KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함",
+    "summary": "KT 구독 'KT 콘텐츠페이 AI 구독 결제 할인 & 초이스 구글 AI 포함' 링크 접속 이상(HTTP 연결 실패)이 감지되었습니다.",
+    "sourceUrl": "https://product.kt.com/wDic/simple/ottMain.do",
+    "severity": "CRITICAL"
+  },
+  {
     "id": "batch-2027-01-01-9782-expiring-disney-season-bf",
     "batchId": "batch-2027-01-01-9782",
     "detectedAt": "2027-01-01T11:19:39+09:00",
